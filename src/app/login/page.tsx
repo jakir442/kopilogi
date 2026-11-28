@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, MapPin, Coffee, ShieldCheck } from "lucide-react";
+import { BackToHome } from "@/components/layout/back-to-home";
 
 import { LoginForm } from "@/features/users/components/login-form";
 import { IceCoffee3D } from "@/features/home/components/models/coffee-3d";
@@ -50,13 +51,7 @@ export default function LoginPage() {
           {/* Brand content */}
           <div className="relative mx-auto flex min-h-screen w-full max-w-[720px] flex-col px-8 py-7 xl:px-12 xl:py-8">
             <header className="flex items-center justify-between">
-              <Link
-                href="/"
-                className="group inline-flex items-center gap-2 text-xs text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b58b]"
-              >
-                <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
-                Kembali ke beranda
-              </Link>
+              <BackToHome className="group inline-flex items-center gap-2 text-xs text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b58b]" />
 
               <span className="text-[10px] tracking-[0.18em] text-white/40">EST. 2015</span>
             </header>
