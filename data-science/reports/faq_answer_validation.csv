@@ -1,0 +1,19 @@
+﻿faq_id,branch_id,intent,status,notes
+FAQ009,BR001,branch_location,PASS,Pemeriksaan alamat
+FAQ010,BR001,opening_hours,PASS,Pemeriksaan jam operasional
+FAQ011,BR001,facilities,REVIEW,Memerlukan pemeriksaan isi
+FAQ012,BR001,contact,PASS,Pemeriksaan nomor kontak
+FAQ013,BR001,ordering,PASS,Pemeriksaan tautan GoFood
+FAQ014,BR001,menu_catalog,REVIEW,Memerlukan pemeriksaan isi
+FAQ015,BR002,branch_location,PASS,Pemeriksaan alamat
+FAQ016,BR002,opening_hours,PASS,Pemeriksaan jam operasional
+FAQ017,BR002,facilities,REVIEW,Memerlukan pemeriksaan isi
+FAQ018,BR002,contact,PASS,Pemeriksaan nomor kontak
+FAQ019,BR002,ordering,PASS,Pemeriksaan tautan GoFood
+FAQ020,BR002,menu_catalog,REVIEW,Memerlukan pemeriksaan isi
+FAQ021,BR003,branch_location,PASS,Pemeriksaan alamat
+FAQ022,BR003,opening_hours,PASS,Pemeriksaan jam operasional
+FAQ023,BR003,facilities,REVIEW,Memerlukan pemeriksaan isi
+FAQ024,BR003,contact,PASS,Pemeriksaan nomor kontak
+FAQ025,BR003,ordering,PASS,Pemeriksaan tautan GoFood
+FAQ026,BR003,menu_catalog,REVIEW,Memerlukan pemeriksaan isi
