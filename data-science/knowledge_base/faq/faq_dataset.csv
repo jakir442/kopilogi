@@ -1,0 +1,27 @@
+﻿faq_id,question,answer,intent,category,branch_id,source_dataset,source_record_id,verification_status,answer_type,question_origin,publication_status
+FAQ001,Apa itu Kopilogi?,"Kopilogi merupakan usaha di bidang makanan dan minuman yang menyediakan berbagai pilihan kopi, minuman nonkopi, serta makanan.",business_profile,general,,general_information,INF002,verified_pic,static,team_authored,draft
+FAQ002,Kapan Kopilogi didirikan?,Kopilogi didirikan pada Agustus 2015.,business_history,general,,general_information,INF001,verified_pic,static,team_authored,draft
+FAQ003,Siapa pendiri Kopilogi?,Kopilogi didirikan oleh Kang Shendy.,business_history,general,,general_information,INF001,verified_pic,static,team_authored,draft
+FAQ004,Apa saja jenis produk Kopilogi?,"Kopilogi menyediakan produk makanan, minuman kopi, dan minuman nonkopi.",product_types,general,,general_information,INF003,verified_pic,static,team_authored,draft
+FAQ005,Kopilogi memiliki cabang di mana saja?,"Berdasarkan data cabang yang tersedia, Kopilogi memiliki cabang di Garut dan Tasikmalaya.",branch_location,general,,general_information,INF006,verified_pic,static,team_authored,draft
+FAQ006,Apakah Kopilogi menyediakan minuman nonkopi?,"Ya, Kopilogi menyediakan pilihan minuman nonkopi.",product_types,general,,general_information,INF003,verified_pic,static,team_authored,draft
+FAQ007,Bagaimana cara mengetahui menu Kopilogi?,Pengunjung dapat melihat katalog menu berdasarkan cabang melalui website Kopilogi.,menu_catalog,general,,general_information,INF009,verified_pic,static,team_authored,draft
+FAQ008,Bagaimana cara mengetahui lokasi Kopilogi?,Pengunjung dapat membuka halaman cabang untuk melihat alamat dan tautan Google Maps.,branch_location,general,,general_information,INF006,verified_pic,static,team_authored,draft
+FAQ009,Di mana alamat Kopilogi?,"Kopilogi beralamat di Jl. Cikuray No.42, Regol, Kec. Garut Kota, Kabupaten Garut, Jawa Barat 44114.",branch_location,branch,BR001,branches,BR001,verified_pic,dynamic,team_authored,draft
+FAQ010,Jam berapa Kopilogi buka?,Kopilogi buka pukul 08:00 sampai 22:00.,opening_hours,branch,BR001,branches,BR001,verified_pic,dynamic,team_authored,draft
+FAQ011,Apakah Kopilogi menyediakan WiFi?,WiFi tercatat sebagai fasilitas di Kopilogi.,facilities,branch,BR001,branches,BR001,verified_pic,dynamic,team_authored,draft
+FAQ012,Bagaimana cara menghubungi Kopilogi?,Kontak yang tercatat untuk Kopilogi adalah 62 813 6786 6999.,contact,branch,BR001,branches,BR001,verified_pic,dynamic,team_authored,draft
+FAQ013,Apakah Kopilogi tersedia di GoFood?,Tautan GoFood Kopilogi: https://gofood.link/a/zwzBrsq,ordering,branch,BR001,branches,BR001,verified_pic,dynamic,team_authored,draft
+FAQ014,Bagaimana cara melihat menu Kopilogi?,Pengunjung dapat melihat katalog menu Kopilogi melalui halaman menu website.,menu_catalog,branch,BR001,branches,BR001,verified_pic,dynamic,team_authored,draft
+FAQ015,Di mana alamat Waroeng Kopilogi?,"Waroeng Kopilogi beralamat di Jl. Guntur No.14, Paminggir, Kec. Garut Kota, Kabupaten Garut, Jawa Barat 44118.",branch_location,branch,BR002,branches,BR002,verified_pic,dynamic,team_authored,draft
+FAQ016,Jam berapa Waroeng Kopilogi buka?,Waroeng Kopilogi buka pukul 07:00 sampai 22:00.,opening_hours,branch,BR002,branches,BR002,verified_pic,dynamic,team_authored,draft
+FAQ017,Apakah Waroeng Kopilogi menyediakan WiFi?,WiFi tercatat sebagai fasilitas di Waroeng Kopilogi.,facilities,branch,BR002,branches,BR002,verified_pic,dynamic,team_authored,draft
+FAQ018,Bagaimana cara menghubungi Waroeng Kopilogi?,Kontak yang tercatat untuk Waroeng Kopilogi adalah 62 813 1222 0434.,contact,branch,BR002,branches,BR002,verified_pic,dynamic,team_authored,draft
+FAQ019,Apakah Waroeng Kopilogi tersedia di GoFood?,Tautan GoFood Waroeng Kopilogi: https://gofood.link/a/BbAS6m1,ordering,branch,BR002,branches,BR002,verified_pic,dynamic,team_authored,draft
+FAQ020,Bagaimana cara melihat menu Waroeng Kopilogi?,Pengunjung dapat melihat katalog menu Waroeng Kopilogi melalui halaman menu website.,menu_catalog,branch,BR002,branches,BR002,verified_pic,dynamic,team_authored,draft
+FAQ021,Di mana alamat Kopilogi Tasik?,"Kopilogi Tasik beralamat di Jl. Dr. Sukarjo, Tawangsari, Kec. Tawang, Kota tasikmalaya, Jawa Barat 46112.",branch_location,branch,BR003,branches,BR003,verified_pic,dynamic,team_authored,draft
+FAQ022,Jam berapa Kopilogi Tasik buka?,Kopilogi Tasik buka pukul 08:00 sampai 23:00.,opening_hours,branch,BR003,branches,BR003,verified_pic,dynamic,team_authored,draft
+FAQ023,Apakah Kopilogi Tasik menyediakan WiFi?,WiFi tercatat sebagai fasilitas di Kopilogi Tasik.,facilities,branch,BR003,branches,BR003,verified_pic,dynamic,team_authored,draft
+FAQ024,Bagaimana cara menghubungi Kopilogi Tasik?,Kontak yang tercatat untuk Kopilogi Tasik adalah 62 812 2228 1554.,contact,branch,BR003,branches,BR003,verified_pic,dynamic,team_authored,draft
+FAQ025,Apakah Kopilogi Tasik tersedia di GoFood?,Tautan GoFood Kopilogi Tasik: https://gofood.link/a/LU2VaiJ,ordering,branch,BR003,branches,BR003,verified_pic,dynamic,team_authored,draft
+FAQ026,Bagaimana cara melihat menu Kopilogi Tasik?,Pengunjung dapat melihat katalog menu Kopilogi Tasik melalui halaman menu website.,menu_catalog,branch,BR003,branches,BR003,verified_pic,dynamic,team_authored,draft

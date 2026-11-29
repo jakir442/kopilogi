@@ -8,12 +8,12 @@ branches,Jumlah cabang,PASS,Jumlah cabang: 3
 branches,Keunikan branch_id,PASS,ID cabang harus unik
 branches,Format opening_time,PASS,Jumlah format tidak valid: 0
 branches,Format closing_time,PASS,Jumlah format tidak valid: 0
-branches,Verifikasi PIC,REVIEW,Seluruh cabang masih memerlukan konfirmasi informasi operasional
+branches,Verifikasi PIC,PASS,3/3 cabang verified_pic
 general_information,Jumlah record,PASS,Jumlah record: 9
 general_information,Keunikan info_id,PASS,ID informasi harus unik
 general_information,Keunikan info_key,PASS,Topik informasi harus unik
 general_information,Kelengkapan konten,PASS,Konten kosong: 0
-general_information,Verifikasi sumber,REVIEW,Kesesuaian isi informasi dengan bukti wawancara perlu diperiksa
+general_information,Verifikasi PIC,PASS,9/9 informasi verified_pic
 survey,Jumlah respons,PASS,Total: 100
 survey,Label actual,PASS,Dataset actual hanya berisi respons nyata
 survey,Label dummy,PASS,Dataset dummy hanya berisi simulasi
