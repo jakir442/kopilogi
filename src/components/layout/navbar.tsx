@@ -34,7 +34,6 @@ const navigation = [
   { label: "FAQ", href: "/faq" },
 ];
 
-
 export function Navbar() {
   const pathname = usePathname();
 
@@ -182,7 +181,24 @@ export function Navbar() {
         {/* BRAND */}
         <Link
           href="/"
-          onClick={closeMenu}
+          onClick={(event) => {
+            closeMenu();
+
+            if (pathname === "/") {
+              event.preventDefault();
+
+              window.history.replaceState(
+                null,
+                "",
+                `${window.location.pathname}${window.location.search}`,
+              );
+
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              });
+            }
+          }}
           className={`group flex min-w-0 shrink-0 items-center gap-2.5 ${textColor}`}
           aria-label="Kopilogi Kita — Beranda"
         >
