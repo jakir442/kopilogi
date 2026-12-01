@@ -28,6 +28,8 @@ type Cabang4AdminPageProps = {
   }>;
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function Cabang4AdminPage({ searchParams }: Cabang4AdminPageProps) {
   const session = await requireAdmin();
 

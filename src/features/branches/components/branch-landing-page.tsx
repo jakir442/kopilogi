@@ -2,22 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Clock3,
-  MapPin,
-  Phone,
-  Search,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock3, MapPin, Search, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { SiWhatsapp } from "react-icons/si";
 
 import type { PublicMenu, PublicMenuCategory } from "@/features/menu/types";
 import type { BranchContent } from "@/features/content/types";
 import { BranchContentSections } from "@/features/content/components/public/branch-content-sections";
-
+import type { WeeklyOpeningHours } from "@/features/branches/types";
 type BranchConcept = "modern-futuristic" | "traditional-heritage" | "contemporary-cozy";
 
 type BranchData = {
@@ -28,6 +20,7 @@ type BranchData = {
   phone: string | null;
   googleMapsUrl: string | null;
   openingHours: string | null;
+  weeklyOpeningHours?: WeeklyOpeningHours | null;
   image: string | null;
   isActive: boolean;
 };
@@ -38,7 +31,251 @@ type BranchLandingPageProps = {
   contents?: BranchContent[];
 };
 
+const WEEKLY_DAYS = [
+  { key: "monday", label: "Senin" },
+  { key: "tuesday", label: "Selasa" },
+  { key: "wednesday", label: "Rabu" },
+  { key: "thursday", label: "Kamis" },
+  { key: "friday", label: "Jumat" },
+  { key: "saturday", label: "Sabtu" },
+  { key: "sunday", label: "Minggu" },
+] as const;
+
+/** Mengubah jadwal mingguan menjadi teks "Senin: 08:00–22:00 | Selasa: Tutup | ..." */
+function weeklyHoursToText(weekly?: WeeklyOpeningHours | null): string | null {
+  if (!weekly) return null;
+
+  return WEEKLY_DAYS.map(({ key, label }) => {
+    const day = weekly[key];
+    if (!day) return `${label}: Tutup`;
+    if (!day.isOpen) return `${label}: Tutup`;
+    return `${label}: ${day.open}–${day.close}`;
+  }).join(" | ");
+}
+
 type CategoryFilter = "Semua" | PublicMenuCategory;
+
+type OpeningStatus =
+  | { state: "unknown"; message: string; detail: string }
+  | { state: "open"; message: string; detail: string }
+  | { state: "closed"; message: string; detail: string };
+
+const DAY_NAMES = ["minggu", "senin", "selasa", "rabu", "kamis", "jumat", "sabtu"] as const;
+
+const DAY_ALIASES: Record<string, number> = {
+  minggu: 0,
+  ahad: 0,
+  senin: 1,
+  selasa: 2,
+  rabu: 3,
+  kamis: 4,
+  jumat: 5,
+  jumaat: 5,
+  sabtu: 6,
+};
+
+type DailySchedule = {
+  day: number;
+  open: number;
+  close: number;
+  allDay: boolean;
+};
+
+function getJakartaTime(date: Date) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta",
+    weekday: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+
+  const getPart = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+
+  const weekday = getPart("weekday").toLowerCase();
+  const englishDays = [
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+  ];
+
+  return {
+    day: englishDays.indexOf(weekday),
+    minutes: Number(getPart("hour")) * 60 + Number(getPart("minute")),
+  };
+}
+
+function parseOpeningHours(value: string | null): DailySchedule[] {
+  if (!value) return [];
+
+  return value
+    .split("|")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .flatMap((item): DailySchedule[] => {
+      const separatorIndex = item.indexOf(":");
+
+      if (separatorIndex === -1) return [];
+
+      const dayLabel = item.slice(0, separatorIndex).trim().toLowerCase();
+
+      const hoursLabel = item
+        .slice(separatorIndex + 1)
+        .trim()
+        .toLowerCase();
+
+      const day = DAY_ALIASES[dayLabel];
+
+      if (day === undefined) return [];
+
+      if (/24\s*jam|24\s*hours/i.test(hoursLabel)) {
+        return [
+          {
+            day,
+            open: 0,
+            close: 1440,
+            allDay: true,
+          },
+        ];
+      }
+
+      if (/tutup|libur|closed/i.test(hoursLabel)) {
+        return [];
+      }
+
+      const match = hoursLabel.match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/);
+
+      if (!match) return [];
+
+      const open = Number(match[1]) * 60 + Number(match[2]);
+      let close = Number(match[3]) * 60 + Number(match[4]);
+
+      if (close === 0 && open > 0) {
+        close = 1440;
+      }
+
+      if (open < 0 || open >= 1440 || close < 0 || close > 1440) {
+        return [];
+      }
+
+      return [
+        {
+          day,
+          open,
+          close,
+          allDay: false,
+        },
+      ];
+    });
+}
+
+function formatClock(minutes: number) {
+  const normalized = minutes % 1440;
+  const hours = Math.floor(normalized / 60);
+  const mins = normalized % 60;
+
+  return `${String(hours).padStart(2, "0")}.${String(mins).padStart(2, "0")}`;
+}
+
+function getOpeningStatus(openingHours: string | null, now: Date | null): OpeningStatus {
+  if (!openingHours || !now) {
+    return {
+      state: "unknown",
+      message: "Jam operasional belum tersedia",
+      detail: "Silakan periksa informasi cabang.",
+    };
+  }
+
+  const schedules = parseOpeningHours(openingHours);
+
+  if (!schedules.length) {
+    return {
+      state: "unknown",
+      message: "Jam operasional belum tersedia",
+      detail: "Jadwal cabang belum dapat dibaca.",
+    };
+  }
+
+  const current = getJakartaTime(now);
+  if (current.day < 0) {
+    return {
+      state: "unknown",
+      message: "Status belum tersedia",
+      detail: "Silakan periksa informasi cabang.",
+    };
+  }
+
+  const today = schedules.find((schedule) => schedule.day === current.day);
+
+  // Periksa apakah jadwal hari sebelumnya melewati tengah malam.
+  const previousDay = (current.day + 6) % 7;
+  const overnightYesterday = schedules.find(
+    (schedule) =>
+      schedule.day === previousDay &&
+      schedule.close < schedule.open &&
+      current.minutes < schedule.close,
+  );
+
+  const isOpenNow =
+    Boolean(today?.allDay) ||
+    Boolean(
+      today &&
+      today.close > today.open &&
+      current.minutes >= today.open &&
+      current.minutes < today.close,
+    ) ||
+    Boolean(today && today.close < today.open && current.minutes >= today.open) ||
+    Boolean(overnightYesterday);
+
+  if (isOpenNow) {
+    const activeSchedule = overnightYesterday ?? today!;
+
+    return {
+      state: "open",
+      message: "Sekarang Buka",
+      detail: activeSchedule.allDay
+        ? "Buka 24 jam"
+        : `Tutup pukul ${formatClock(activeSchedule.close)}`,
+    };
+  }
+
+  // Cari waktu buka terdekat mulai hari ini hingga tujuh hari berikutnya.
+  for (let offset = 0; offset < 7; offset++) {
+    const day = (current.day + offset) % 7;
+    const schedule = schedules.find((item) => item.day === day);
+
+    if (!schedule || schedule.allDay) {
+      if (schedule?.allDay) {
+        return {
+          state: "open",
+          message: "Buka sekarang",
+          detail: "Buka 24 jam",
+        };
+      }
+      continue;
+    }
+
+    if (offset === 0 && schedule.open <= current.minutes) continue;
+
+    const dayLabel = offset === 0 ? "hari ini" : offset === 1 ? "besok" : DAY_NAMES[day];
+
+    return {
+      state: "closed",
+      message: "Sekarang sedang Tutup",
+      detail: `Buka ${dayLabel}, pukul ${formatClock(schedule.open)}`,
+    };
+  }
+
+  return {
+    state: "closed",
+    message: "Sekarang sedang Tutup",
+    detail: "Jadwal buka berikutnya belum tersedia.",
+  };
+}
 
 const categories: CategoryFilter[] = ["Semua", "Kopi", "Minuman", "Makanan"];
 
@@ -179,10 +416,71 @@ function getServerBestSellerVisibleCount() {
   return 2;
 }
 
-export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandingPageProps) {
+/**
+ * Mengubah data jam operasional menjadi baris-baris yang mudah dibaca.
+ * Mendukung format per baris atau dipisahkan dengan titik koma.
+ */
+function getOpeningHourRows(openingHours: string) {
+  const entries = openingHours
+    .split(/[\n;]+/)
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+
+  return entries.map((entry) => {
+    const separatorIndex = entry.indexOf(":");
+
+    if (separatorIndex > -1) {
+      return {
+        day: entry.slice(0, separatorIndex).trim(),
+        hours: entry.slice(separatorIndex + 1).trim(),
+      };
+    }
+
+    return { day: "Jam operasional", hours: entry };
+  });
+}
+
+/** Mengubah nomor Indonesia menjadi format yang diterima tautan WhatsApp. */
+function getWhatsAppUrl(phone: string) {
+  let normalizedPhone = phone.replace(/\D/g, "");
+
+  if (normalizedPhone.startsWith("0")) {
+    normalizedPhone = `62${normalizedPhone.slice(1)}`;
+  } else if (!normalizedPhone.startsWith("62")) {
+    normalizedPhone = `62${normalizedPhone}`;
+  }
+
+  return `https://wa.me/${normalizedPhone}`;
+}
+
+function subscribeToClock(callback: () => void) {
+  const intervalId = window.setInterval(callback, 60_000);
+
+  return () => window.clearInterval(intervalId);
+}
+
+function getClientTimeSnapshot() {
+  return Date.now();
+}
+
+function getServerTimeSnapshot() {
+  return 0;
+}
+
+export function BranchLandingPage({
+  branch: rawBranch,
+  menus,
+  contents = [],
+}: BranchLandingPageProps) {
+  const branch: BranchData = {
+    ...rawBranch,
+    openingHours: weeklyHoursToText(rawBranch.weeklyOpeningHours) ?? rawBranch.openingHours,
+  };
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("Semua");
   const [currentPage, setCurrentPage] = useState(1);
+  const [currentTime, setCurrentTime] = useState<Date | null>(null);
 
   const bestSellerSliderRef = useRef<HTMLDivElement>(null);
 
@@ -197,6 +495,21 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
     getBestSellerVisibleCount,
     getServerBestSellerVisibleCount,
   );
+
+  useEffect(() => {
+    const initialTimeout = window.setTimeout(() => {
+      setCurrentTime(new Date());
+    }, 0);
+
+    const intervalId = window.setInterval(() => {
+      setCurrentTime(new Date());
+    }, 60_000);
+
+    return () => {
+      window.clearTimeout(initialTimeout);
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -341,6 +654,31 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
     });
   };
 
+  const openingStatus = getOpeningStatus(branch.openingHours, currentTime);
+
+  const openingStatusBadge = (
+    <div
+      className="mt-5 inline-flex max-w-full items-center gap-3 rounded-2xl border border-white/20 bg-white/95 px-4 py-3 text-left text-[#252525] shadow-lg backdrop-blur-md"
+      aria-live="polite"
+    >
+      <span
+        className={`size-2.5 shrink-0 rounded-full ${
+          openingStatus.state === "open"
+            ? "bg-emerald-500"
+            : openingStatus.state === "closed"
+              ? "bg-red-500"
+              : "bg-gray-400"
+        }`}
+      />
+
+      <span className="min-w-0">
+        <span className="block text-sm font-bold">{openingStatus.message}</span>
+
+        <span className="mt-0.5 block text-xs text-[#555]">{openingStatus.detail}</span>
+      </span>
+    </div>
+  );
+
   return (
     <main className={`${theme.page} branch-theme-${branch.slug}`}>
       {/* =========================================================
@@ -384,6 +722,8 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
               <p className="mt-6 max-w-md text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
                 {visual.tagline}
               </p>
+
+              {openingStatusBadge}
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
@@ -453,6 +793,8 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
                 <p className="mt-6 max-w-md text-sm leading-7 text-[#292722]/75 sm:text-base">
                   {visual.tagline}
                 </p>
+
+                {openingStatusBadge}
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -529,6 +871,8 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
                   <span className="size-2 rounded-full bg-[#4A6B53]" />
                   {visual.eyebrow}
                 </p>
+
+                {openingStatusBadge}
 
                 <h1 className="max-w-xl text-5xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
                   A little pause,
@@ -1077,30 +1421,69 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
             </div>
 
             {branch.openingHours && (
-              <div className="flex gap-4">
+              <div className="flex items-start gap-4">
                 <Clock3 className="mt-1 size-5 shrink-0 opacity-65" />
 
-                <div>
+                <div className="min-w-0 flex-1">
                   <h3 className="text-sm font-semibold">Jam operasional</h3>
 
-                  <p className={`mt-1 text-sm ${theme.muted}`}>{branch.openingHours}</p>
+                  <div className={`mt-3 grid grid-cols-3 gap-1.5 sm:gap-2`}>
+                    {branch.openingHours
+                      .split("|")
+                      .map((item) => item.trim())
+                      .filter(Boolean)
+                      .map((item, index) => {
+                        const separatorIndex = item.indexOf(":");
+
+                        const day =
+                          separatorIndex !== -1 ? item.slice(0, separatorIndex).trim() : item;
+
+                        const hours =
+                          separatorIndex !== -1 ? item.slice(separatorIndex + 1).trim() : "";
+
+                        return (
+                          <div
+                            key={`${day}-${index}`}
+                            className={`flex min-w-0 flex-col justify-between gap-1.5 rounded-xl border px-2 py-2.5 sm:px-3 sm:py-3 ${
+                              theme.line
+                            } ${isCikuray ? "bg-white/[0.025]" : "bg-black/[0.015]"}`}
+                          >
+                            <span className={`text-left text-xs font-medium ${theme.muted}`}>
+                              {day}
+                            </span>
+
+                            <span className="whitespace-nowrap text-right text-[11px] font-semibold tracking-tight sm:text-sm">
+                              {hours}
+                            </span>
+                          </div>
+                        );
+                      })}
+                  </div>
                 </div>
               </div>
             )}
 
             {branch.phone && (
-              <div className="flex gap-4">
-                <Phone className="mt-1 size-5 shrink-0 opacity-65" />
+              <div className="flex items-start gap-4">
+                <SiWhatsapp aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#25D366]" />
 
-                <div>
-                  <h3 className="text-sm font-semibold">Kontak</h3>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-semibold">WhatsApp</h3>
 
                   <a
-                    href={`tel:${branch.phone}`}
-                    className={`mt-1 inline-block text-sm transition hover:opacity-100 ${theme.muted}`}
+                    href={getWhatsAppUrl(branch.phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Hubungi ${branch.name} melalui WhatsApp`}
+                    className={`mt-1 inline-flex items-center gap-2 text-sm transition hover:opacity-100 ${theme.muted}`}
                   >
-                    {branch.phone}
+                    <span>{branch.phone}</span>
+                    <ArrowUpRight className="size-3.5 shrink-0" />
                   </a>
+
+                  <p className={`mt-1 text-xs leading-5 ${theme.muted}`}>
+                    Klik nomor untuk memulai percakapan.
+                  </p>
                 </div>
               </div>
             )}
