@@ -1,0 +1,69 @@
+{
+  "selected_model": "Linear SVM",
+  "selection_metric": "cross-validation Macro F1",
+  "random_state": 42,
+  "test_size": 0.2,
+  "min_class_count": 5,
+  "training_rows": 70,
+  "training_classes": [
+    "Bites & Fries",
+    "Es Kopilogi",
+    "Freefrapp",
+    "Indomie Series",
+    "Mocktail Shaken",
+    "Nasi",
+    "Opieun",
+    "Pasta"
+  ],
+  "ambiguous_product_names_excluded": 12,
+  "rare_categories_excluded": [
+    {
+      "category": "Base Espresso",
+      "unique_product_count": 4
+    },
+    {
+      "category": "Wings Platter",
+      "unique_product_count": 4
+    },
+    {
+      "category": "Non/Coffee & Tonic",
+      "unique_product_count": 4
+    },
+    {
+      "category": "Minuman (Limun)",
+      "unique_product_count": 4
+    },
+    {
+      "category": "Minuman (Teh)",
+      "unique_product_count": 4
+    },
+    {
+      "category": "Minuman (Non Kopi)",
+      "unique_product_count": 3
+    },
+    {
+      "category": "Bottled Coffee",
+      "unique_product_count": 2
+    },
+    {
+      "category": "Kopipora",
+      "unique_product_count": 2
+    },
+    {
+      "category": "Ngopay (Paket)",
+      "unique_product_count": 2
+    },
+    {
+      "category": "Minuman (Koplog)",
+      "unique_product_count": 2
+    },
+    {
+      "category": "Sweet Treats",
+      "unique_product_count": 1
+    }
+  ],
+  "best_parameters": {
+    "clf__C": 0.1
+  },
+  "scikit_learn_version": "1.6.1"
+}

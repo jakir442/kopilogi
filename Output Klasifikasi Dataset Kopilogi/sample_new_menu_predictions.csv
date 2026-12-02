@@ -1,0 +1,4 @@
+menu_name,description,predicted_category_suggestion,manual_review_required,training_supported_categories,known_input_scope
+Smoky Chicken Rice,Nasi dengan ayam berbumbu smoky dan saus gurih.,Nasi,True,"Bites & Fries, Es Kopilogi, Freefrapp, Indomie Series, Mocktail Shaken, Nasi, Opieun, Pasta",new_or_unknown_menu
+Vanilla Latte,Minuman espresso dengan susu dan rasa vanilla.,Freefrapp,True,"Bites & Fries, Es Kopilogi, Freefrapp, Indomie Series, Mocktail Shaken, Nasi, Opieun, Pasta",new_or_unknown_menu
+Cheese Fries,Kentang goreng dengan saus keju.,Bites & Fries,True,"Bites & Fries, Es Kopilogi, Freefrapp, Indomie Series, Mocktail Shaken, Nasi, Opieun, Pasta",new_or_unknown_menu

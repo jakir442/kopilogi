@@ -1,0 +1,6 @@
+menu_name,category,description,price_median,branch_ids,similarity_score,method
+Cafe Latte,Base Espresso,Minuman kopi berbasis espresso dengan perpaduan susu. Minuman espresso dengan campuran susu.,21500.0,"BR001, BR003",0.756665593029681,char
+Americano,Base Espresso,Minuman kopi berbasis espresso dengan karakter rasa kopi yang kuat. Minuman kopi berbasis espresso yang dipadukan dengan air.,19500.0,"BR001, BR003",0.6101129314559195,char
+Cafe Salted Caramel,Base Espresso,Minuman kopi dengan perpaduan cita rasa salted caramel. Minuman kopi dengan perpaduan rasa salted caramel.,24500.0,"BR001, BR003",0.3651523200475593,char
+KOPLOG SUSU,Minuman (Koplog),Minuman Koplog dengan perpaduan kopi dan susu.,16500.0,BR002,0.34926356505433714,char
+KOPLOG SUSU TELOR,Minuman (Koplog),Minuman Koplog dengan perpaduan susu dan telur.,19500.0,BR002,0.2903362120249358,char
