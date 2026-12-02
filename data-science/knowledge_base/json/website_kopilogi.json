@@ -1,0 +1,263 @@
+{
+  "knowledge_base_id": "KB-WEBSITE-001",
+  "title": "Panduan Penggunaan Website Kopilogi",
+  "website_url": "https://kopilogi-kita.vercel.app/",
+  "scope": "website_public",
+  "source_type": "source_code",
+  "verification_status": "code_reviewed",
+  "publication_status": "draft",
+  "features": [
+    {
+      "feature_id": "WEB001",
+      "feature_name": "Beranda",
+      "route": "/",
+      "user_role": "public",
+      "description": "Menampilkan informasi utama Kopilogi, menu unggulan, dan lokasi cabang.",
+      "source_reference": "src/app/page.tsx",
+      "verification_status": "code_reviewed"
+    },
+    {
+      "feature_id": "WEB002",
+      "feature_name": "FAQ",
+      "route": "/faq",
+      "user_role": "public",
+      "description": "Menampilkan pertanyaan dan jawaban dengan fitur pencarian dan filter kategori.",
+      "source_reference": "src/features/faq/components/faq-page-view.tsx",
+      "verification_status": "code_reviewed"
+    },
+    {
+      "feature_id": "WEB003",
+      "feature_name": "Kopilogi Cikuray",
+      "route": "/cabang-1",
+      "user_role": "public",
+      "description": "Menampilkan informasi cabang dan katalog menu Kopilogi Cikuray.",
+      "source_reference": "src/app/cabang-1/page.tsx",
+      "verification_status": "code_reviewed"
+    },
+    {
+      "feature_id": "WEB004",
+      "feature_name": "Waroeng Kopilogi",
+      "route": "/cabang-2",
+      "user_role": "public",
+      "description": "Menampilkan informasi cabang dan katalog menu Waroeng Kopilogi.",
+      "source_reference": "src/app/cabang-2/page.tsx",
+      "verification_status": "code_reviewed"
+    },
+    {
+      "feature_id": "WEB005",
+      "feature_name": "Kopilogi Tasik",
+      "route": "/cabang-4",
+      "user_role": "public",
+      "description": "Menampilkan informasi cabang dan katalog menu Kopilogi Tasik.",
+      "source_reference": "src/app/cabang-4/page.tsx",
+      "verification_status": "code_reviewed"
+    },
+    {
+      "feature_id": "WEB006",
+      "feature_name": "Detail Menu",
+      "route": "/cabang-1/[slug], /cabang-2/[slug], /cabang-4/[slug]",
+      "user_role": "public",
+      "description": "Menampilkan detail produk, harga, deskripsi, dan ulasan pelanggan.",
+      "source_reference": "src/features/menu/components/public-menu-detail.tsx",
+      "verification_status": "code_reviewed"
+    }
+  ],
+  "guides": [
+    {
+      "guide_id": "GUIDE001",
+      "feature_id": "WEB001",
+      "question": "Bagaimana cara membuka halaman utama Kopilogi?",
+      "answer": "Buka website Kopilogi untuk melihat informasi utama, menu unggulan, dan pilihan cabang.",
+      "steps": [
+        "Buka https://kopilogi-kita.vercel.app/",
+        "Tunggu halaman beranda ditampilkan.",
+        "Pilih informasi atau cabang yang ingin dilihat."
+      ],
+      "verification_status": "code_reviewed"
+    },
+    {
+      "guide_id": "GUIDE002",
+      "feature_id": "WEB002",
+      "question": "Bagaimana cara mencari pertanyaan di halaman FAQ?",
+      "answer": "Buka halaman FAQ, masukkan kata kunci pada kolom pencarian, lalu pilih pertanyaan untuk melihat jawabannya.",
+      "steps": [
+        "Buka halaman /faq.",
+        "Ketik kata kunci pada kolom pencarian.",
+        "Pilih kategori jika diperlukan.",
+        "Klik pertanyaan untuk menampilkan jawaban."
+      ],
+      "verification_status": "code_reviewed"
+    },
+    {
+      "guide_id": "GUIDE003",
+      "feature_id": "WEB003",
+      "question": "Bagaimana cara melihat menu Kopilogi Cikuray?",
+      "answer": "Buka halaman Kopilogi Cikuray dan lihat katalog menu yang ditampilkan.",
+      "steps": [
+        "Buka halaman /cabang-1.",
+        "Cari bagian katalog menu.",
+        "Pilih menu untuk melihat informasi detailnya."
+      ],
+      "verification_status": "code_reviewed"
+    },
+    {
+      "guide_id": "GUIDE004",
+      "feature_id": "WEB004",
+      "question": "Bagaimana cara melihat menu Waroeng Kopilogi?",
+      "answer": "Buka halaman Waroeng Kopilogi dan lihat katalog menu yang tersedia.",
+      "steps": [
+        "Buka halaman /cabang-2.",
+        "Cari bagian katalog menu.",
+        "Pilih menu untuk melihat informasi detailnya."
+      ],
+      "verification_status": "code_reviewed"
+    },
+    {
+      "guide_id": "GUIDE005",
+      "feature_id": "WEB005",
+      "question": "Bagaimana cara melihat menu Kopilogi Tasik?",
+      "answer": "Buka halaman Kopilogi Tasik dan lihat katalog menu yang ditampilkan.",
+      "steps": [
+        "Buka halaman /cabang-4.",
+        "Cari bagian katalog menu.",
+        "Pilih menu untuk melihat informasi detailnya."
+      ],
+      "verification_status": "code_reviewed"
+    },
+    {
+      "guide_id": "GUIDE006",
+      "feature_id": "WEB006",
+      "question": "Bagaimana cara melihat detail sebuah menu?",
+      "answer": "Pilih menu pada katalog cabang untuk membuka halaman detail produk yang berisi nama, deskripsi, harga, dan informasi cabang.",
+      "steps": [
+        "Buka halaman cabang.",
+        "Pilih produk pada katalog.",
+        "Baca informasi pada halaman detail menu.",
+        "Gunakan tombol kembali ke cabang jika ingin melihat menu lainnya."
+      ],
+      "verification_status": "code_reviewed"
+    }
+  ],
+  "faq": [
+    {
+      "faq_id": "WFAQ001",
+      "feature_id": "WEB001",
+      "question": "Bagaimana cara membuka website Kopilogi?",
+      "answer": "Kunjungi https://kopilogi-kita.vercel.app/ melalui browser.",
+      "intent": "navigation",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ002",
+      "feature_id": "WEB001",
+      "question": "Apa saja informasi yang tersedia di beranda?",
+      "answer": "Beranda menampilkan informasi utama Kopilogi, menu unggulan, dan pilihan cabang.",
+      "intent": "homepage",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ003",
+      "feature_id": "WEB002",
+      "question": "Bagaimana cara membuka halaman FAQ?",
+      "answer": "Buka halaman FAQ melalui navigasi website atau akses /faq.",
+      "intent": "faq_navigation",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ004",
+      "feature_id": "WEB002",
+      "question": "Bagaimana cara mencari pertanyaan di FAQ?",
+      "answer": "Masukkan kata kunci pada kolom pencarian FAQ untuk menemukan pertanyaan atau jawaban yang relevan.",
+      "intent": "faq_search",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ005",
+      "feature_id": "WEB002",
+      "question": "Apakah FAQ dapat difilter berdasarkan kategori?",
+      "answer": "Ya, pengunjung dapat memilih kategori untuk menampilkan FAQ yang sesuai.",
+      "intent": "faq_filter",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ006",
+      "feature_id": "WEB003",
+      "question": "Bagaimana cara melihat menu Kopilogi Cikuray?",
+      "answer": "Buka halaman Kopilogi Cikuray di /cabang-1 untuk melihat katalog menu.",
+      "intent": "menu_navigation",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ007",
+      "feature_id": "WEB004",
+      "question": "Bagaimana cara melihat menu Waroeng Kopilogi?",
+      "answer": "Buka halaman Waroeng Kopilogi di /cabang-2 untuk melihat katalog menu.",
+      "intent": "menu_navigation",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ008",
+      "feature_id": "WEB005",
+      "question": "Bagaimana cara melihat menu Kopilogi Tasik?",
+      "answer": "Buka halaman Kopilogi Tasik di /cabang-4 untuk melihat katalog menu.",
+      "intent": "menu_navigation",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ009",
+      "feature_id": "WEB006",
+      "question": "Bagaimana cara melihat detail menu?",
+      "answer": "Pilih salah satu menu pada katalog cabang untuk membuka halaman detail produk.",
+      "intent": "menu_detail",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ010",
+      "feature_id": "WEB006",
+      "question": "Informasi apa yang tersedia pada detail menu?",
+      "answer": "Halaman detail menu menampilkan nama produk, harga, deskripsi, dan informasi terkait produk.",
+      "intent": "menu_detail",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ011",
+      "feature_id": "WEB003",
+      "question": "Apakah menu dapat dicari berdasarkan nama?",
+      "answer": "Halaman katalog cabang menyediakan fitur pencarian menu untuk membantu pengunjung menemukan produk.",
+      "intent": "menu_search",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    },
+    {
+      "faq_id": "WFAQ012",
+      "feature_id": "WEB003",
+      "question": "Apakah menu dapat difilter berdasarkan kategori?",
+      "answer": "Halaman katalog cabang menyediakan filter kategori untuk mempermudah pencarian menu.",
+      "intent": "menu_filter",
+      "question_origin": "team_authored",
+      "verification_status": "code_reviewed",
+      "publication_status": "draft"
+    }
+  ]
+}
