@@ -61,7 +61,7 @@ const locations = [
     href: "/cabang-2",
   },
   {
-    number: "04",
+    number: "03",
     slug: "cabang-4" as const,
     name: "Kopilogi Tasik",
     city: "Tasikmalaya, Jawa Barat",

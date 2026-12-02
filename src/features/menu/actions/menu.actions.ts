@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 
 import { auth } from "@/auth";
 import { Branch } from "@/features/branches/models/branch.model";
+import { User } from "@/features/users/models/user.model";
 import { connectToDatabase } from "@/lib/mongodb";
 
 import {
@@ -49,7 +50,7 @@ function slugify(value: string) {
 }
 
 /**
- * Memastikan branch valid dan aktif.
+ * Memastikan cabang valid dan aktif.
  *
  * Semua operasi CRUD menu harus melewati pengecekan ini.
  */
@@ -61,9 +62,7 @@ async function ensureActiveBranch(branchId: string) {
     };
   }
 
-  const branch = await Branch.findById(branchId)
-    .select("_id name slug isActive")
-    .lean();
+  const branch = await Branch.findById(branchId).select("_id name slug isActive").lean().exec();
 
   if (!branch) {
     return {
@@ -75,8 +74,7 @@ async function ensureActiveBranch(branchId: string) {
   if (!branch.isActive) {
     return {
       success: false as const,
-      message:
-        "Cabang belum aktif. Aktivasi cabang diperlukan sebelum menu dapat dikelola.",
+      message: "Cabang belum aktif. Aktivasi cabang diperlukan sebelum menu dapat dikelola.",
     };
   }
 
@@ -87,14 +85,16 @@ async function ensureActiveBranch(branchId: string) {
 }
 
 /**
- * Menentukan branchId berdasarkan role.
+ * Menentukan cabang yang boleh dikelola pengguna.
  *
  * Admin:
- * - SELALU menggunakan branchId dari session.
- * - branchId dari client diabaikan.
+ * - Role dan branchId diperiksa langsung dari database.
+ * - Hanya dapat mengelola cabang yang ditugaskan kepadanya.
+ * - branchId dari client tidak digunakan sebagai penentu akses.
  *
  * Super Admin:
- * - wajib menentukan branchId dari halaman cabang yang sedang dikelola.
+ * - Role diperiksa langsung dari database.
+ * - Wajib menentukan cabang yang ingin dikelola.
  */
 async function getAuthorizedBranchId(requestedBranchId?: string) {
   const session = await auth();
@@ -106,9 +106,26 @@ async function getAuthorizedBranchId(requestedBranchId?: string) {
     };
   }
 
-  const role = session.user.role;
+  const userId = session.user.id;
 
-  if (role !== "admin" && role !== "super_admin") {
+  if (!userId || !Types.ObjectId.isValid(userId)) {
+    return {
+      success: false as const,
+      message: "Identitas pengguna tidak valid.",
+    };
+  }
+
+  // Gunakan role dan penempatan cabang terbaru dari database.
+  const user = await User.findById(userId).select("role branchId").lean().exec();
+
+  if (!user) {
+    return {
+      success: false as const,
+      message: "Data pengguna tidak ditemukan.",
+    };
+  }
+
+  if (user.role !== "admin" && user.role !== "super_admin") {
     return {
       success: false as const,
       message: "Kamu tidak memiliki akses untuk mengelola menu.",
@@ -116,13 +133,11 @@ async function getAuthorizedBranchId(requestedBranchId?: string) {
   }
 
   /**
-   * Admin tidak boleh menentukan cabang dari client.
-   * Selalu gunakan branchId yang berasal dari session.
+   * Admin selalu menggunakan branchId dari database.
+   * Nilai branchId yang dikirim client diabaikan.
    */
-  if (role === "admin") {
-    const sessionBranchId = session.user.branchId;
-
-    if (!sessionBranchId) {
+  if (user.role === "admin") {
+    if (!user.branchId) {
       return {
         success: false as const,
         message: "Akun admin belum memiliki cabang.",
@@ -131,8 +146,8 @@ async function getAuthorizedBranchId(requestedBranchId?: string) {
 
     return {
       success: true as const,
-      branchId: sessionBranchId,
-      role,
+      branchId: user.branchId.toString(),
+      role: user.role,
     };
   }
 
@@ -156,35 +171,28 @@ async function getAuthorizedBranchId(requestedBranchId?: string) {
   return {
     success: true as const,
     branchId: requestedBranchId,
-    role,
+    role: user.role,
   };
 }
 
 /**
- * Revalidate halaman admin berdasarkan cabang.
+ * Memperbarui cache halaman yang berkaitan dengan menu.
  */
 async function revalidateMenuPaths(branchId: string) {
-  const branch = await Branch.findById(branchId)
-    .select("slug")
-    .lean();
+  const branch = await Branch.findById(branchId).select("slug").lean().exec();
 
   if (branch?.slug) {
     revalidatePath(`/admin/${branch.slug}/menu`);
     revalidatePath(`/admin/${branch.slug}`);
   }
 
-  /**
-   * Halaman publik menu.
-   */
   revalidatePath("/menu");
 }
 
 /**
  * GET MENUS
  */
-export async function getMenus(
-  branchId?: string,
-): Promise<GetMenusResult> {
+export async function getMenus(branchId?: string): Promise<GetMenusResult> {
   try {
     await connectToDatabase();
 
@@ -198,9 +206,7 @@ export async function getMenus(
       };
     }
 
-    const activeBranch = await ensureActiveBranch(
-      authorization.branchId,
-    );
+    const activeBranch = await ensureActiveBranch(authorization.branchId);
 
     if (!activeBranch.success) {
       return {
@@ -210,17 +216,10 @@ export async function getMenus(
       };
     }
 
-    const menus = await findMenusByBranch(
-      authorization.branchId,
-    );
+    const menus = await findMenusByBranch(authorization.branchId);
 
-    /**
-     * Mongoose document perlu diserialisasi agar aman
-     * dikirim dari Server Action ke Client Component.
-     */
-    const data = JSON.parse(
-      JSON.stringify(menus),
-    ) as MenuDocument[];
+    // Pastikan data aman diserialisasi ke Client Component.
+    const data = JSON.parse(JSON.stringify(menus)) as MenuDocument[];
 
     return {
       success: true,
@@ -241,9 +240,7 @@ export async function getMenus(
 /**
  * CREATE MENU
  */
-export async function createMenu(
-  input: CreateMenuInput,
-): Promise<MenuActionResult> {
+export async function createMenu(input: CreateMenuInput): Promise<MenuActionResult> {
   try {
     const session = await auth();
 
@@ -251,17 +248,6 @@ export async function createMenu(
       return {
         success: false,
         message: "Sesi login tidak ditemukan.",
-      };
-    }
-
-    if (
-      session.user.role !== "admin" &&
-      session.user.role !== "super_admin"
-    ) {
-      return {
-        success: false,
-        message:
-          "Kamu tidak memiliki akses untuk menambahkan menu.",
       };
     }
 
@@ -289,9 +275,7 @@ export async function createMenu(
 
     await connectToDatabase();
 
-    const authorization = await getAuthorizedBranchId(
-      requestedBranchId,
-    );
+    const authorization = await getAuthorizedBranchId(requestedBranchId);
 
     if (!authorization.success) {
       return {
@@ -300,9 +284,7 @@ export async function createMenu(
       };
     }
 
-    const activeBranch = await ensureActiveBranch(
-      authorization.branchId,
-    );
+    const activeBranch = await ensureActiveBranch(authorization.branchId);
 
     if (!activeBranch.success) {
       return {
@@ -313,16 +295,19 @@ export async function createMenu(
 
     const slug = slugify(name);
 
-    const existingMenu = await findMenuBySlug(
-      authorization.branchId,
-      slug,
-    );
+    if (!slug) {
+      return {
+        success: false,
+        message: "Nama menu tidak dapat dijadikan slug yang valid.",
+      };
+    }
+
+    const existingMenu = await findMenuBySlug(authorization.branchId, slug);
 
     if (existingMenu) {
       return {
         success: false,
-        message:
-          "Menu dengan nama tersebut sudah tersedia di cabang ini.",
+        message: "Menu dengan nama tersebut sudah tersedia di cabang ini.",
       };
     }
 
@@ -358,9 +343,7 @@ export async function createMenu(
 /**
  * UPDATE MENU
  */
-export async function updateMenu(
-  input: UpdateMenuInput,
-): Promise<MenuActionResult> {
+export async function updateMenu(input: UpdateMenuInput): Promise<MenuActionResult> {
   try {
     const session = await auth();
 
@@ -368,17 +351,6 @@ export async function updateMenu(
       return {
         success: false,
         message: "Sesi login tidak ditemukan.",
-      };
-    }
-
-    if (
-      session.user.role !== "admin" &&
-      session.user.role !== "super_admin"
-    ) {
-      return {
-        success: false,
-        message:
-          "Kamu tidak memiliki akses untuk memperbarui menu.",
       };
     }
 
@@ -414,9 +386,7 @@ export async function updateMenu(
 
     await connectToDatabase();
 
-    const authorization = await getAuthorizedBranchId(
-      requestedBranchId,
-    );
+    const authorization = await getAuthorizedBranchId(requestedBranchId);
 
     if (!authorization.success) {
       return {
@@ -425,9 +395,7 @@ export async function updateMenu(
       };
     }
 
-    const activeBranch = await ensureActiveBranch(
-      authorization.branchId,
-    );
+    const activeBranch = await ensureActiveBranch(authorization.branchId);
 
     if (!activeBranch.success) {
       return {
@@ -436,60 +404,45 @@ export async function updateMenu(
       };
     }
 
-    /**
-     * Pastikan menu benar-benar milik cabang yang sedang
-     * dikelola.
-     */
-    const existingMenu = await findMenuByIdAndBranch(
-      id,
-      authorization.branchId,
-    );
+    // Pastikan menu dimiliki cabang yang sedang dikelola.
+    const existingMenu = await findMenuByIdAndBranch(id, authorization.branchId);
 
     if (!existingMenu) {
       return {
         success: false,
-        message:
-          "Menu tidak ditemukan pada cabang tersebut.",
+        message: "Menu tidak ditemukan pada cabang tersebut.",
       };
     }
 
     const slug = slugify(name);
 
-    /**
-     * Pastikan slug baru tidak bentrok dengan menu lain
-     * pada cabang yang sama.
-     */
-    const duplicateMenu = await findMenuBySlug(
-      authorization.branchId,
-      slug,
-    );
-
-    if (
-      duplicateMenu &&
-      String(duplicateMenu._id) !== String(id)
-    ) {
+    if (!slug) {
       return {
         success: false,
-        message:
-          "Menu dengan nama tersebut sudah tersedia di cabang ini.",
+        message: "Nama menu tidak dapat dijadikan slug yang valid.",
       };
     }
 
-    const updatedMenu = await updateMenuByIdAndBranch(
-      id,
-      authorization.branchId,
-      {
-        name,
-        slug,
-        description,
-        category,
-        price,
-        image,
-        isAvailable,
-        featured,
-        priceVerified,
-      },
-    );
+    const duplicateMenu = await findMenuBySlug(authorization.branchId, slug);
+
+    if (duplicateMenu && String(duplicateMenu._id) !== String(id)) {
+      return {
+        success: false,
+        message: "Menu dengan nama tersebut sudah tersedia di cabang ini.",
+      };
+    }
+
+    const updatedMenu = await updateMenuByIdAndBranch(id, authorization.branchId, {
+      name,
+      slug,
+      description,
+      category,
+      price,
+      image,
+      isAvailable,
+      featured,
+      priceVerified,
+    });
 
     if (!updatedMenu) {
       return {
@@ -517,9 +470,7 @@ export async function updateMenu(
 /**
  * DELETE MENU
  */
-export async function deleteMenu(
-  input: DeleteMenuInput,
-): Promise<MenuActionResult> {
+export async function deleteMenu(input: DeleteMenuInput): Promise<MenuActionResult> {
   try {
     const session = await auth();
 
@@ -530,32 +481,17 @@ export async function deleteMenu(
       };
     }
 
-    if (
-      session.user.role !== "admin" &&
-      session.user.role !== "super_admin"
-    ) {
-      return {
-        success: false,
-        message:
-          "Kamu tidak memiliki akses untuk menghapus menu.",
-      };
-    }
-
     const validation = deleteMenuSchema.safeParse(input);
 
     if (!validation.success) {
       return {
         success: false,
-        message:
-          "Data penghapusan menu tidak valid.",
+        message: "Data penghapusan menu tidak valid.",
         errors: validation.error.flatten().fieldErrors,
       };
     }
 
-    const {
-      id,
-      branchId: requestedBranchId,
-    } = validation.data;
+    const { id, branchId: requestedBranchId } = validation.data;
 
     if (!Types.ObjectId.isValid(id)) {
       return {
@@ -566,9 +502,7 @@ export async function deleteMenu(
 
     await connectToDatabase();
 
-    const authorization = await getAuthorizedBranchId(
-      requestedBranchId,
-    );
+    const authorization = await getAuthorizedBranchId(requestedBranchId);
 
     if (!authorization.success) {
       return {
@@ -577,9 +511,7 @@ export async function deleteMenu(
       };
     }
 
-    const activeBranch = await ensureActiveBranch(
-      authorization.branchId,
-    );
+    const activeBranch = await ensureActiveBranch(authorization.branchId);
 
     if (!activeBranch.success) {
       return {
@@ -588,27 +520,17 @@ export async function deleteMenu(
       };
     }
 
-    /**
-     * Pastikan menu benar-benar milik cabang yang sedang
-     * dikelola sebelum menghapus.
-     */
-    const existingMenu = await findMenuByIdAndBranch(
-      id,
-      authorization.branchId,
-    );
+    // Pastikan menu dimiliki cabang yang sedang dikelola.
+    const existingMenu = await findMenuByIdAndBranch(id, authorization.branchId);
 
     if (!existingMenu) {
       return {
         success: false,
-        message:
-          "Menu tidak ditemukan pada cabang tersebut.",
+        message: "Menu tidak ditemukan pada cabang tersebut.",
       };
     }
 
-    const deletedMenu = await deleteMenuByIdAndBranch(
-      id,
-      authorization.branchId,
-    );
+    const deletedMenu = await deleteMenuByIdAndBranch(id, authorization.branchId);
 
     if (!deletedMenu) {
       return {
