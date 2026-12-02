@@ -8,7 +8,7 @@ Dokumen ini berisi panduan untuk menjalankan project Data Science KOPILOGI di ko
 Pastikan struktur folder utama project kurang lebih seperti berikut:
 
 ```text
-KOPILOGI-DATA-SCIENCE/
+streamlit/
 │
 ├── app.py
 ├── api.py
@@ -35,7 +35,7 @@ KOPILOGI-DATA-SCIENCE/
 │
 ├── dokumentasi-model-prediksi.md
 ├── panduan-instalasi-dan-pengunaan.md
-└── README-chatbot.md
+└── chatbot.md
 ```
 
 ### Fungsi Folder dan File
@@ -48,7 +48,7 @@ KOPILOGI-DATA-SCIENCE/
 - `chatbot_data/`: menyimpan dataset dan knowledge base chatbot.
 - `model_data/`: menyimpan dataset training, testing, hasil evaluasi, dan model prediksi.
 - `model_kategori_menu.pkl`: model Machine Learning yang digunakan oleh API.
-- `DOKUMENTASI_MODEL_PREDIKSI.md`: dokumentasi pengembangan dan evaluasi model.
+- `dokumentasi-model-prediksi.md`: dokumentasi pengembangan dan evaluasi model.
 
 **Penting:** Jangan mengubah nama file atau memindahkan folder utama tanpa menyesuaikan lokasi file yang dipanggil dalam kode program.
 
@@ -84,7 +84,7 @@ Jika Python belum tersedia, instal Python terlebih dahulu dan aktifkan pilihan *
 1. Ekstrak folder project jika diterima dalam bentuk ZIP.
 2. Buka Visual Studio Code.
 3. Pilih **File → Open Folder**.
-4. Pilih folder `KOPILOGI-DATA-SCIENCE`.
+4. Pilih folder `streamlit`.
 5. Buka terminal melalui menu **Terminal → New Terminal**.
 
 Pastikan terminal berada di folder utama project.
@@ -446,7 +446,7 @@ Saat project dibagikan kepada anggota tim lain, pastikan file berikut ikut diser
 - `chatbot_data/`
 - `model_data/`
 - `data_cleaning.py`
-- `DOKUMENTASI_MODEL_PREDIKSI.md`
+- `dokumentasi_model_prediksi.md`
 - Script pendukung lainnya.
 
 Folder `venv/` dan `__pycache__/` tidak perlu disertakan karena dapat dibuat kembali atau dihasilkan otomatis.
