@@ -102,21 +102,6 @@ export async function findPublicMenus() {
     .lean();
 }
 
-export async function findPublicMenuBySlug(slug: string) {
-  return Menu.findOne({
-    slug,
-    isAvailable: true,
-  })
-    .populate({
-      path: "branchId",
-      match: {
-        isActive: true,
-      },
-      select: "_id name slug isActive",
-    })
-    .lean();
-}
-
 export async function findPublicMenuByBranchSlugAndSlug(branchSlug: string, slug: string) {
   const branch = await Branch.findOne({
     slug: branchSlug,

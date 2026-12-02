@@ -1,7 +1,8 @@
-
 import { z } from "zod";
 
 export const menuCategorySchema = z.enum(["Kopi", "Minuman", "Makanan"]);
+
+const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "ID tidak valid.");
 
 const imageSchema = z
   .string()
@@ -47,9 +48,9 @@ const menuFieldsSchema = z.object({
 });
 
 const optionalBranchIdSchema = {
-  // Dipakai Super Admin untuk menentukan cabang.
-  // Admin cabang tetap menggunakan branchId dari sesi login.
-  branchId: z.string().optional(),
+  // Super Admin dapat menentukan cabang.
+  // Untuk Admin, Server Action menggunakan branchId dari database.
+  branchId: objectIdSchema.optional(),
 };
 
 export const createMenuSchema = menuFieldsSchema.extend({
@@ -57,12 +58,12 @@ export const createMenuSchema = menuFieldsSchema.extend({
 });
 
 export const updateMenuSchema = menuFieldsSchema.extend({
-  id: z.string().min(1, "ID menu wajib diisi."),
+  id: objectIdSchema,
   ...optionalBranchIdSchema,
 });
 
 export const deleteMenuSchema = z.object({
-  id: z.string().min(1, "ID menu wajib diisi."),
+  id: objectIdSchema,
   ...optionalBranchIdSchema,
 });
 

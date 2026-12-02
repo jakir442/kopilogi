@@ -1,0 +1,1 @@
+Untuk halaman cabang 3 yaitu Kopilogi Hallway, sudah tutup permanen. Jadi, kami tidak buatkan halaman web untuk cabang 3. File ini hanya sebagai dokumentasi agar kedepannya kami tim developer tidak kebingungan karena halaman cabang 3 tidak ada.
