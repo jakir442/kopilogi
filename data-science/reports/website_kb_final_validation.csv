@@ -1,0 +1,7 @@
+﻿check_name,status,details
+Jumlah fitur,PASS,6 fitur
+Jumlah panduan,PASS,6 panduan
+Jumlah FAQ,PASS,12 FAQ
+Keunikan feature_id,PASS,Pemeriksaan ID fitur
+Keunikan FAQ ID,PASS,Pemeriksaan ID FAQ
+Status publikasi,PASS,FAQ masih berstatus draft

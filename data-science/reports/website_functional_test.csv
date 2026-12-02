@@ -1,0 +1,11 @@
+﻿test_id,feature,route,expected_result,actual_result,test_status,notes
+WEB-T01,Beranda,/,Halaman beranda dapat dibuka,,NOT_TESTED,
+WEB-T02,FAQ,/faq,Pertanyaan dan jawaban dapat ditampilkan,,NOT_TESTED,
+WEB-T03,Pencarian FAQ,/faq,Pencarian berdasarkan kata kunci berfungsi,,NOT_TESTED,
+WEB-T04,Filter FAQ,/faq,Filter kategori berfungsi,,NOT_TESTED,
+WEB-T05,Kopilogi Cikuray,/cabang-1,Katalog cabang Cikuray ditampilkan,,NOT_TESTED,
+WEB-T06,Waroeng Kopilogi,/cabang-2,Katalog Waroeng Kopilogi ditampilkan,,NOT_TESTED,
+WEB-T07,Kopilogi Tasik,/cabang-4,Katalog Kopilogi Tasik ditampilkan,,NOT_TESTED,
+WEB-T08,Detail Menu,/cabang-1,Halaman detail produk dapat dibuka,,NOT_TESTED,
+WEB-T09,Pencarian Menu,/cabang-1,Pencarian menu berfungsi,,NOT_TESTED,
+WEB-T10,Filter Menu,/cabang-1,Filter kategori menu berfungsi,,NOT_TESTED,

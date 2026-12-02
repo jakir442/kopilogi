@@ -1,0 +1,5 @@
+﻿aspect,result,status,notes
+Feature Inventory,6,PASS,Fitur awal telah diidentifikasi dari source code.
+Website Guides,6,PASS,Panduan penggunaan telah disusun.
+Source Traceability,6,PASS,Seluruh fitur memiliki referensi source code.
+Production Verification,0,REVIEW,Perilaku fitur pada website produksi belum diuji secara menyeluruh.

@@ -1,0 +1,76 @@
+[
+  {
+    "guide_id":"GUIDE001",
+    "feature_id":"WEB001",
+    "question":"Bagaimana cara membuka halaman utama Kopilogi?",
+    "answer":"Buka website Kopilogi untuk melihat informasi utama, menu unggulan, dan pilihan cabang.",
+    "steps":[
+      "Buka https:\/\/kopilogi-kita.vercel.app\/",
+      "Tunggu halaman beranda ditampilkan.",
+      "Pilih informasi atau cabang yang ingin dilihat."
+    ],
+    "verification_status":"code_reviewed"
+  },
+  {
+    "guide_id":"GUIDE002",
+    "feature_id":"WEB002",
+    "question":"Bagaimana cara mencari pertanyaan di halaman FAQ?",
+    "answer":"Buka halaman FAQ, masukkan kata kunci pada kolom pencarian, lalu pilih pertanyaan untuk melihat jawabannya.",
+    "steps":[
+      "Buka halaman \/faq.",
+      "Ketik kata kunci pada kolom pencarian.",
+      "Pilih kategori jika diperlukan.",
+      "Klik pertanyaan untuk menampilkan jawaban."
+    ],
+    "verification_status":"code_reviewed"
+  },
+  {
+    "guide_id":"GUIDE003",
+    "feature_id":"WEB003",
+    "question":"Bagaimana cara melihat menu Kopilogi Cikuray?",
+    "answer":"Buka halaman Kopilogi Cikuray dan lihat katalog menu yang ditampilkan.",
+    "steps":[
+      "Buka halaman \/cabang-1.",
+      "Cari bagian katalog menu.",
+      "Pilih menu untuk melihat informasi detailnya."
+    ],
+    "verification_status":"code_reviewed"
+  },
+  {
+    "guide_id":"GUIDE004",
+    "feature_id":"WEB004",
+    "question":"Bagaimana cara melihat menu Waroeng Kopilogi?",
+    "answer":"Buka halaman Waroeng Kopilogi dan lihat katalog menu yang tersedia.",
+    "steps":[
+      "Buka halaman \/cabang-2.",
+      "Cari bagian katalog menu.",
+      "Pilih menu untuk melihat informasi detailnya."
+    ],
+    "verification_status":"code_reviewed"
+  },
+  {
+    "guide_id":"GUIDE005",
+    "feature_id":"WEB005",
+    "question":"Bagaimana cara melihat menu Kopilogi Tasik?",
+    "answer":"Buka halaman Kopilogi Tasik dan lihat katalog menu yang ditampilkan.",
+    "steps":[
+      "Buka halaman \/cabang-4.",
+      "Cari bagian katalog menu.",
+      "Pilih menu untuk melihat informasi detailnya."
+    ],
+    "verification_status":"code_reviewed"
+  },
+  {
+    "guide_id":"GUIDE006",
+    "feature_id":"WEB006",
+    "question":"Bagaimana cara melihat detail sebuah menu?",
+    "answer":"Pilih menu pada katalog cabang untuk membuka halaman detail produk yang berisi nama, deskripsi, harga, dan informasi cabang.",
+    "steps":[
+      "Buka halaman cabang.",
+      "Pilih produk pada katalog.",
+      "Baca informasi pada halaman detail menu.",
+      "Gunakan tombol kembali ke cabang jika ingin melihat menu lainnya."
+    ],
+    "verification_status":"code_reviewed"
+  }
+]
