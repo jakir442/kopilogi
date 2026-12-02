@@ -30,6 +30,8 @@ type Cabang1AdminPageProps = {
   }>;
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function Cabang1AdminPage({
   searchParams,
 }: Cabang1AdminPageProps) {

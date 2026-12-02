@@ -38,7 +38,7 @@ export default async function SuperAdminSettingsPage() {
     redirect("/login");
   }
 
-  const { faqs, categories } = await getAdminFaqData();
+  const { faqs, categories, itemsPerPage } = await getAdminFaqData();
 
   return (
     <SuperAdminSettings
@@ -46,6 +46,7 @@ export default async function SuperAdminSettingsPage() {
       email={user.email}
       initialFaqs={faqs}
       initialCategories={categories}
+      initialItemsPerPage={itemsPerPage}
     />
   );
 }

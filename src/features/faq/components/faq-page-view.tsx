@@ -23,11 +23,13 @@ export type FaqItem = {
 
 type FaqPageViewProps = {
   faqs: FaqItem[];
+  itemsPerPage: number;
 };
 
-export function FaqPageView({ faqs }: FaqPageViewProps) {
+export function FaqPageView({ faqs, itemsPerPage, }: FaqPageViewProps) {
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(true);
 
@@ -54,19 +56,26 @@ export function FaqPageView({ faqs }: FaqPageViewProps) {
     });
   }, [faqs, activeCategory, search]);
 
+  const totalPages = Math.ceil(filteredFaqs.length / itemsPerPage);
+
+  const paginatedFaqs = filteredFaqs.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage,
+  );
+
   return (
     <main className="min-h-screen bg-[#f8f6f2] text-[#29251f]">
       {/* Navigation */}
       <nav className="border-b border-black/[0.06] bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-          <a href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-xl bg-[#24221e]">
               <Coffee className="size-5 text-white" />
             </div>
             <span className="text-lg font-bold tracking-[0.16em]">
               KOPILOGI
             </span>
-          </a>
+          </Link>
 
           <Link
             href="/"
@@ -144,7 +153,8 @@ export function FaqPageView({ faqs }: FaqPageViewProps) {
 
           {filteredFaqs.length > 0 ? (
             <div className="divide-y divide-neutral-100">
-              {filteredFaqs.map((faq, index) => {
+              {paginatedFaqs.map((faq, index) => {
+                const pageIndex = (currentPage - 1) * itemsPerPage + index;
                 const faqId = String(faq.id ?? faq._id ?? index);
                 const isOpen = openId === faqId;
 
@@ -196,6 +206,63 @@ export function FaqPageView({ faqs }: FaqPageViewProps) {
             </div>
           )}
         </div>
+
+        {/* Pagination */}
+{totalPages > 1 && (
+  <div className="mt-8 flex flex-col items-center gap-4">
+    <p className="text-sm text-neutral-500">
+      Halaman {currentPage} dari {totalPages}
+    </p>
+
+    <div className="flex items-center justify-center gap-2">
+      <button
+        type="button"
+        disabled={currentPage === 1}
+        onClick={() => {
+          setCurrentPage((page) => Math.max(1, page - 1));
+          setOpenId(null);
+        }}
+        className="flex size-11 items-center justify-center rounded-full border border-black/[0.12] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+        aria-label="Halaman sebelumnya"
+      >
+        ←
+      </button>
+
+      {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+        (page) => (
+          <button
+            key={page}
+            type="button"
+            onClick={() => {
+              setCurrentPage(page);
+              setOpenId(null);
+            }}
+            className={`flex size-11 items-center justify-center rounded-full border text-sm font-semibold transition ${
+              currentPage === page
+                ? "border-[#e4ad35] bg-[#e4ad35] text-[#29251f]"
+                : "border-black/[0.12] hover:bg-white"
+            }`}
+          >
+            {page}
+          </button>
+        ),
+      )}
+
+      <button
+        type="button"
+        disabled={currentPage === totalPages}
+        onClick={() => {
+          setCurrentPage((page) => Math.min(totalPages, page + 1));
+          setOpenId(null);
+        }}
+        className="flex size-11 items-center justify-center rounded-full border border-black/[0.12] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+        aria-label="Halaman berikutnya"
+      >
+        →
+      </button>
+    </div>
+  </div>
+)}
 
         {/* Contact */}
         <div className="mt-8 rounded-2xl bg-[#24221e] px-6 py-8 text-center text-white sm:px-10">

@@ -9,7 +9,7 @@ import { SiWhatsapp } from "react-icons/si";
 import type { PublicMenu, PublicMenuCategory } from "@/features/menu/types";
 import type { BranchContent } from "@/features/content/types";
 import { BranchContentSections } from "@/features/content/components/public/branch-content-sections";
-
+import type { WeeklyOpeningHours } from "@/features/branches/types";
 type BranchConcept = "modern-futuristic" | "traditional-heritage" | "contemporary-cozy";
 
 type BranchData = {
@@ -20,6 +20,7 @@ type BranchData = {
   phone: string | null;
   googleMapsUrl: string | null;
   openingHours: string | null;
+  weeklyOpeningHours?: WeeklyOpeningHours | null;
   image: string | null;
   isActive: boolean;
 };
@@ -29,6 +30,28 @@ type BranchLandingPageProps = {
   menus: PublicMenu[];
   contents?: BranchContent[];
 };
+
+const WEEKLY_DAYS = [
+  { key: "monday", label: "Senin" },
+  { key: "tuesday", label: "Selasa" },
+  { key: "wednesday", label: "Rabu" },
+  { key: "thursday", label: "Kamis" },
+  { key: "friday", label: "Jumat" },
+  { key: "saturday", label: "Sabtu" },
+  { key: "sunday", label: "Minggu" },
+] as const;
+
+/** Mengubah jadwal mingguan menjadi teks "Senin: 08:00–22:00 | Selasa: Tutup | ..." */
+function weeklyHoursToText(weekly?: WeeklyOpeningHours | null): string | null {
+  if (!weekly) return null;
+
+  return WEEKLY_DAYS.map(({ key, label }) => {
+    const day = weekly[key];
+    if (!day) return `${label}: Tutup`;
+    if (!day.isOpen) return `${label}: Tutup`;
+    return `${label}: ${day.open}–${day.close}`;
+  }).join(" | ");
+}
 
 type CategoryFilter = "Semua" | PublicMenuCategory;
 
@@ -444,7 +467,16 @@ function getServerTimeSnapshot() {
   return 0;
 }
 
-export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandingPageProps) {
+export function BranchLandingPage({
+  branch: rawBranch,
+  menus,
+  contents = [],
+}: BranchLandingPageProps) {
+  const branch: BranchData = {
+    ...rawBranch,
+    openingHours: weeklyHoursToText(rawBranch.weeklyOpeningHours) ?? rawBranch.openingHours,
+  };
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("Semua");
   const [currentPage, setCurrentPage] = useState(1);
@@ -1395,7 +1427,7 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
                 <div className="min-w-0 flex-1">
                   <h3 className="text-sm font-semibold">Jam operasional</h3>
 
-                  <div className={`mt-3 grid grid-cols-3 gap-2`}>
+                  <div className={`mt-3 grid grid-cols-3 gap-1.5 sm:gap-2`}>
                     {branch.openingHours
                       .split("|")
                       .map((item) => item.trim())
@@ -1412,7 +1444,7 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
                         return (
                           <div
                             key={`${day}-${index}`}
-                            className={`flex min-w-0 flex-col justify-between gap-2 rounded-xl border px-3 py-3 ${
+                            className={`flex min-w-0 flex-col justify-between gap-1.5 rounded-xl border px-2 py-2.5 sm:px-3 sm:py-3 ${
                               theme.line
                             } ${isCikuray ? "bg-white/[0.025]" : "bg-black/[0.015]"}`}
                           >
@@ -1420,7 +1452,7 @@ export function BranchLandingPage({ branch, menus, contents = [] }: BranchLandin
                               {day}
                             </span>
 
-                            <span className="break-words text-right text-xs font-semibold sm:text-sm">
+                            <span className="whitespace-nowrap text-right text-[11px] font-semibold tracking-tight sm:text-sm">
                               {hours}
                             </span>
                           </div>

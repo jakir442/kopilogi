@@ -24,6 +24,7 @@ import {
   deleteFaq,
   deleteFaqCategory,
   updateFaq,
+  updateFaqSettings,
   type FaqAdminItem,
 } from "@/features/faq/actions/faq.actions";
 
@@ -32,6 +33,7 @@ type SuperAdminSettingsProps = {
   email: string;
   initialFaqs: FaqAdminItem[];
   initialCategories: string[];
+  initialItemsPerPage: number;
 };
 
 type FAQ = FaqAdminItem;
@@ -44,11 +46,14 @@ type Notice = {
 export function SuperAdminSettings({
   initialFaqs,
   initialCategories,
+  initialItemsPerPage,
 }: SuperAdminSettingsProps) {
   const [activeTab, setActiveTab] = useState<"faq" | "category">("faq");
 
   const [faqs, setFaqs] = useState<FAQ[]>(initialFaqs);
   const [categories, setCategories] = useState<string[]>(initialCategories);
+  const [itemsPerPage, setItemsPerPage] = useState(initialItemsPerPage);
+  const [settingsSaving, setSettingsSaving] = useState(false);
 
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -389,7 +394,66 @@ export function SuperAdminSettings({
             <p className="mt-1 text-sm text-neutral-500">FAQ Draft</p>
           </div>
         </div>
+        {/* Pengaturan Tampilan FAQ */}
+<section className="mb-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm sm:p-7">
+  <div className="mb-5">
+    <h2 className="font-semibold">Pengaturan Tampilan FAQ</h2>
+    <p className="mt-1 text-sm text-neutral-500">
+      Atur jumlah pertanyaan yang ditampilkan dalam satu halaman FAQ publik.
+    </p>
+  </div>
 
+  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="w-full sm:max-w-xs">
+      <label
+        htmlFor="faq-items-per-page"
+        className="text-sm font-medium"
+      >
+        Jumlah FAQ per halaman
+      </label>
+
+      <select
+        id="faq-items-per-page"
+        value={itemsPerPage}
+        onChange={(event) => setItemsPerPage(Number(event.target.value))}
+        className={inputClass}
+        disabled={settingsSaving}
+      >
+        <option value={5}>5 FAQ</option>
+        <option value={10}>10 FAQ</option>
+        <option value={15}>15 FAQ</option>
+        <option value={20}>20 FAQ</option>
+      </select>
+    </div>
+
+    <button
+      type="button"
+      disabled={settingsSaving}
+      onClick={async () => {
+        setSettingsSaving(true);
+
+        try {
+          const result = await updateFaqSettings(itemsPerPage);
+
+          setNotice({
+            type: result.success ? "success" : "error",
+            message: result.message,
+          });
+        } catch {
+          setNotice({
+            type: "error",
+            message: "Gagal menyimpan pengaturan FAQ.",
+          });
+        } finally {
+          setSettingsSaving(false);
+        }
+      }}
+      className="inline-flex h-11 items-center justify-center rounded-xl bg-[#24221e] px-5 text-sm font-medium text-white transition hover:bg-[#806646] disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      {settingsSaving ? "Menyimpan..." : "Simpan Pengaturan"}
+    </button>
+  </div>
+</section>
         {/* Tabs */}
         <div className="mb-6 flex gap-2 border-b border-neutral-200">
           <button

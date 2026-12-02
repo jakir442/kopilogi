@@ -60,3 +60,25 @@ if (process.env.NODE_ENV !== "production") {
 export const Faq = models.Faq || model("Faq", faqSchema);
 export const FaqCategory =
   models.FaqCategory || model("FaqCategory", faqCategorySchema);
+
+const faqSettingSchema = new Schema(
+  {
+    key: {
+      type: String,
+      default: "default",
+      unique: true,
+      required: true,
+    },
+    itemsPerPage: {
+      type: Number,
+      enum: [5, 10, 15, 20],
+      default: 5,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+export const FaqSetting =
+  models.FaqSetting || model("FaqSetting", faqSettingSchema);

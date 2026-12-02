@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import { auth } from "@/auth";
 import { connectToDatabase } from "@/lib/mongodb";
-import { Faq, FaqCategory } from "@/features/faq/models/faq.model";
+import { Faq, FaqCategory, FaqSetting } from "@/features/faq/models/faq.model";
 
 export type FaqStatus = "Draft" | "Published";
 
@@ -23,6 +23,7 @@ export type FaqInput = Omit<FaqAdminItem, "id">;
 export type FaqAdminData = {
   faqs: FaqAdminItem[];
   categories: string[];
+  itemsPerPage: number;
 };
 
 export type FaqActionResult<T = undefined> = {
@@ -86,10 +87,15 @@ export async function getAdminFaqData(): Promise<FaqAdminData> {
     .sort({ createdAt: 1 })
     .lean()
     .exec()) as unknown as { name: string }[];
+  
+  const setting = await FaqSetting.findOne({ key: "default" })
+  .lean()
+  .exec();
 
   return {
     faqs: faqDocs.map(toItem),
     categories: categoryDocs.map((doc) => doc.name),
+    itemsPerPage: setting?.itemsPerPage ?? 5,
   };
 }
 
@@ -216,7 +222,6 @@ export async function addFaqCategory(
     }
 
     await FaqCategory.create({ name: parsed.data });
-
     revalidatePath("/faq");
 
     return {
@@ -250,6 +255,61 @@ export async function deleteFaqCategory(name: string): Promise<FaqActionResult> 
     return { success: true, message: "Kategori berhasil dihapus." };
   } catch (error: unknown) {
     console.error("deleteFaqCategory error:", error);
-    return { success: false, message: "Gagal menghapus kategori. Silakan coba lagi." };
+    return {
+      success: false,
+      message: "Gagal menghapus kategori. Silakan coba lagi.",
+    };
+  }
+}
+
+// Schema validasi pengaturan FAQ
+const faqSettingSchema = z.object({
+  itemsPerPage: z.union([
+    z.literal(5),
+    z.literal(10),
+    z.literal(15),
+    z.literal(20),
+  ]),
+});
+
+// Menyimpan pengaturan jumlah FAQ per halaman
+export async function updateFaqSettings(
+  itemsPerPage: number,
+): Promise<FaqActionResult<number>> {
+  try {
+    if (!(await isSuperAdmin())) return forbidden();
+
+    const parsed = faqSettingSchema.safeParse({ itemsPerPage });
+
+    if (!parsed.success) {
+      return {
+        success: false,
+        message: "Jumlah FAQ per halaman tidak valid.",
+      };
+    }
+
+    await connectToDatabase();
+
+    await FaqSetting.findOneAndUpdate(
+      { key: "default" },
+      { $set: { itemsPerPage: parsed.data.itemsPerPage } },
+      { upsert: true, new: true, runValidators: true },
+    );
+
+    revalidatePath("/faq");
+    revalidatePath("/admin/super-admin/settings");
+
+    return {
+      success: true,
+      message: "Pengaturan FAQ berhasil disimpan.",
+      data: parsed.data.itemsPerPage,
+    };
+  } catch (error: unknown) {
+    console.error("updateFaqSettings error:", error);
+
+    return {
+      success: false,
+      message: "Gagal menyimpan pengaturan FAQ.",
+    };
   }
 }
