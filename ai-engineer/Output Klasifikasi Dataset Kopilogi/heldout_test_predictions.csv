@@ -1,0 +1,15 @@
+menu_name,category,description,branch_ids,predicted_category,is_correct
+Freefrapp Candy Gum,Freefrapp,Minuman Freefrapp dengan varian rasa Candy Gum. Minuman frappé dengan varian rasa Candy Gum.,"BR001, BR003",Freefrapp,True
+Mala Chicken Pasta,Pasta,Hidangan pasta dengan perpaduan cita rasa mala dan ayam. Pasta dengan ayam dan bumbu mala bercita rasa pedas.,"BR001, BR003",Pasta,True
+Nasi telur,Nasi,Hidangan nasi dengan tambahan telur sebagai lauk utama.,BR002,Nasi,True
+Es Kopilogi Jelly Cafe,Es Kopilogi,Minuman Es Kopilogi dengan varian Jelly Cafe. Minuman Es Kopilogi dengan tambahan jelly.,"BR001, BR003",Es Kopilogi,True
+Freefrapp Yugo Mango,Freefrapp,Minuman Freefrapp dengan varian rasa Yugo Mango. Minuman frappé dengan varian rasa Yugo Mango.,"BR001, BR003",Freefrapp,True
+Indomie goreng jumbo matah,Indomie Series,Indomie goreng porsi jumbo dengan cita rasa sambal matah.,BR002,Indomie Series,True
+"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",Opieun,"Roti kukus dengan satu pilihan rasa, yaitu cokelat, blueberry, keju, atau sarikaya.",BR002,Opieun,True
+Nasi kremes telur brekele,Nasi,Hidangan nasi kremes yang disajikan dengan telur brekele.,BR002,Nasi,True
+Risoles,Bites & Fries,Camilan gurih berupa risoles yang cocok disajikan sebagai makanan pendamping. Camilan risoles dalam ukuran sajian bites.,"BR001, BR003",Opieun,False
+French Fries,Bites & Fries,Kentang goreng yang disajikan sebagai camilan atau makanan pendamping. Kentang goreng sebagai camilan pendamping.,"BR001, BR003",Bites & Fries,True
+Nasi kuning abon,Nasi,Nasi kuning yang disajikan dengan tambahan abon.,BR002,Nasi,True
+Nasi kuning tongkol,Nasi,Nasi kuning yang disajikan dengan lauk ikan tongkol.,BR002,Nasi,True
+Shaken Lemonade Peach Tea,Mocktail Shaken,Minuman lemonade dengan perpaduan cita rasa peach dan teh. Minuman teh persik dengan lemonade yang dikocok.,"BR001, BR003",Mocktail Shaken,True
+Sosis solo,Opieun,Camilan khas berupa sosis solo dengan isian dan kulit pembungkus.,BR002,Bites & Fries,False
