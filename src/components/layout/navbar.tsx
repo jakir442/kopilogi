@@ -21,7 +21,7 @@ const branches = [
     href: "/cabang-2",
   },
   {
-    number: "04",
+    number: "03",
     name: "Kopilogi Tasik",
     city: "Tasikmalaya",
     href: "/cabang-4",

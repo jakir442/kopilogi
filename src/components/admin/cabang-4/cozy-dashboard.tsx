@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Armchair,
   ArrowLeft,
   ArrowUpRight,
   BarChart3,
@@ -13,18 +20,20 @@ import {
   CircleUserRound,
   Clock3,
   Coffee,
+  Command,
   ExternalLink,
+  Globe2,
   LogOut,
   MapPin,
   Menu as MenuIcon,
+  MessageSquareText,
   Phone,
   Settings,
   ShoppingBag,
   Sparkles,
   Users,
+  Wifi,
   X,
-  MessageSquareText,
-  Globe2,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -42,20 +51,21 @@ import {
   CozyBranchSettings,
   type BranchSettingsValues,
 } from "@/components/admin/cabang-4/branch-settings";
+import { TableManagement } from "@/components/admin/cabang-4/table-management";
+import type { TableData } from "@/features/tables/types/table.types";
 
-type AdminTab = "dashboard" | "menu" | "customers" | "content" | "settings";
+type AdminTab = "dashboard" | "menu" | "tables" | "customers" | "content" | "settings";
 
 type CozyDashboardProps = {
   name: string;
   email: string;
   branch: BranchDocument | null;
   menus: MenuData[];
+  tables: TableData[];
   onSignOut: () => Promise<void>;
   isSuperAdmin?: boolean;
   activeTab?: AdminTab;
-  onSaveSettings?: (
-    values: BranchSettingsValues,
-  ) => Promise<{ success: boolean; message: string }>;
+  onSaveSettings?: (values: BranchSettingsValues) => Promise<{ success: boolean; message: string }>;
 };
 
 type NavigationItem = {
@@ -72,6 +82,43 @@ type StatCardProps = {
   value: string;
   description: string;
   delay?: number;
+};
+
+type BranchDashboardData = BranchDocument & {
+  weeklyOpeningHours?: WeeklyOpeningHours;
+  openingTime?: string;
+  closingTime?: string;
+  partnerships?: {
+    name: string;
+    url?: string;
+  }[];
+};
+
+const COLORS = {
+  background: "#F4F3EF",
+  surface: "#FFFFFF",
+  text: "#2C302E",
+  green: "#4A6B53",
+  greenDark: "#344B3A",
+  greenLight: "#E8EEE7",
+  gold: "#E5A93C",
+  muted: "#747A74",
+  border: "#C0C4C6",
+} as const;
+
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 16,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: "easeOut" as const,
+    },
+  },
 };
 
 const navigationItems: NavigationItem[] = [
@@ -104,45 +151,70 @@ const navigationItems: NavigationItem[] = [
     tab: "content",
   },
   {
+    label: "Pengaturan Meja",
+    description: "Kelola data dan konfigurasi meja cabang",
+    href: "/admin/cabang-4?tab=tables",
+    icon: Armchair,
+    tab: "tables",
+  },
+  {
     label: "Pengaturan",
-    description: "Pengaturan cabang",
+    description: "Pengaturan informasi dan operasional cabang",
     href: "/admin/cabang-4?tab=settings",
     icon: Settings,
     tab: "settings",
   },
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: "easeOut" as const,
-    },
-  },
-};
+/**
+ * Berlangganan perubahan waktu setiap satu menit.
+ */
+function subscribeToMinuteChanges(onStoreChange: () => void) {
+  const timer = setInterval(onStoreChange, 60_000);
+
+  return () => clearInterval(timer);
+}
+
+/**
+ * Snapshot waktu browser.
+ */
+function getClientTimeSnapshot(): number | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  return Math.floor(Date.now() / 60_000);
+}
+
+/**
+ * Snapshot server untuk menjaga konsistensi hydration.
+ */
+function getServerTimeSnapshot(): number | null {
+  return null;
+}
 
 function StatCard({ icon, label, value, description, delay = 0 }: StatCardProps) {
   return (
     <motion.article
       variants={fadeUp}
       transition={{ delay }}
-      className="group relative overflow-hidden rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.07)]"
+      className="group relative overflow-hidden rounded-2xl border border-[#C0C4C6]/60 bg-white p-5 shadow-[0_8px_28px_rgba(44,48,46,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4A6B53]/25 hover:shadow-[0_16px_36px_rgba(44,48,46,0.075)]"
     >
-      <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-black/[0.025] transition-transform duration-500 group-hover:scale-150" />
+      <div
+        aria-hidden="true"
+        className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#4A6B53]/[0.045] transition-transform duration-500 group-hover:scale-150"
+      />
 
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-neutral-500">
-            {label}
-          </p>
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950">{value}</p>
-          <p className="mt-1 text-sm leading-5 text-neutral-500">{description}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#747A74]">{label}</p>
+
+          <p className="mt-3 text-3xl font-semibold tracking-tight text-[#2C302E]">{value}</p>
+
+          <p className="mt-1 text-sm leading-5 text-[#747A74]">{description}</p>
         </div>
 
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-950 text-white">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8EEE7] text-[#4A6B53] transition-colors group-hover:bg-[#4A6B53] group-hover:text-white">
           {icon}
         </div>
       </div>
@@ -161,13 +233,15 @@ function SectionTitle({
 }) {
   return (
     <div>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 sm:text-[11px]">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#4A6B53] sm:text-[11px]">
         {eyebrow}
       </p>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl">
+
+      <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#2C302E] sm:text-2xl">
         {title}
       </h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-500">{description}</p>
+
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#747A74]">{description}</p>
     </div>
   );
 }
@@ -192,22 +266,19 @@ function NavigationLink({
       onClick={onNavigate}
       aria-current={isActive ? "page" : undefined}
       title={item.description}
-      className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors duration-200 ${
-        mobile
-          ? isActive
-            ? "bg-neutral-950 text-white"
-            : "text-neutral-600 hover:bg-neutral-100"
-          : isActive
-            ? "bg-white text-neutral-950 shadow-sm"
-            : "text-white/55 hover:bg-white/[0.07] hover:text-white"
+      className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-all duration-200 ${
+        isActive
+          ? "bg-[#E8EEE7] text-[#344B3A] shadow-sm"
+          : mobile
+            ? "text-white/65 hover:bg-white/[0.07] hover:text-white"
+            : "text-white/65 hover:bg-white/[0.07] hover:text-white"
       }`}
     >
       <Icon className="h-[18px] w-[18px] shrink-0" />
-      <span className="flex-1">{item.label}</span>
 
-      {isActive && (
-        <ChevronRight className={`h-4 w-4 ${mobile ? "text-white/70" : "text-neutral-400"}`} />
-      )}
+      <span className="flex-1 font-medium">{item.label}</span>
+
+      {isActive && <ChevronRight className="h-4 w-4 text-[#4A6B53]" />}
     </Link>
   );
 }
@@ -217,10 +288,10 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
     <Link
       href="/admin/cabang-4"
       className="group flex items-center gap-3"
-      aria-label="Kopilogi Cabang 4 — Dashboard"
+      aria-label="Kopilogi Tasik — Dashboard"
     >
       <div
-        className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white text-neutral-950 transition-transform duration-300 group-hover:-rotate-3 ${
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm transition-transform duration-300 group-hover:-rotate-3 ${
           mobile ? "h-9 w-9" : "h-10 w-10"
         }`}
       >
@@ -234,10 +305,14 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
         />
       </div>
 
-      <div>
-        <p className="text-sm font-semibold tracking-[0.08em] text-white">KOPILOGI Tasik</p>
-        <p className="mt-0.5 text-[9px] uppercase tracking-[0.18em] text-white/40">
-          Tasik · Branch 04
+      <div className="min-w-0">
+        <p className="text-sm font-semibold tracking-[0.08em] text-white">
+          KOPILOGI
+          <span className="ml-1 text-[#E5A93C]">TASIK</span>
+        </p>
+
+        <p className="mt-0.5 text-[9px] uppercase tracking-[0.18em] text-white/45">
+          Contemporary Cozy · 04
         </p>
       </div>
     </Link>
@@ -255,14 +330,16 @@ function UserIdentity({
 }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10">
-        <CircleUserRound className="h-[18px] w-[18px] text-white/75" />
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.08]">
+        <CircleUserRound className="h-[18px] w-[18px] text-[#E5A93C]" />
       </div>
 
       <div className="min-w-0">
         <p className="truncate text-sm font-medium text-white">{name}</p>
-        <p className="truncate text-xs text-white/40">{email}</p>
-        {mobile && <p className="mt-1 text-[10px] text-white/35">Administrator Cabang 4</p>}
+
+        <p className="truncate text-xs text-white/45">{email}</p>
+
+        {mobile && <p className="mt-1 text-[10px] text-white/40">Administrator Cabang 4</p>}
       </div>
     </div>
   );
@@ -273,54 +350,56 @@ export function CozyDashboard({
   email,
   branch,
   menus,
+  tables,
   onSignOut,
   isSuperAdmin = false,
   activeTab = "dashboard",
   onSaveSettings,
 }: CozyDashboardProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [now, setNow] = useState<Date | null>(null);
   const [showAllDays, setShowAllDays] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
-  const branchName = branch?.name ?? "Kopilogi Cabang 4";
+  const timeSnapshot = useSyncExternalStore(
+    subscribeToMinuteChanges,
+    getClientTimeSnapshot,
+    getServerTimeSnapshot,
+  );
+
+  const now = timeSnapshot === null ? null : new Date(timeSnapshot * 60_000);
+
+  const branchName = branch?.name ?? "Kopilogi Tasik";
   const branchAddress = branch?.address ?? "Informasi alamat cabang belum tersedia.";
+
   const firstName = name.trim().split(/\s+/)[0] || "Admin";
 
-  const branchView = branch as
-    | (BranchDocument & {
-        weeklyOpeningHours?: WeeklyOpeningHours;
-        openingTime?: string;
-        closingTime?: string;
-        partnerships?: { name: string; url?: string }[];
-      })
-    | null;
+  const branchView = branch as BranchDashboardData | null;
 
   const openingSource = {
     weekly: branchView?.weeklyOpeningHours,
     openingTime: branchView?.openingTime,
     closingTime: branchView?.closingTime,
   };
+
   const schedule = resolveSchedule(openingSource);
   const hasWeeklySchedule = Boolean(branchView?.weeklyOpeningHours);
+
   const openingStatus = now ? getOpeningStatus(openingSource, now) : null;
+
   const todayKey = now ? getTodayKey(now) : null;
   const partnerships = branchView?.partnerships ?? [];
+
   const visibleDays = schedule
     ? showAllDays
       ? WEEK_DAYS
       : WEEK_DAYS.filter((day) => day.key === todayKey)
     : [];
-  const formatTime = (value: string) => value.replace(":", ".");
 
-  // Diisi setelah mount supaya tidak terjadi hydration mismatch
-  useEffect(() => {
-    setNow(new Date());
-    const timer = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(timer);
-  }, []);
+  const formatTime = (value: string) => value.replace(":", ".");
 
   useEffect(() => {
     const root = document.documentElement;
+
     root.classList.add("cozy-theme");
 
     return () => {
@@ -332,10 +411,13 @@ export function CozyDashboard({
     if (!mobileOpen) return;
 
     const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -346,27 +428,74 @@ export function CozyDashboard({
     };
   }, [mobileOpen]);
 
-  const closeMobileMenu = () => setMobileOpen(false);
-
-  const handleSignOut = () => {
-    closeMobileMenu();
-    void onSignOut();
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
   };
+
+  const handleSignOut = async () => {
+    if (signingOut) return;
+
+    closeMobileMenu();
+    setSigningOut(true);
+
+    try {
+      await onSignOut();
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
+  const renderTablesContent = () => (
+    <div className="min-h-screen bg-[#F4F3EF]">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <TableManagement
+          branchSlug={branch?.slug ?? "cabang-4"}
+          branchName={branch?.name ?? "Kopilogi Tasik"}
+          initialTables={tables}
+        />
+      </div>
+    </div>
+  );
+
+  const renderSettingsContent = () => (
+    <div className="min-h-screen bg-[#F4F3EF]">
+      <CozyBranchSettings
+        initialData={{
+          name: branch?.name ?? "",
+          address: branch?.address ?? "",
+          phone: branch?.phone ?? "",
+          googleMapsUrl: branch?.googleMapsUrl ?? "",
+          weeklyOpeningHours: branchView?.weeklyOpeningHours,
+          openingTime: branchView?.openingTime,
+          closingTime: branchView?.closingTime,
+          partnerships: (branchView?.partnerships ?? []).map((partner) => ({
+            name: partner.name,
+            url: partner.url ?? "",
+          })),
+        }}
+        onSave={onSaveSettings}
+      />
+    </div>
+  );
 
   const renderContent = () => {
     if (activeTab === "menu") {
       return (
-        <MenuManagement
-          initialMenus={menus}
-          branchId={branch?._id ? String(branch._id) : undefined}
-          theme="contemporary-cozy"
-        />
+        <div className="min-h-screen bg-[#F4F3EF]">
+          <div className="mx-auto w-full max-w-[1600px]">
+            <MenuManagement
+              initialMenus={menus}
+              branchId={branch?._id ? String(branch._id) : undefined}
+              theme="contemporary-cozy"
+            />
+          </div>
+        </div>
       );
     }
 
     if (activeTab === "customers") {
       return (
-        <div className="min-h-screen bg-[#F5F5F3]">
+        <div className="min-h-screen bg-[#F4F3EF]">
           <div className="mx-auto w-full max-w-[1600px]">
             <CustomerManagement
               branchId={branch?._id ? String(branch._id) : undefined}
@@ -392,32 +521,17 @@ export function CozyDashboard({
       );
     }
 
-    if (activeTab === "settings") {
-      return (
-        <div className="min-h-screen bg-[#F5F5F3]">
-          <CozyBranchSettings
-            initialData={{
-              name: branch?.name ?? "",
-              address: branch?.address ?? "",
-              phone: branch?.phone ?? "",
-              googleMapsUrl: branch?.googleMapsUrl ?? "",
-              weeklyOpeningHours: branchView?.weeklyOpeningHours,
-              openingTime: branchView?.openingTime,
-              closingTime: branchView?.closingTime,
-              partnerships: (branchView?.partnerships ?? []).map((partner) => ({
-                name: partner.name,
-                url: partner.url ?? "",
-              })),
-            }}
-            onSave={onSaveSettings}
-          />
-        </div>
-      );
+    if (activeTab === "tables") {
+      return renderTablesContent();
     }
 
-    // Dashboard utama tetap ditampilkan pada tab dashboard.
+    if (activeTab === "settings") {
+      return renderSettingsContent();
+    }
+
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
+        {/* Workspace toolbar */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -425,25 +539,28 @@ export function CozyDashboard({
           className="mb-8 hidden items-center justify-between gap-4 lg:flex"
         >
           <div>
-            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-400">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#4A6B53]">
               Admin Workspace
             </p>
-            <p className="mt-1 text-sm text-neutral-500">{branchName} · Cabang 04</p>
+
+            <p className="mt-1 text-sm text-[#747A74]">{branchName} · Cabang 04</p>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 items-center gap-2 rounded-xl border border-black/[0.07] bg-white px-3 text-neutral-500">
-              <Bell className="h-4 w-4" />
+            <div className="flex h-10 items-center gap-2 rounded-xl border border-[#C0C4C6]/60 bg-white px-3 text-[#747A74]">
+              <Bell className="h-4 w-4 text-[#4A6B53]" />
               <span className="text-xs">Panel administrasi</span>
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-black/[0.07] bg-white px-3 py-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-950 text-white">
+            <div className="flex items-center gap-3 rounded-xl border border-[#C0C4C6]/60 bg-white px-3 py-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4A6B53] text-white">
                 <CircleUserRound className="h-4 w-4" />
               </div>
+
               <div className="max-w-[180px]">
-                <p className="truncate text-xs font-semibold text-neutral-900">{name}</p>
-                <p className="truncate text-[10px] text-neutral-400">Administrator</p>
+                <p className="truncate text-xs font-semibold text-[#2C302E]">{name}</p>
+
+                <p className="truncate text-[10px] text-[#747A74]">Administrator</p>
               </div>
             </div>
           </div>
@@ -454,58 +571,66 @@ export function CozyDashboard({
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative isolate overflow-hidden rounded-[26px] bg-[#111111] px-5 py-8 text-white shadow-[0_20px_60px_rgba(0,0,0,0.10)] sm:rounded-[28px] sm:px-8 sm:py-10 lg:px-10 lg:py-12"
+          className="relative isolate overflow-hidden rounded-[26px] border border-[#344B3A]/20 bg-gradient-to-br from-[#344B3A] via-[#4A6B53] to-[#536E55] px-5 py-8 text-white shadow-[0_20px_55px_rgba(52,75,58,0.16)] sm:rounded-[28px] sm:px-8 sm:py-10 lg:px-10 lg:py-12"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border border-white/[0.10]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full border border-white/[0.08]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-[22%] h-48 w-48 rounded-full border border-white/[0.06]"
+            className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border border-white/[0.12]"
           />
 
           <div
             aria-hidden="true"
-            className="absolute right-8 top-8 hidden grid-cols-3 gap-2 opacity-20 sm:grid"
+            className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full border border-white/[0.10]"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 right-[22%] h-48 w-48 rounded-full border border-[#E5A93C]/20"
+          />
+
+          <div
+            aria-hidden="true"
+            className="absolute -right-8 bottom-8 h-32 w-32 rounded-full bg-[#E5A93C]/10 blur-2xl"
+          />
+
+          <div
+            aria-hidden="true"
+            className="absolute right-8 top-8 hidden grid-cols-3 gap-2 opacity-40 sm:grid"
           >
             {Array.from({ length: 9 }).map((_, index) => (
-              <span key={index} className="h-1.5 w-1.5 rounded-full bg-white" />
+              <span key={index} className="h-1.5 w-1.5 rounded-full bg-[#E5A93C]" />
             ))}
           </div>
 
           <div className="relative max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] px-3 py-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-white/70" />
-              <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-white/65 sm:text-[10px]">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-[#E5A93C]" />
+
+              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/80 sm:text-[10px]">
                 Contemporary Cozy · Cabang 04
               </span>
             </div>
 
-            <p className="text-sm font-medium uppercase tracking-[0.16em] text-white/45">
+            <p className="text-sm font-medium uppercase tracking-[0.16em] text-white/65">
               Selamat datang, {firstName}.
             </p>
 
             <h1 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-              A Different Space,
+              A Space to Feel
               <br />
-              <span className="text-white/45">A Better Experience.</span>
+              <span className="text-[#E5A93C]">Good, Every Day.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
-              Kelola informasi Kopilogi Cabang 4 melalui ruang kerja yang sederhana, nyaman, dan
-              terstruktur. Pastikan informasi menu serta identitas cabang selalu akurat untuk
-              pelanggan.
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
+              Kelola informasi Kopilogi Tasik melalui ruang kerja yang nyaman, natural, dan
+              terstruktur. Jaga agar informasi menu, identitas cabang, serta pengalaman pelanggan
+              selalu konsisten.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/admin/cabang-4?tab=menu"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-neutral-950 transition-all hover:-translate-y-0.5 hover:bg-neutral-200"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#E5A93C] px-4 py-2.5 text-sm font-semibold text-[#2C302E] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#F0BB56]"
               >
                 <Coffee className="h-4 w-4" />
                 Kelola Menu
@@ -514,7 +639,7 @@ export function CozyDashboard({
 
               <Link
                 href="/admin/cabang-4?tab=customers"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.10] hover:text-white"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.14]"
               >
                 <MessageSquareText className="h-4 w-4" />
                 Pelanggan
@@ -525,7 +650,7 @@ export function CozyDashboard({
                   href={branch.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.10] hover:text-white"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.14]"
                 >
                   <MapPin className="h-4 w-4" />
                   Lihat Lokasi
@@ -536,8 +661,9 @@ export function CozyDashboard({
           </div>
 
           <div className="pointer-events-none absolute bottom-7 right-8 hidden text-right sm:block">
-            <p className="text-[9px] uppercase tracking-[0.25em] text-white/30">Branch</p>
-            <p className="mt-1 text-6xl font-semibold leading-none tracking-[-0.08em] text-white/[0.08]">
+            <p className="text-[9px] uppercase tracking-[0.25em] text-white/45">Branch</p>
+
+            <p className="mt-1 text-6xl font-semibold leading-none tracking-[-0.08em] text-white/[0.10]">
               04
             </p>
           </div>
@@ -559,6 +685,7 @@ export function CozyDashboard({
               description="Ringkasan menu belum tersedia"
               delay={0.05}
             />
+
             <StatCard
               icon={<ShoppingBag className="h-4 w-4" />}
               label="Pesanan"
@@ -566,6 +693,7 @@ export function CozyDashboard({
               description="Belum terhubung ke sistem pesanan"
               delay={0.1}
             />
+
             <StatCard
               icon={<Users className="h-4 w-4" />}
               label="Pelanggan"
@@ -573,6 +701,7 @@ export function CozyDashboard({
               description="Data pelanggan belum tersedia"
               delay={0.15}
             />
+
             <StatCard
               icon={<BarChart3 className="h-4 w-4" />}
               label="Performa"
@@ -583,95 +712,125 @@ export function CozyDashboard({
           </motion.div>
         </motion.section>
 
-        {/* Branch information and quick actions */}
+        {/* Informasi cabang dan aksi cepat */}
         <section className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_0.85fr]">
           <motion.article
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.025)] sm:p-6"
+            className="rounded-2xl border border-[#C0C4C6]/60 bg-white p-5 shadow-[0_8px_28px_rgba(44,48,46,0.025)] sm:p-6"
           >
             <SectionTitle
               eyebrow="Branch Information"
               title="Identitas Cabang"
-              description="Informasi dasar yang digunakan untuk merepresentasikan Kopilogi Cabang 4."
+              description="Informasi dasar yang digunakan untuk merepresentasikan Kopilogi Tasik."
             />
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-[#F5F5F3] p-4">
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <Building2 className="h-4 w-4" />
+              <div className="rounded-xl border border-[#C0C4C6]/35 bg-[#F4F3EF] p-4">
+                <div className="flex items-center gap-2 text-[#747A74]">
+                  <Building2 className="h-4 w-4 text-[#4A6B53]" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.15em]">
                     Nama Cabang
                   </span>
                 </div>
-                <p className="mt-2 text-sm font-semibold text-neutral-900">{branchName}</p>
+
+                <p className="mt-2 text-sm font-semibold text-[#2C302E]">{branchName}</p>
               </div>
 
-              <div className="rounded-xl bg-[#F5F5F3] p-4">
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <MapPin className="h-4 w-4" />
+              <div className="rounded-xl border border-[#C0C4C6]/35 bg-[#F4F3EF] p-4">
+                <div className="flex items-center gap-2 text-[#747A74]">
+                  <MapPin className="h-4 w-4 text-[#4A6B53]" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.15em]">
                     Lokasi
                   </span>
                 </div>
-                <p className="mt-2 line-clamp-3 text-sm font-medium leading-5 text-neutral-800">
+
+                <p className="mt-2 line-clamp-3 text-sm font-medium leading-5 text-[#2C302E]">
                   {branchAddress}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F5F5F3] p-4">
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <Coffee className="h-4 w-4" />
+              <div className="rounded-xl border border-[#C0C4C6]/35 bg-[#F4F3EF] p-4">
+                <div className="flex items-center gap-2 text-[#747A74]">
+                  <Coffee className="h-4 w-4 text-[#4A6B53]" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.15em]">
                     Konsep
                   </span>
                 </div>
-                <p className="mt-2 text-sm font-semibold text-neutral-900">Contemporary Cozy</p>
+
+                <p className="mt-2 text-sm font-semibold text-[#2C302E]">Contemporary Cozy</p>
+
+                <p className="mt-1 text-xs leading-5 text-[#747A74]">
+                  Natural, modern, dan nyaman.
+                </p>
               </div>
 
-              <div className="rounded-xl bg-[#F5F5F3] p-4">
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <CircleUserRound className="h-4 w-4" />
+              <div className="rounded-xl border border-[#C0C4C6]/35 bg-[#F4F3EF] p-4">
+                <div className="flex items-center gap-2 text-[#747A74]">
+                  <CircleUserRound className="h-4 w-4 text-[#4A6B53]" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.15em]">
                     Administrator
                   </span>
                 </div>
-                <p className="mt-2 break-words text-sm font-semibold text-neutral-900">{email}</p>
+
+                <p className="mt-2 break-words text-sm font-semibold text-[#2C302E]">{email}</p>
               </div>
 
-              <div className="rounded-xl bg-[#F5F5F3] p-4">
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <Clock3 className="h-4 w-4" />
+              <div className="rounded-xl border border-[#C0C4C6]/35 bg-[#F4F3EF] p-4">
+                <div className="flex items-center gap-2 text-[#747A74]">
+                  <Clock3 className="h-4 w-4 text-[#4A6B53]" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.15em]">
                     Status Operasional
                   </span>
                 </div>
+
                 {openingStatus ? (
-                  <p
-                    className={`mt-2 text-sm font-semibold ${
-                      openingStatus.isOpen ? "text-emerald-700" : "text-red-700"
-                    }`}
-                  >
-                    {openingStatus.label} · {openingStatus.detail}
-                  </p>
+                  <div className="mt-2">
+                    <span
+                      className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        openingStatus.isOpen
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-rose-100 text-rose-800"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          openingStatus.isOpen ? "bg-emerald-600" : "bg-rose-600"
+                        }`}
+                      />
+                      {openingStatus.label}
+                    </span>
+
+                    <p className="mt-2 text-xs leading-5 text-[#747A74]">{openingStatus.detail}</p>
+                  </div>
                 ) : (
-                  <p className="mt-2 text-sm font-medium text-neutral-400">
+                  <p className="mt-2 text-sm font-medium text-[#747A74]">
                     {schedule ? "Memuat status..." : "Jadwal belum diatur"}
                   </p>
                 )}
               </div>
 
-              <div className="rounded-xl bg-[#F5F5F3] p-4">
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <Phone className="h-4 w-4" />
+              <div className="rounded-xl border border-[#C0C4C6]/35 bg-[#F4F3EF] p-4">
+                <div className="flex items-center gap-2 text-[#747A74]">
+                  <Phone className="h-4 w-4 text-[#4A6B53]" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.15em]">
                     Nomor Kontak
                   </span>
                 </div>
-                <p className="mt-2 text-sm font-semibold text-neutral-900">
-                  {branch?.phone || "Belum diatur"}
-                </p>
+
+                {branch?.phone ? (
+                  <a
+                    href={`https://wa.me/${branch.phone.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block break-words text-sm font-semibold text-[#4A6B53] transition-colors hover:text-[#344B3A]"
+                  >
+                    {branch.phone}
+                  </a>
+                ) : (
+                  <p className="mt-2 text-sm font-semibold text-[#2C302E]">Belum diatur</p>
+                )}
               </div>
             </div>
 
@@ -680,7 +839,7 @@ export function CozyDashboard({
                 href={branch.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-neutral-700 transition-colors hover:text-black"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#4A6B53] transition-colors hover:text-[#344B3A]"
               >
                 Buka lokasi cabang
                 <ExternalLink className="h-4 w-4" />
@@ -688,11 +847,12 @@ export function CozyDashboard({
             )}
           </motion.article>
 
+          {/* Quick actions */}
           <motion.article
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.025)] sm:p-6"
+            className="rounded-2xl border border-[#C0C4C6]/60 bg-white p-5 shadow-[0_8px_28px_rgba(44,48,46,0.025)] sm:p-6"
           >
             <SectionTitle
               eyebrow="Quick Actions"
@@ -703,76 +863,109 @@ export function CozyDashboard({
             <div className="mt-6 space-y-3">
               <Link
                 href="/admin/cabang-4?tab=menu"
-                className="group flex items-center gap-4 rounded-xl border border-black/[0.07] p-4 transition-all hover:border-black/15 hover:bg-neutral-50"
+                className="group flex items-center gap-4 rounded-xl border border-[#C0C4C6]/50 p-4 transition-all hover:border-[#4A6B53]/35 hover:bg-[#F4F3EF]"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-950 text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8EEE7] text-[#4A6B53] transition-colors group-hover:bg-[#4A6B53] group-hover:text-white">
                   <Coffee className="h-4 w-4" />
                 </div>
+
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-neutral-900">Kelola Menu</p>
-                  <p className="mt-1 text-xs leading-5 text-neutral-500">
+                  <p className="text-sm font-semibold text-[#2C302E]">Kelola Menu</p>
+
+                  <p className="mt-1 text-xs leading-5 text-[#747A74]">
                     Tambah dan perbarui informasi menu cabang.
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-neutral-300 transition-transform group-hover:translate-x-1 group-hover:text-neutral-700" />
+
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#747A74]/60 transition-transform group-hover:translate-x-1 group-hover:text-[#4A6B53]" />
               </Link>
 
               <Link
                 href="/admin/cabang-4?tab=customers"
-                className="group flex items-center gap-4 rounded-xl border border-black/[0.07] p-4 transition-all hover:border-black/15 hover:bg-neutral-50"
+                className="group flex items-center gap-4 rounded-xl border border-[#C0C4C6]/50 p-4 transition-all hover:border-[#4A6B53]/35 hover:bg-[#F4F3EF]"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-950 text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8EEE7] text-[#4A6B53] transition-colors group-hover:bg-[#4A6B53] group-hover:text-white">
                   <MessageSquareText className="h-4 w-4" />
                 </div>
+
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-neutral-900">Pelanggan</p>
-                  <p className="mt-1 text-xs leading-5 text-neutral-500">
+                  <p className="text-sm font-semibold text-[#2C302E]">Pelanggan</p>
+
+                  <p className="mt-1 text-xs leading-5 text-[#747A74]">
                     Kelola dan moderasi ulasan pelanggan.
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-neutral-300 transition-transform group-hover:translate-x-1 group-hover:text-neutral-700" />
+
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#747A74]/60 transition-transform group-hover:translate-x-1 group-hover:text-[#4A6B53]" />
               </Link>
 
               <Link
                 href="/admin/cabang-4?tab=content"
-                className="group flex items-center gap-4 rounded-xl border border-black/[0.07] p-4 transition-all hover:border-black/15 hover:bg-neutral-50"
+                className="group flex items-center gap-4 rounded-xl border border-[#C0C4C6]/50 p-4 transition-all hover:border-[#4A6B53]/35 hover:bg-[#F4F3EF]"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F9EED9] text-[#9A6A14] transition-colors group-hover:bg-[#E5A93C] group-hover:text-[#2C302E]">
                   <Globe2 className="h-4 w-4" />
                 </div>
+
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-neutral-900">Konten Web</p>
-                  <p className="mt-1 text-xs leading-5 text-neutral-500">
+                  <p className="text-sm font-semibold text-[#2C302E]">Konten Web</p>
+
+                  <p className="mt-1 text-xs leading-5 text-[#747A74]">
                     Kelola konten website cabang.
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-neutral-300 transition-transform group-hover:translate-x-1 group-hover:text-neutral-700" />
+
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#747A74]/60 transition-transform group-hover:translate-x-1 group-hover:text-[#4A6B53]" />
+              </Link>
+
+              <Link
+                href="/admin/cabang-4?tab=tables"
+                className="group flex items-center gap-4 rounded-xl border border-[#C0C4C6]/50 p-4 transition-all hover:border-[#4A6B53]/35 hover:bg-[#F4F3EF]"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8EEE7] text-[#4A6B53] transition-colors group-hover:bg-[#4A6B53] group-hover:text-white">
+                  <Armchair className="h-4 w-4" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-[#2C302E]">Pengaturan Meja</p>
+
+                  <p className="mt-1 text-xs leading-5 text-[#747A74]">
+                    Buka halaman konfigurasi meja cabang.
+                  </p>
+                </div>
+
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#747A74]/60 transition-transform group-hover:translate-x-1 group-hover:text-[#4A6B53]" />
               </Link>
 
               <Link
                 href="/admin/cabang-4?tab=settings"
-                className="group flex items-center gap-4 rounded-xl border border-black/[0.07] p-4 transition-all hover:border-black/15 hover:bg-neutral-50"
+                className="group flex items-center gap-4 rounded-xl border border-[#C0C4C6]/50 p-4 transition-all hover:border-[#4A6B53]/35 hover:bg-[#F4F3EF]"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8EEE7] text-[#4A6B53] transition-colors group-hover:bg-[#4A6B53] group-hover:text-white">
                   <Settings className="h-4 w-4" />
                 </div>
+
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-neutral-900">Pengaturan</p>
-                  <p className="mt-1 text-xs leading-5 text-neutral-500">
+                  <p className="text-sm font-semibold text-[#2C302E]">Pengaturan Cabang</p>
+
+                  <p className="mt-1 text-xs leading-5 text-[#747A74]">
                     Jam operasional, kontak, dan media kerja sama.
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-neutral-300 transition-transform group-hover:translate-x-1 group-hover:text-neutral-700" />
+
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#747A74]/60 transition-transform group-hover:translate-x-1 group-hover:text-[#4A6B53]" />
               </Link>
 
-              <div className="rounded-xl bg-[#F5F5F3] p-4">
+              <div className="rounded-xl border border-[#E5A93C]/25 bg-[#FBF6EA] p-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-neutral-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#A87417] shadow-sm">
                     <Sparkles className="h-4 w-4" />
                   </div>
+
                   <div>
-                    <p className="text-sm font-semibold text-neutral-800">Informasi tetap akurat</p>
-                    <p className="mt-1 text-xs leading-5 text-neutral-500">
+                    <p className="text-sm font-semibold text-[#2C302E]">Informasi tetap akurat</p>
+
+                    <p className="mt-1 text-xs leading-5 text-[#747A74]">
                       Periksa nama, deskripsi, foto, dan harga menu sebelum perubahan ditampilkan
                       kepada pelanggan.
                     </p>
@@ -783,13 +976,13 @@ export function CozyDashboard({
           </motion.article>
         </section>
 
-        {/* Jadwal mingguan dan media kerjasama */}
+        {/* Jadwal operasional dan media kerja sama */}
         <section className="mt-6 grid gap-6 lg:grid-cols-2">
           <motion.article
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.025)] sm:p-6"
+            className="rounded-2xl border border-[#C0C4C6]/60 bg-white p-5 shadow-[0_8px_28px_rgba(44,48,46,0.025)] sm:p-6"
           >
             <div className="flex items-start justify-between gap-3">
               <SectionTitle
@@ -803,7 +996,7 @@ export function CozyDashboard({
                   type="button"
                   onClick={() => setShowAllDays((current) => !current)}
                   aria-expanded={showAllDays}
-                  className="shrink-0 pt-1 text-xs font-semibold text-neutral-700 transition-colors hover:text-black"
+                  className="shrink-0 rounded-lg px-2 py-1.5 text-xs font-semibold text-[#4A6B53] transition-colors hover:bg-[#E8EEE7]"
                 >
                   {showAllDays ? "Ringkas" : "Lihat semua"}
                 </button>
@@ -821,18 +1014,18 @@ export function CozyDashboard({
                       key={key}
                       className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${
                         isToday
-                          ? "border-neutral-900/30 bg-neutral-100"
-                          : "border-black/[0.07] bg-[#F5F5F3]"
+                          ? "border-[#4A6B53]/30 bg-[#E8EEE7]"
+                          : "border-[#C0C4C6]/40 bg-[#F8F8F5]"
                       }`}
                     >
-                      <span className="text-sm font-semibold text-neutral-900">
+                      <span className="text-sm font-semibold text-[#2C302E]">
                         {label}
-                        {isToday && " (Hari ini)"}
+                        {isToday && <span className="ml-1 text-[#4A6B53]">(Hari ini)</span>}
                       </span>
 
                       <span
                         className={`text-sm ${
-                          day.isOpen ? "font-medium text-neutral-800" : "text-neutral-400"
+                          day.isOpen ? "font-medium text-[#344B3A]" : "text-[#747A74]"
                         }`}
                       >
                         {day.isOpen
@@ -844,13 +1037,13 @@ export function CozyDashboard({
                 })}
               </ul>
             ) : (
-              <p className="mt-6 rounded-xl border border-dashed border-black/10 px-4 py-5 text-center text-sm text-neutral-500">
+              <p className="mt-6 rounded-xl border border-dashed border-[#C0C4C6] px-4 py-5 text-center text-sm text-[#747A74]">
                 Jadwal mingguan belum diatur.
               </p>
             )}
 
             {schedule && !hasWeeklySchedule && (
-              <p className="mt-3 text-xs text-neutral-400">
+              <p className="mt-3 text-xs leading-5 text-[#747A74]">
                 Menampilkan jam operasional lama. Simpan jadwal mingguan di Pengaturan untuk
                 memperbarui.
               </p>
@@ -861,11 +1054,11 @@ export function CozyDashboard({
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.025)] sm:p-6"
+            className="rounded-2xl border border-[#C0C4C6]/60 bg-white p-5 shadow-[0_8px_28px_rgba(44,48,46,0.025)] sm:p-6"
           >
             <SectionTitle
               eyebrow="Partnership"
-              title="Media Kerjasama"
+              title="Media Kerja Sama"
               description="Platform partner yang terhubung dengan cabang ini."
             />
 
@@ -878,7 +1071,7 @@ export function CozyDashboard({
                       href={partner.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#F5F5F3] px-3.5 py-2 text-xs font-medium text-neutral-800 transition-colors hover:bg-neutral-200"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#C0C4C6]/60 bg-[#F4F3EF] px-3.5 py-2 text-xs font-medium text-[#344B3A] transition-colors hover:border-[#4A6B53]/40 hover:bg-[#E8EEE7]"
                     >
                       {partner.name}
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -886,7 +1079,7 @@ export function CozyDashboard({
                   ) : (
                     <span
                       key={partner.name}
-                      className="inline-flex items-center rounded-full border border-black/10 bg-[#F5F5F3] px-3.5 py-2 text-xs font-medium text-neutral-800"
+                      className="inline-flex items-center rounded-full border border-[#C0C4C6]/60 bg-[#F4F3EF] px-3.5 py-2 text-xs font-medium text-[#344B3A]"
                     >
                       {partner.name}
                     </span>
@@ -894,7 +1087,7 @@ export function CozyDashboard({
                 )}
               </div>
             ) : (
-              <p className="mt-6 rounded-xl border border-dashed border-black/10 px-4 py-5 text-center text-sm text-neutral-500">
+              <p className="mt-6 rounded-xl border border-dashed border-[#C0C4C6] px-4 py-5 text-center text-sm text-[#747A74]">
                 Belum ada media kerja sama.
               </p>
             )}
@@ -902,11 +1095,13 @@ export function CozyDashboard({
         </section>
 
         {/* Footer */}
-        <footer className="mt-10 flex flex-col gap-3 border-t border-black/[0.07] py-6 text-xs text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
+        <footer className="mt-10 flex flex-col gap-3 border-t border-[#C0C4C6]/60 py-6 text-xs text-[#747A74] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Kopilogi · Admin Workspace Cabang 4</p>
+
           <p className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4A6B53]" />
             Contemporary Cozy Interface
+            <span className="ml-1 h-1 w-1 rounded-full bg-[#E5A93C]" />
           </p>
         </footer>
       </div>
@@ -914,22 +1109,33 @@ export function CozyDashboard({
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F3] text-neutral-950 selection:bg-neutral-300/60">
+    <div
+      className="min-h-screen bg-[#F4F3EF] text-[#2C302E] selection:bg-[#E5A93C]/30"
+      style={
+        {
+          "--cozy-green": COLORS.green,
+          "--cozy-gold": COLORS.gold,
+          "--cozy-background": COLORS.background,
+          "--cozy-text": COLORS.text,
+        } as CSSProperties
+      }
+    >
       {/* Background decoration */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-neutral-200/40 blur-3xl" />
-        <div className="absolute -bottom-40 left-[20%] h-[360px] w-[360px] rounded-full bg-stone-200/40 blur-3xl" />
+        <div className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#4A6B53]/[0.055] blur-3xl" />
+
+        <div className="absolute -bottom-40 left-[20%] h-[360px] w-[360px] rounded-full bg-[#E5A93C]/[0.07] blur-3xl" />
       </div>
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r border-white/[0.08] bg-[#111111] text-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r border-white/[0.08] bg-[#344B3A] text-white lg:flex">
         <div className="flex h-full min-h-0 flex-col">
-          <div className="flex h-20 shrink-0 items-center border-b border-white/[0.08] px-6">
+          <div className="flex h-20 shrink-0 items-center border-b border-white/[0.09] px-6">
             <Brand />
           </div>
 
           <div className="cozy-sidebar-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6">
-            <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30">
+            <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
               Workspace
             </p>
 
@@ -939,22 +1145,25 @@ export function CozyDashboard({
               ))}
             </nav>
 
-            <div className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
-              <div className="flex items-center gap-2 text-white/40">
-                <MapPin className="h-3.5 w-3.5" />
+            <div className="mt-8 rounded-2xl border border-white/[0.10] bg-white/[0.045] p-4">
+              <div className="flex items-center gap-2 text-white/50">
+                <MapPin className="h-3.5 w-3.5 text-[#E5A93C]" />
+
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">
                   Cabang Saat Ini
                 </span>
               </div>
+
               <p className="mt-3 text-sm font-medium text-white">{branchName}</p>
-              <p className="mt-1 line-clamp-3 text-xs leading-5 text-white/40">{branchAddress}</p>
+
+              <p className="mt-1 line-clamp-3 text-xs leading-5 text-white/55">{branchAddress}</p>
 
               {branch?.googleMapsUrl && (
                 <a
                   href={branch.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-white/60 transition-colors hover:text-white"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#E5A93C] transition-colors hover:text-white"
                 >
                   Lihat Google Maps
                   <ExternalLink className="h-3 w-3" />
@@ -963,7 +1172,7 @@ export function CozyDashboard({
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-white/[0.08] p-4">
+          <div className="shrink-0 border-t border-white/[0.09] p-4">
             <div className="mb-3 rounded-xl px-2 py-2">
               <UserIdentity name={name} email={email} />
             </div>
@@ -971,7 +1180,7 @@ export function CozyDashboard({
             {isSuperAdmin ? (
               <Link
                 href="/admin/super-admin"
-                className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#B8C0C4] transition-colors hover:bg-white/[0.06] hover:text-white"
+                className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-white/65 transition-colors hover:bg-white/[0.07] hover:text-white"
               >
                 <ArrowLeft size={18} strokeWidth={1.7} />
                 Kembali ke Super Admin
@@ -979,46 +1188,96 @@ export function CozyDashboard({
             ) : (
               <button
                 type="button"
-                onClick={handleSignOut}
-                className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#8F969A] transition-colors hover:bg-white/[0.06] hover:text-white"
+                onClick={() => void handleSignOut()}
+                disabled={signingOut}
+                className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-white/65 transition-colors hover:bg-white/[0.07] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <LogOut size={18} strokeWidth={1.7} />
-                Keluar dari akun
+                {signingOut ? "Keluar..." : "Keluar dari akun"}
               </button>
             )}
           </div>
         </div>
       </aside>
 
-      {/* Mobile header */}
-      <header className="sticky top-0 z-30 border-b border-black/[0.07] bg-white/90 backdrop-blur-xl lg:hidden">
-        <div className="flex h-16 items-center justify-between gap-3 px-4">
-          <Link
-            href="/admin/cabang-4"
-            onClick={closeMobileMenu}
-            className="flex min-w-0 items-center gap-3"
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neutral-950 text-white">
-              <Coffee className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold tracking-wide">KOPILOGI</p>
-              <p className="text-[9px] uppercase tracking-[0.16em] text-neutral-400">
-                Tasik · Branch 04
-              </p>
-            </div>
-          </Link>
+      {/* Global Header — Kopilogi Tasik · Contemporary Cozy */}
+      <header className="sticky top-0 z-30 border-b border-[#E5A93C]/15 bg-[#344B3A]/95 text-white shadow-[0_8px_32px_rgba(30,45,33,0.16)] backdrop-blur-xl lg:ml-[260px]">
+        <div className="flex min-h-[76px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          {/* Identitas halaman */}
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((current) => !current)}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white/80 transition-colors hover:bg-white/[0.12] hover:text-white lg:hidden"
+              aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-expanded={mobileOpen}
+              aria-controls="cozy-mobile-navigation"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((current) => !current)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/[0.08] bg-white text-neutral-900 transition-colors hover:bg-neutral-100"
-            aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            aria-expanded={mobileOpen}
-            aria-controls="cozy-mobile-navigation"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
-          </button>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <Command className="h-4 w-4 shrink-0 text-[#E5A93C]" />
+
+                <Link
+                  href="/admin/cabang-4"
+                  className="text-white/55 transition-colors hover:text-white"
+                >
+                  Kopilogi
+                </Link>
+
+                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-white/30" />
+
+                <span className="text-[#E5A93C]">Tasik</span>
+
+                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-white/30" />
+
+                <span className="truncate font-medium text-white/90">Sistem Manajemen</span>
+              </div>
+
+              <div className="mt-1.5 flex min-w-0 items-center gap-2">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E5A93C]/50" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E5A93C]" />
+                </span>
+
+                <p className="truncate text-[10px] font-medium tracking-wide text-white/60 sm:text-xs">
+                  {{
+                    dashboard: "Dashboard Cabang",
+                    menu: "Kelola Menu",
+                    customers: "Kelola Pelanggan",
+                    content: "Kelola Konten Website",
+                    settings: "Pengaturan Cabang",
+                    tables: "Pengaturan Meja",
+                  }[activeTab] ?? "Sistem Manajemen Cabang"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Informasi admin */}
+          <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+            <div className="hidden items-center gap-2 border-r border-white/10 pr-5 xl:flex">
+              <Wifi className="h-4 w-4 text-[#E5A93C]" />
+
+              <div>
+                <p className="text-[10px] font-medium text-white/85">Panel Administrasi</p>
+
+                <p className="mt-0.5 text-[9px] text-white/50">Contemporary Cozy</p>
+              </div>
+            </div>
+
+            <div className="hidden min-w-0 text-right sm:block">
+              <p className="max-w-[180px] truncate text-xs font-medium text-white/90">{name}</p>
+
+              <p className="mt-1 text-[10px] text-white/55">Administrator Cabang 4</p>
+            </div>
+
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E5A93C]/25 bg-white/[0.07]">
+              <CircleUserRound className="h-[18px] w-[18px] text-[#E5A93C]" />
+            </div>
+          </div>
         </div>
       </header>
 
@@ -1033,7 +1292,7 @@ export function CozyDashboard({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeMobileMenu}
-              className="fixed inset-0 z-40 cursor-default bg-black/40 backdrop-blur-[2px] lg:hidden"
+              className="fixed inset-0 z-40 cursor-default bg-[#2C302E]/45 backdrop-blur-[2px] lg:hidden"
             />
 
             <motion.aside
@@ -1044,23 +1303,27 @@ export function CozyDashboard({
               initial={{ opacity: 0, x: "100%" }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: "100%" }}
-              transition={{ duration: 0.24, ease: "easeOut" }}
-              className="cozy-sidebar-scroll fixed inset-y-0 right-0 z-50 flex w-[min(88vw,360px)] flex-col overflow-y-auto overscroll-contain bg-[#111111] text-white shadow-2xl lg:hidden"
+              transition={{
+                duration: 0.24,
+                ease: "easeOut",
+              }}
+              className="cozy-sidebar-scroll fixed inset-y-0 right-0 z-50 flex w-[min(88vw,360px)] flex-col overflow-y-auto overscroll-contain bg-[#344B3A] text-white shadow-2xl lg:hidden"
             >
-              <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/[0.08] px-5">
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/[0.09] px-5">
                 <Brand mobile />
+
                 <button
                   type="button"
                   onClick={closeMobileMenu}
                   aria-label="Tutup menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-white/60 transition-colors hover:bg-white/[0.08] hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl text-white/65 transition-colors hover:bg-white/[0.08] hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               <div className="flex-1 px-4 py-6">
-                <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30">
+                <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
                   Workspace
                 </p>
 
@@ -1076,15 +1339,18 @@ export function CozyDashboard({
                   ))}
                 </nav>
 
-                <div className="mt-7 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
-                  <div className="flex items-center gap-2 text-white/40">
-                    <MapPin className="h-3.5 w-3.5" />
+                <div className="mt-7 rounded-2xl border border-white/[0.10] bg-white/[0.045] p-4">
+                  <div className="flex items-center gap-2 text-white/50">
+                    <MapPin className="h-3.5 w-3.5 text-[#E5A93C]" />
+
                     <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">
                       Cabang Saat Ini
                     </span>
                   </div>
+
                   <p className="mt-3 text-sm font-medium text-white">{branchName}</p>
-                  <p className="mt-1 text-xs leading-5 text-white/40">{branchAddress}</p>
+
+                  <p className="mt-1 text-xs leading-5 text-white/55">{branchAddress}</p>
 
                   {branch?.googleMapsUrl && (
                     <a
@@ -1092,7 +1358,7 @@ export function CozyDashboard({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={closeMobileMenu}
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-white/60 hover:text-white"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#E5A93C] hover:text-white"
                     >
                       Lihat Google Maps
                       <ExternalLink className="h-3 w-3" />
@@ -1101,7 +1367,7 @@ export function CozyDashboard({
                 </div>
               </div>
 
-              <div className="shrink-0 border-t border-white/[0.08] p-4">
+              <div className="shrink-0 border-t border-white/[0.09] p-4">
                 <div className="mb-3 rounded-xl px-2 py-2">
                   <UserIdentity name={name} email={email} mobile />
                 </div>
@@ -1110,7 +1376,7 @@ export function CozyDashboard({
                   <Link
                     href="/admin/super-admin"
                     onClick={closeMobileMenu}
-                    className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#B8C0C4] transition-colors hover:bg-white/[0.06] hover:text-white"
+                    className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-white/65 transition-colors hover:bg-white/[0.07] hover:text-white"
                   >
                     <ArrowLeft size={18} strokeWidth={1.7} />
                     Kembali ke Super Admin
@@ -1118,11 +1384,12 @@ export function CozyDashboard({
                 ) : (
                   <button
                     type="button"
-                    onClick={handleSignOut}
-                    className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#8F969A] transition-colors hover:bg-white/[0.06] hover:text-white"
+                    onClick={() => void handleSignOut()}
+                    disabled={signingOut}
+                    className="mt-4 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-white/65 transition-colors hover:bg-white/[0.07] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <LogOut size={18} strokeWidth={1.7} />
-                    Keluar dari akun
+                    {signingOut ? "Keluar..." : "Keluar dari akun"}
                   </button>
                 )}
               </div>

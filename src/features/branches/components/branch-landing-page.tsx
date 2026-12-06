@@ -2,14 +2,26 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Clock3, MapPin, Search, X } from "lucide-react";
+import {
+  Armchair,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Clock3,
+  MapPin,
+  Search,
+  X,
+} from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { SiWhatsapp } from "react-icons/si";
 
+import { BranchContentSections } from "@/features/content/components/public/branch-content-sections";
+import { TableAvailability } from "@/features/tables/components/public/table-availability";
 import type { PublicMenu, PublicMenuCategory } from "@/features/menu/types";
 import type { BranchContent } from "@/features/content/types";
-import { BranchContentSections } from "@/features/content/components/public/branch-content-sections";
 import type { WeeklyOpeningHours } from "@/features/branches/types";
+import type { TableData } from "@/features/tables/types/table.types";
+
 type BranchConcept = "modern-futuristic" | "traditional-heritage" | "contemporary-cozy";
 
 type BranchData = {
@@ -29,6 +41,7 @@ type BranchLandingPageProps = {
   branch: BranchData;
   menus: PublicMenu[];
   contents?: BranchContent[];
+  tables: TableData[];
 };
 
 const WEEKLY_DAYS = [
@@ -471,6 +484,7 @@ export function BranchLandingPage({
   branch: rawBranch,
   menus,
   contents = [],
+  tables,
 }: BranchLandingPageProps) {
   const branch: BranchData = {
     ...rawBranch,
@@ -942,6 +956,69 @@ export function BranchLandingPage({
         </section>
       )}
 
+      {/* NAVIGASI CEPAT INFORMASI CABANG */}
+      <nav
+        aria-label="Navigasi cepat informasi cabang"
+        className={`sticky top-0 z-40 border-y backdrop-blur-xl ${
+          isCikuray
+            ? "border-[#666D71]/40 bg-[#1D1F20]/95"
+            : isWaroeng
+              ? "border-[#765239]/20 bg-[#F3EBDD]/95"
+              : "border-[#C0C4C6]/70 bg-[#F4F3EF]/95"
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-8 lg:px-12">
+          <a
+            href="#menu"
+            onClick={(event) => handleSectionScroll(event, "menu")}
+            className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold transition hover:opacity-75 ${theme.accent}`}
+          >
+            <Search className="size-3.5" />
+            Lihat Menu
+          </a>
+
+          <a
+            href="#informasi-cabang"
+            onClick={(event) => handleSectionScroll(event, "informasi-cabang")}
+            className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition hover:bg-black/5 ${theme.line}`}
+          >
+            <MapPin className="size-3.5" />
+            Lokasi
+          </a>
+
+          <a
+            href="#jam-operasional"
+            onClick={(event) => handleSectionScroll(event, "jam-operasional")}
+            className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition hover:bg-black/5 ${theme.line}`}
+          >
+            <Clock3 className="size-3.5" />
+            Jam Buka
+          </a>
+
+          <a
+            href="#ketersediaan-meja"
+            onClick={(event) => handleSectionScroll(event, "ketersediaan-meja")}
+            className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition hover:bg-black/5 ${theme.line}`}
+          >
+            <Armchair className="size-3.5" />
+            Ketersediaan Meja
+          </a>
+
+          {branch.phone && (
+            <a
+              href={getWhatsAppUrl(branch.phone)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-[#25D366] px-4 text-xs font-semibold text-white transition hover:bg-[#1DA851]"
+            >
+              <SiWhatsapp className="size-4" />
+              WhatsApp
+              <ArrowUpRight className="size-3.5" />
+            </a>
+          )}
+        </div>
+      </nav>
+
       {/* =========================================================
           BEST SELLER
       ========================================================== */}
@@ -1351,6 +1428,11 @@ export function BranchLandingPage({
       </section>
 
       {/* =========================================================
+          KETERSEDIAAN MEJA
+      ========================================================== */}
+      <TableAvailability tables={tables} branchSlug={branch.slug} branchConcept={branch.concept} />
+
+      {/* =========================================================
           KONTEN WEBSITE CABANG
       ========================================================== */}
       {contents.length > 0 && (
@@ -1364,7 +1446,7 @@ export function BranchLandingPage({
       {/* =========================================================
           INFORMASI CABANG
       ========================================================== */}
-      <section className={`border-t ${theme.line}`}>
+      <section id="informasi-cabang" className={`scroll-mt-24 border-t ${theme.line}`}>
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2 md:gap-12 lg:px-12 lg:py-20">
           <div>
             <p
@@ -1425,7 +1507,9 @@ export function BranchLandingPage({
                 <Clock3 className="mt-1 size-5 shrink-0 opacity-65" />
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm font-semibold">Jam operasional</h3>
+                  <h3 id="jam-operasional" className="text-sm font-semibold">
+                    Jam operasional
+                  </h3>
 
                   <div className={`mt-3 grid grid-cols-3 gap-1.5 sm:gap-2`}>
                     {branch.openingHours
