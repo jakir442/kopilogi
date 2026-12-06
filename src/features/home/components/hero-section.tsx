@@ -25,7 +25,7 @@ const slides = [
   },
   {
     id: "cabang-4",
-    branch: "04",
+    branch: "03",
     name: "Kopilogi Tasik",
     city: "Tasikmalaya",
     image: "/gambar/tempat/kopilogi-tasik.png",

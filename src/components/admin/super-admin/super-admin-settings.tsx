@@ -16,6 +16,8 @@ import {
   XCircle,
   Eye,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import {
@@ -24,7 +26,6 @@ import {
   deleteFaq,
   deleteFaqCategory,
   updateFaq,
-  updateFaqSettings,
   type FaqAdminItem,
 } from "@/features/faq/actions/faq.actions";
 
@@ -43,19 +44,18 @@ type Notice = {
   message: string;
 };
 
-export function SuperAdminSettings({
-  initialFaqs,
-  initialCategories,
-  initialItemsPerPage,
-}: SuperAdminSettingsProps) {
+// Pagination khusus daftar FAQ admin: tetap 7 item per halaman.
+const FAQ_PAGE_SIZE = 7;
+
+export function SuperAdminSettings({ initialFaqs, initialCategories }: SuperAdminSettingsProps) {
   const [activeTab, setActiveTab] = useState<"faq" | "category">("faq");
 
   const [faqs, setFaqs] = useState<FAQ[]>(initialFaqs);
   const [categories, setCategories] = useState<string[]>(initialCategories);
-  const [itemsPerPage, setItemsPerPage] = useState(initialItemsPerPage);
-  const [settingsSaving, setSettingsSaving] = useState(false);
 
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -70,18 +70,21 @@ export function SuperAdminSettings({
   const [categoryBusy, setCategoryBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
 
-  // Notifikasi hilang otomatis setelah 4 detik
+  // Notifikasi hilang otomatis setelah 4 detik.
   useEffect(() => {
     if (!notice) return;
+
     const timer = setTimeout(() => setNotice(null), 4000);
+
     return () => clearTimeout(timer);
   }, [notice]);
 
   const inputClass =
     "mt-2 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-[#9a7956] focus:ring-4 focus:ring-[#9a7956]/10";
 
+  // Filter FAQ berdasarkan pertanyaan, jawaban, dan kategori.
   const filteredFaqs = useMemo(() => {
-    const keyword = search.toLowerCase();
+    const keyword = search.trim().toLowerCase();
 
     return faqs.filter(
       (faq) =>
@@ -91,15 +94,26 @@ export function SuperAdminSettings({
     );
   }, [faqs, search]);
 
-  const publishedCount = faqs.filter(
-    (faq) => faq.status === "Published",
-  ).length;
+  const totalPages = Math.max(1, Math.ceil(filteredFaqs.length / FAQ_PAGE_SIZE));
 
-  const draftCount = faqs.filter(
-    (faq) => faq.status === "Draft",
-  ).length;
+  // Membatasi halaman aktif secara perhitungan tanpa setState di effect.
+  const effectivePage = Math.min(currentPage, totalPages);
 
-  // Pastikan kategori FAQ yang sedang diedit tetap muncul di pilihan
+  const paginatedFaqs = useMemo(() => {
+    const startIndex = (effectivePage - 1) * FAQ_PAGE_SIZE;
+
+    return filteredFaqs.slice(startIndex, startIndex + FAQ_PAGE_SIZE);
+  }, [filteredFaqs, effectivePage]);
+
+  const startItem = filteredFaqs.length === 0 ? 0 : (effectivePage - 1) * FAQ_PAGE_SIZE + 1;
+
+  const endItem = Math.min(effectivePage * FAQ_PAGE_SIZE, filteredFaqs.length);
+
+  const publishedCount = faqs.filter((faq) => faq.status === "Published").length;
+
+  const draftCount = faqs.filter((faq) => faq.status === "Draft").length;
+
+  // Pastikan kategori FAQ yang sedang diedit tetap tersedia.
   const categoryOptions =
     !selectedCategory || categories.includes(selectedCategory)
       ? categories
@@ -147,9 +161,7 @@ export function SuperAdminSettings({
         status,
       };
 
-      const result = editingId
-        ? await updateFaq(editingId, payload)
-        : await createFaq(payload);
+      const result = editingId ? await updateFaq(editingId, payload) : await createFaq(payload);
 
       if (result.success && result.data) {
         const saved = result.data;
@@ -160,6 +172,12 @@ export function SuperAdminSettings({
             : [saved, ...current],
         );
 
+        // FAQ baru ditambahkan di awal daftar.
+        if (!editingId) {
+          setCurrentPage(1);
+          setSearch("");
+        }
+
         resetForm();
       }
 
@@ -169,6 +187,7 @@ export function SuperAdminSettings({
       });
     } catch (error) {
       console.error("[SuperAdminSettings] save FAQ error:", error);
+
       setNotice({
         type: "error",
         message: "Terjadi kesalahan. Silakan coba lagi.",
@@ -179,9 +198,7 @@ export function SuperAdminSettings({
   }
 
   async function handleDeleteFaq(id: string) {
-    const confirmed = window.confirm(
-      "Apakah kamu yakin ingin menghapus FAQ ini?",
-    );
+    const confirmed = window.confirm("Apakah kamu yakin ingin menghapus FAQ ini?");
 
     if (!confirmed) return;
 
@@ -198,6 +215,7 @@ export function SuperAdminSettings({
       });
     } catch (error) {
       console.error("[SuperAdminSettings] delete FAQ error:", error);
+
       setNotice({
         type: "error",
         message: "Terjadi kesalahan. Silakan coba lagi.",
@@ -210,12 +228,13 @@ export function SuperAdminSettings({
 
     if (!category) return;
 
-    const alreadyExists = categories.some(
-      (item) => item.toLowerCase() === category.toLowerCase(),
-    );
+    const alreadyExists = categories.some((item) => item.toLowerCase() === category.toLowerCase());
 
     if (alreadyExists) {
-      setNotice({ type: "error", message: "Kategori tersebut sudah tersedia." });
+      setNotice({
+        type: "error",
+        message: "Kategori tersebut sudah tersedia.",
+      });
       return;
     }
 
@@ -226,6 +245,7 @@ export function SuperAdminSettings({
 
       if (result.success && result.data) {
         const added = result.data;
+
         setCategories((current) => [...current, added]);
         setNewCategory("");
       }
@@ -236,6 +256,7 @@ export function SuperAdminSettings({
       });
     } catch (error) {
       console.error("[SuperAdminSettings] add category error:", error);
+
       setNotice({
         type: "error",
         message: "Terjadi kesalahan. Silakan coba lagi.",
@@ -251,8 +272,7 @@ export function SuperAdminSettings({
     if (isUsed) {
       setNotice({
         type: "error",
-        message:
-          "Kategori masih digunakan oleh FAQ. Ubah kategori FAQ terlebih dahulu.",
+        message: "Kategori masih digunakan oleh FAQ. Ubah kategori FAQ terlebih dahulu.",
       });
       return;
     }
@@ -265,9 +285,7 @@ export function SuperAdminSettings({
       const result = await deleteFaqCategory(category);
 
       if (result.success) {
-        setCategories((current) =>
-          current.filter((item) => item !== category),
-        );
+        setCategories((current) => current.filter((item) => item !== category));
       }
 
       setNotice({
@@ -276,6 +294,7 @@ export function SuperAdminSettings({
       });
     } catch (error) {
       console.error("[SuperAdminSettings] delete category error:", error);
+
       setNotice({
         type: "error",
         message: "Terjadi kesalahan. Silakan coba lagi.",
@@ -285,7 +304,7 @@ export function SuperAdminSettings({
 
   return (
     <div className="min-h-screen bg-[#f6f5f2] text-[#22221f]">
-      {/* Notifikasi (dirender di luar layout supaya tidak tertutup elemen lain) */}
+      {/* Notifikasi */}
       {notice &&
         createPortal(
           <div
@@ -307,13 +326,13 @@ export function SuperAdminSettings({
             ) : (
               <XCircle className="mt-0.5 size-4 shrink-0" />
             )}
+
             <span>{notice.message}</span>
           </div>,
           document.body,
         )}
 
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8 lg:py-10">
-
         {/* Navigation */}
         <div className="mb-6">
           <a
@@ -337,12 +356,11 @@ export function SuperAdminSettings({
 
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Pengaturan FAQs
-              </h1>
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pengaturan FAQs</h1>
+
               <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-500">
-                Kelola pertanyaan, jawaban, dan kategori FAQ yang akan
-                ditampilkan kepada pengunjung Kopilogi.
+                Kelola pertanyaan, jawaban, dan kategori FAQ yang akan ditampilkan kepada pengunjung
+                Kopilogi.
               </p>
             </div>
 
@@ -368,6 +386,7 @@ export function SuperAdminSettings({
               </div>
               <span className="text-xs text-neutral-400">Semua FAQ</span>
             </div>
+
             <p className="mt-4 text-3xl font-semibold">{faqs.length}</p>
             <p className="mt-1 text-sm text-neutral-500">Total pertanyaan</p>
           </div>
@@ -379,6 +398,7 @@ export function SuperAdminSettings({
               </div>
               <span className="text-xs text-neutral-400">Aktif</span>
             </div>
+
             <p className="mt-4 text-3xl font-semibold">{publishedCount}</p>
             <p className="mt-1 text-sm text-neutral-500">FAQ Published</p>
           </div>
@@ -390,70 +410,12 @@ export function SuperAdminSettings({
               </div>
               <span className="text-xs text-neutral-400">Belum tayang</span>
             </div>
+
             <p className="mt-4 text-3xl font-semibold">{draftCount}</p>
             <p className="mt-1 text-sm text-neutral-500">FAQ Draft</p>
           </div>
         </div>
-        {/* Pengaturan Tampilan FAQ */}
-<section className="mb-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm sm:p-7">
-  <div className="mb-5">
-    <h2 className="font-semibold">Pengaturan Tampilan FAQ</h2>
-    <p className="mt-1 text-sm text-neutral-500">
-      Atur jumlah pertanyaan yang ditampilkan dalam satu halaman FAQ publik.
-    </p>
-  </div>
 
-  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-    <div className="w-full sm:max-w-xs">
-      <label
-        htmlFor="faq-items-per-page"
-        className="text-sm font-medium"
-      >
-        Jumlah FAQ per halaman
-      </label>
-
-      <select
-        id="faq-items-per-page"
-        value={itemsPerPage}
-        onChange={(event) => setItemsPerPage(Number(event.target.value))}
-        className={inputClass}
-        disabled={settingsSaving}
-      >
-        <option value={5}>5 FAQ</option>
-        <option value={10}>10 FAQ</option>
-        <option value={15}>15 FAQ</option>
-        <option value={20}>20 FAQ</option>
-      </select>
-    </div>
-
-    <button
-      type="button"
-      disabled={settingsSaving}
-      onClick={async () => {
-        setSettingsSaving(true);
-
-        try {
-          const result = await updateFaqSettings(itemsPerPage);
-
-          setNotice({
-            type: result.success ? "success" : "error",
-            message: result.message,
-          });
-        } catch {
-          setNotice({
-            type: "error",
-            message: "Gagal menyimpan pengaturan FAQ.",
-          });
-        } finally {
-          setSettingsSaving(false);
-        }
-      }}
-      className="inline-flex h-11 items-center justify-center rounded-xl bg-[#24221e] px-5 text-sm font-medium text-white transition hover:bg-[#806646] disabled:cursor-not-allowed disabled:opacity-50"
-    >
-      {settingsSaving ? "Menyimpan..." : "Simpan Pengaturan"}
-    </button>
-  </div>
-</section>
         {/* Tabs */}
         <div className="mb-6 flex gap-2 border-b border-neutral-200">
           <button
@@ -516,18 +478,14 @@ export function SuperAdminSettings({
 
                 <div className="space-y-5">
                   <div>
-                    <label
-                      htmlFor="faq-category"
-                      className="text-sm font-medium"
-                    >
+                    <label htmlFor="faq-category" className="text-sm font-medium">
                       Kategori FAQ
                     </label>
+
                     <select
                       id="faq-category"
                       value={selectedCategory}
-                      onChange={(event) =>
-                        setSelectedCategory(event.target.value)
-                      }
+                      onChange={(event) => setSelectedCategory(event.target.value)}
                       className={inputClass}
                     >
                       <option value="">Pilih kategori</option>
@@ -537,21 +495,19 @@ export function SuperAdminSettings({
                         </option>
                       ))}
                     </select>
+
                     {categories.length === 0 && (
                       <p className="mt-2 text-xs text-amber-700">
-                        Belum ada kategori. Tambahkan kategori terlebih dahulu
-                        melalui tab Kategori.
+                        Belum ada kategori. Tambahkan kategori terlebih dahulu melalui tab Kategori.
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="faq-question"
-                      className="text-sm font-medium"
-                    >
+                    <label htmlFor="faq-question" className="text-sm font-medium">
                       Pertanyaan
                     </label>
+
                     <input
                       id="faq-question"
                       value={question}
@@ -563,12 +519,10 @@ export function SuperAdminSettings({
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="faq-answer"
-                      className="text-sm font-medium"
-                    >
+                    <label htmlFor="faq-answer" className="text-sm font-medium">
                       Jawaban
                     </label>
+
                     <textarea
                       id="faq-answer"
                       value={answer}
@@ -580,26 +534,23 @@ export function SuperAdminSettings({
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="faq-status"
-                      className="text-sm font-medium"
-                    >
+                    <label htmlFor="faq-status" className="text-sm font-medium">
                       Status publikasi
                     </label>
+
                     <select
                       id="faq-status"
                       value={status}
-                      onChange={(event) =>
-                        setStatus(event.target.value as "Draft" | "Published")
-                      }
+                      onChange={(event) => setStatus(event.target.value as "Draft" | "Published")}
                       className={inputClass}
                     >
                       <option value="Draft">Draft</option>
                       <option value="Published">Published</option>
                     </select>
+
                     <p className="mt-2 text-xs text-neutral-400">
-                      FAQ berstatus Published akan tampil di halaman FAQ publik.
-                      FAQ berstatus Draft tidak ditampilkan.
+                      FAQ berstatus Published akan tampil di halaman FAQ publik. FAQ berstatus Draft
+                      tidak ditampilkan.
                     </p>
                   </div>
                 </div>
@@ -621,16 +572,13 @@ export function SuperAdminSettings({
                     className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#24221e] px-5 text-sm font-medium text-white transition hover:bg-[#806646] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <CheckCircle2 className="size-4" />
-                    {saving
-                      ? "Menyimpan..."
-                      : editingId
-                        ? "Simpan Perubahan"
-                        : "Simpan FAQ"}
+                    {saving ? "Menyimpan..." : editingId ? "Simpan Perubahan" : "Simpan FAQ"}
                   </button>
                 </div>
               </section>
             ) : (
               <section className="overflow-hidden rounded-2xl border border-black/[0.05] bg-white shadow-sm">
+                {/* Header daftar FAQ dan pencarian */}
                 <div className="flex flex-col gap-4 border-b border-neutral-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <h2 className="font-semibold">Daftar Pertanyaan</h2>
@@ -641,10 +589,15 @@ export function SuperAdminSettings({
 
                   <div className="relative w-full sm:max-w-xs">
                     <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" />
+
                     <input
                       value={search}
-                      onChange={(event) => setSearch(event.target.value)}
+                      onChange={(event) => {
+                        setSearch(event.target.value);
+                        setCurrentPage(1);
+                      }}
                       placeholder="Cari pertanyaan..."
+                      aria-label="Cari FAQ"
                       className="h-10 w-full rounded-xl border border-neutral-200 bg-white pl-9 pr-4 text-sm outline-none transition focus:border-[#9a7956] focus:ring-4 focus:ring-[#9a7956]/10"
                     />
                   </div>
@@ -655,14 +608,17 @@ export function SuperAdminSettings({
                     <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#f3f1ec]">
                       <CircleHelp className="size-7 text-[#806646]" />
                     </div>
+
                     <h3 className="mt-4 font-semibold">
                       {search ? "FAQ tidak ditemukan" : "Belum ada FAQ"}
                     </h3>
+
                     <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-neutral-500">
                       {search
                         ? "Coba gunakan kata kunci pencarian yang berbeda."
                         : "Mulai tambahkan pertanyaan dan jawaban yang sering ditanyakan oleh pelanggan Kopilogi."}
                     </p>
+
                     {!search && (
                       <button
                         type="button"
@@ -675,71 +631,140 @@ export function SuperAdminSettings({
                     )}
                   </div>
                 ) : (
-                  <div className="divide-y divide-neutral-100">
-                    {filteredFaqs.map((faq, index) => (
-                      <div
-                        key={faq.id}
-                        className="flex flex-col gap-4 p-5 transition hover:bg-[#fcfbf9] sm:flex-row sm:items-start sm:justify-between"
-                      >
-                        <div className="flex min-w-0 gap-4">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#f3f1ec] text-sm font-semibold text-[#806646]">
-                            {index + 1}
-                          </span>
+                  <>
+                    {/* Maksimal 7 FAQ per halaman */}
+                    <div className="divide-y divide-neutral-100">
+                      {paginatedFaqs.map((faq, index) => (
+                        <div
+                          key={faq.id}
+                          className="flex flex-col gap-4 p-5 transition hover:bg-[#fcfbf9] sm:flex-row sm:items-start sm:justify-between"
+                        >
+                          <div className="flex min-w-0 gap-4">
+                            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#f3f1ec] text-sm font-semibold text-[#806646]">
+                              {(effectivePage - 1) * FAQ_PAGE_SIZE + index + 1}
+                            </span>
 
-                          <div className="min-w-0">
-                            <div className="mb-2 flex flex-wrap items-center gap-2">
-                              <span className="rounded-lg bg-[#f3f1ec] px-2.5 py-1 text-xs font-medium text-[#806646]">
-                                {faq.category}
-                              </span>
-                              <span
-                                className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
-                                  faq.status === "Published"
-                                    ? "bg-green-50 text-green-700"
-                                    : "bg-amber-50 text-amber-700"
-                                }`}
-                              >
-                                {faq.status}
-                              </span>
+                            <div className="min-w-0">
+                              <div className="mb-2 flex flex-wrap items-center gap-2">
+                                <span className="rounded-lg bg-[#f3f1ec] px-2.5 py-1 text-xs font-medium text-[#806646]">
+                                  {faq.category}
+                                </span>
+
+                                <span
+                                  className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
+                                    faq.status === "Published"
+                                      ? "bg-green-50 text-green-700"
+                                      : "bg-amber-50 text-amber-700"
+                                  }`}
+                                >
+                                  {faq.status}
+                                </span>
+                              </div>
+
+                              <h3 className="font-medium leading-6">{faq.question}</h3>
+
+                              <p className="mt-2 line-clamp-2 text-sm leading-6 text-neutral-500">
+                                {faq.answer}
+                              </p>
                             </div>
+                          </div>
 
-                            <h3 className="font-medium leading-6">
-                              {faq.question}
-                            </h3>
-                            <p className="mt-2 line-clamp-2 text-sm leading-6 text-neutral-500">
-                              {faq.answer}
-                            </p>
+                          <div className="flex shrink-0 items-center gap-2 pl-13 sm:pl-0">
+                            <button
+                              type="button"
+                              onClick={() => openEditForm(faq)}
+                              className="inline-flex h-9 items-center gap-2 rounded-lg border border-neutral-200 px-3 text-xs font-medium text-neutral-600 transition hover:border-[#9a7956] hover:text-[#806646]"
+                            >
+                              <Pencil className="size-3.5" />
+                              Edit
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteFaq(faq.id)}
+                              className="inline-flex size-9 items-center justify-center rounded-lg border border-neutral-200 text-neutral-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                              aria-label={`Hapus FAQ: ${faq.question}`}
+                            >
+                              <Trash2 className="size-4" />
+                            </button>
                           </div>
                         </div>
+                      ))}
+                    </div>
 
-                        <div className="flex shrink-0 items-center gap-2 pl-13 sm:pl-0">
+                    {/* Pagination */}
+                    {totalPages > 1 && (
+                      <nav
+                        aria-label="Navigasi halaman FAQ"
+                        className="flex flex-col gap-4 border-t border-neutral-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <p className="text-xs text-neutral-500">
+                          Menampilkan{" "}
+                          <span className="font-semibold text-neutral-700">
+                            {startItem}–{endItem}
+                          </span>{" "}
+                          dari{" "}
+                          <span className="font-semibold text-neutral-700">
+                            {filteredFaqs.length}
+                          </span>{" "}
+                          FAQ
+                        </p>
+
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <button
                             type="button"
-                            onClick={() => openEditForm(faq)}
-                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-neutral-200 px-3 text-xs font-medium text-neutral-600 transition hover:border-[#9a7956] hover:text-[#806646]"
+                            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                            disabled={effectivePage === 1}
+                            aria-label="Halaman sebelumnya"
+                            className="inline-flex h-9 items-center gap-1 rounded-lg border border-neutral-200 px-3 text-sm font-medium text-neutral-600 transition hover:border-[#9a7956] hover:bg-[#f3f1ec] hover:text-[#806646] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-neutral-200 disabled:hover:bg-white disabled:hover:text-neutral-600"
                           >
-                            <Pencil className="size-3.5" />
-                            Edit
+                            <ChevronLeft className="size-4" />
+                            <span className="hidden sm:inline">Sebelumnya</span>
                           </button>
 
+                          {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                            (page) => (
+                              <button
+                                key={page}
+                                type="button"
+                                onClick={() => setCurrentPage(page)}
+                                aria-label={`Halaman ${page}`}
+                                aria-current={effectivePage === page ? "page" : undefined}
+                                className={`inline-flex size-9 items-center justify-center rounded-lg border text-sm font-medium transition ${
+                                  effectivePage === page
+                                    ? "border-[#806646] bg-[#806646] text-white"
+                                    : "border-neutral-200 bg-white text-neutral-600 hover:border-[#9a7956] hover:bg-[#f3f1ec] hover:text-[#806646]"
+                                }`}
+                              >
+                                {page}
+                              </button>
+                            ),
+                          )}
+
                           <button
                             type="button"
-                            onClick={() => handleDeleteFaq(faq.id)}
-                            className="inline-flex size-9 items-center justify-center rounded-lg border border-neutral-200 text-neutral-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-                            aria-label="Hapus FAQ"
+                            onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                            disabled={effectivePage === totalPages}
+                            aria-label="Halaman berikutnya"
+                            className="inline-flex h-9 items-center gap-1 rounded-lg border border-neutral-200 px-3 text-sm font-medium text-neutral-600 transition hover:border-[#9a7956] hover:bg-[#f3f1ec] hover:text-[#806646] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-neutral-200 disabled:hover:bg-white disabled:hover:text-neutral-600"
                           >
-                            <Trash2 className="size-4" />
+                            <span className="hidden sm:inline">Berikutnya</span>
+                            <ChevronRight className="size-4" />
                           </button>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                      </nav>
+                    )}
 
-                <div className="border-t border-neutral-100 px-5 py-4">
-                  <p className="text-xs text-neutral-400">
-                    Menampilkan {filteredFaqs.length} dari {faqs.length} FAQ
-                  </p>
-                </div>
+                    {/* Footer daftar FAQ */}
+                    <div className="border-t border-neutral-100 px-5 py-4">
+                      <p className="text-xs text-neutral-400">
+                        Menampilkan {startItem}–{endItem} dari {filteredFaqs.length} FAQ
+                        {search.trim() && " berdasarkan pencarian"} · Maksimal {FAQ_PAGE_SIZE} FAQ
+                        per halaman
+                      </p>
+                    </div>
+                  </>
+                )}
               </section>
             )}
           </>
@@ -751,8 +776,7 @@ export function SuperAdminSettings({
             <div className="mb-6">
               <h2 className="font-semibold">Kategori FAQ</h2>
               <p className="mt-1 text-sm text-neutral-500">
-                Kelompokkan pertanyaan agar pelanggan lebih mudah menemukan
-                informasi.
+                Kelompokkan pertanyaan agar pelanggan lebih mudah menemukan informasi.
               </p>
             </div>
 
@@ -761,7 +785,10 @@ export function SuperAdminSettings({
                 value={newCategory}
                 onChange={(event) => setNewCategory(event.target.value)}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter") void handleAddCategory();
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    void handleAddCategory();
+                  }
                 }}
                 placeholder="Masukkan nama kategori baru..."
                 maxLength={60}
@@ -782,17 +809,15 @@ export function SuperAdminSettings({
             <div className="mt-7">
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-sm font-semibold">Daftar Kategori</h3>
-                <span className="text-xs text-neutral-400">
-                  {categories.length} kategori
-                </span>
+                <span className="text-xs text-neutral-400">{categories.length} kategori</span>
               </div>
 
               {categories.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-neutral-200 px-5 py-12 text-center">
                   <Layers className="mx-auto size-8 text-neutral-300" />
-                  <p className="mt-3 text-sm font-medium text-neutral-600">
-                    Belum ada kategori
-                  </p>
+
+                  <p className="mt-3 text-sm font-medium text-neutral-600">Belum ada kategori</p>
+
                   <p className="mt-1 text-xs text-neutral-400">
                     Tambahkan kategori untuk mengelompokkan FAQ.
                   </p>
@@ -800,9 +825,7 @@ export function SuperAdminSettings({
               ) : (
                 <div className="divide-y divide-neutral-100 rounded-xl border border-neutral-100">
                   {categories.map((category) => {
-                    const faqCount = faqs.filter(
-                      (faq) => faq.category === category,
-                    ).length;
+                    const faqCount = faqs.filter((faq) => faq.category === category).length;
 
                     return (
                       <div
@@ -813,13 +836,11 @@ export function SuperAdminSettings({
                           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#f3f1ec]">
                             <Layers className="size-5 text-[#806646]" />
                           </div>
+
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium">
-                              {category}
-                            </p>
-                            <p className="mt-1 text-xs text-neutral-400">
-                              {faqCount} FAQ
-                            </p>
+                            <p className="truncate text-sm font-medium">{category}</p>
+
+                            <p className="mt-1 text-xs text-neutral-400">{faqCount} FAQ</p>
                           </div>
                         </div>
 

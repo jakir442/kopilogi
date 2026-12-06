@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { signOut } from "@/auth";
@@ -9,12 +8,14 @@ import { FuturisticDashboard } from "@/components/admin/cabang-1/futuristic-dash
 import type { BranchSettingsValues } from "@/components/admin/cabang-1/branch-settings";
 import { getMenus } from "@/features/menu/actions/menu.actions";
 import { updateBranchSettings } from "@/features/branches/actions/branch-settings.actions";
+import { getAdminTablesByBranchId } from "@/features/tables/queries/table.queries";
 
 export const metadata: Metadata = {
   title: "Cabang 1 | Admin Kopilogi",
-  description:
-    "Dashboard, menu, pelanggan, dan konten website Kopilogi Cabang 1.",
+  description: "Dashboard, menu, pelanggan, pengaturan meja, dan konten website Kopilogi Cabang 1.",
 };
+
+export const dynamic = "force-dynamic";
 
 async function handleSignOut() {
   "use server";
@@ -30,11 +31,7 @@ type Cabang1AdminPageProps = {
   }>;
 };
 
-export const dynamic = "force-dynamic";
-
-export default async function Cabang1AdminPage({
-  searchParams,
-}: Cabang1AdminPageProps) {
+export default async function Cabang1AdminPage({ searchParams }: Cabang1AdminPageProps) {
   const session = await requireAdmin();
   const access = await getAdminBranchAccess("cabang-1");
 
@@ -42,12 +39,7 @@ export default async function Cabang1AdminPage({
     redirect("/admin");
   }
 
-  console.log("DATA BRANCH DARI SERVER:", access.branch.weeklyOpeningHours);
-
-  if (
-    session.user.role !== "super_admin" &&
-    access.branch.slug !== "cabang-1"
-  ) {
+  if (session.user.role !== "super_admin" && access.branch.slug !== "cabang-1") {
     redirect("/admin");
   }
 
@@ -62,9 +54,15 @@ export default async function Cabang1AdminPage({
           ? "content"
           : params.tab === "settings"
             ? "settings"
-            : "dashboard";
+            : params.tab === "tables"
+              ? "tables"
+              : "dashboard";
 
-  const menuResult = await getMenus(String(access.branch._id));
+  const [menuResult, tables] = await Promise.all([
+    getMenus(String(access.branch._id)),
+    getAdminTablesByBranchId(String(access.branch._id)),
+  ]);
+
   const menus = menuResult.success ? (menuResult.data ?? []) : [];
 
   const branchSlug = access.branch.slug;
@@ -84,6 +82,8 @@ export default async function Cabang1AdminPage({
       email={session.user.email ?? ""}
       branch={access.branch}
       menus={menus}
+      tables={tables}
+      branchSlug={branchSlug}
       onSignOut={handleSignOut}
       isSuperAdmin={session.user.role === "super_admin"}
       activeTab={activeTab}
