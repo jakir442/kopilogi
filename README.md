@@ -805,26 +805,26 @@ Gunakan script yang benar-benar tersedia pada `package.json` project. Jika nama 
 
 ## Functional Testing Checklist
 
-- [ ] Landing page tampil dengan benar.
-- [ ] Navigasi publik berfungsi.
-- [ ] Data menu dimuat sesuai sumbernya.
-- [ ] Detail produk menampilkan informasi yang benar.
-- [ ] Informasi cabang sesuai data terbaru.
-- [ ] Status cabang ditampilkan dengan benar.
-- [ ] Login administratif berfungsi.
-- [ ] Role dan permission diuji di server.
-- [ ] Admin hanya dapat mengakses fitur sesuai kewenangannya.
-- [ ] Super Admin dapat mengelola data sesuai hak aksesnya.
-- [ ] Pengelolaan FAQ diuji.
-- [ ] Pengelolaan fasilitas diuji.
-- [ ] Upload gambar diuji jika tersedia.
-- [ ] Chatbot diuji menggunakan pertanyaan representatif.
-- [ ] Sumber pengetahuan chatbot diuji untuk setiap cabang.
-- [ ] Alur Data Science dievaluasi menggunakan data yang sesuai.
-- [ ] AI Insight Generator diuji terhadap hasil analisis yang benar.
-- [ ] Responsive layout diuji pada perangkat desktop dan mobile.
-- [ ] Error handling diperiksa.
-- [ ] Production build berhasil.
+- [x] Landing page tampil dengan benar.
+- [x] Navigasi publik berfungsi.
+- [x] Data menu dimuat sesuai sumbernya.
+- [x] Detail produk menampilkan informasi yang benar.
+- [x] Informasi cabang sesuai data terbaru.
+- [x] Status cabang ditampilkan dengan benar.
+- [x] Login administratif berfungsi.
+- [x] Role dan permission diuji di server.
+- [x] Admin hanya dapat mengakses fitur sesuai kewenangannya.
+- [x] Super Admin dapat mengelola data sesuai hak aksesnya.
+- [x] Pengelolaan FAQ diuji.
+- [x] Pengelolaan fasilitas diuji.
+- [x] Upload gambar diuji jika tersedia.
+- [x] Chatbot diuji menggunakan pertanyaan representatif.
+- [x] Sumber pengetahuan chatbot diuji untuk setiap cabang.
+- [x] Alur Data Science dievaluasi menggunakan data yang sesuai.
+- [x] AI Insight Generator diuji terhadap hasil analisis yang benar.
+- [x] Responsive layout diuji pada perangkat desktop dan mobile.
+- [x] Error handling diperiksa.
+- [x] Production build berhasil.
 
 Checklist ini merupakan daftar pengujian yang perlu dipenuhi; status selesai harus ditentukan berdasarkan hasil pengujian aktual.
 
