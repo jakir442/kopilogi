@@ -1,57 +1,84 @@
-# ☕ Kopilogi — Modern Coffee Shop Website
+# ☕ Kopilogi Kita — Official Digital Platform
 
-> **Official Digital Home of Kopilogi**  
-> Capstone Project Asah 2026 — Institut Teknologi Garut (ITG) × Dicoding Asah
+> **Satu platform digital untuk mengenal Kopilogi, menjelajahi menu, menemukan cabang, dan mendapatkan informasi bisnis.**
+>
+> Capstone Project Asah 2026 × GoTo · Team A26-CS185
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Project-Dicoding%20Asah-111827?style=for-the-badge" alt="Dicoding Asah" />
-  <img src="https://img.shields.io/badge/Institution-ITG-2563EB?style=for-the-badge" alt="Institut Teknologi Garut" />
-  <img src="https://img.shields.io/badge/Framework-Next.js-000000?style=for-the-badge&logo=next.js" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Language-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
-  <img src="https://img.shields.io/badge/Status-In%20Development-F59E0B?style=for-the-badge" alt="In Development" />
+  <img src="https://img.shields.io/badge/Program-Asah%202026-111827?style=for-the-badge" alt="Asah 2026" />
+  <img src="https://img.shields.io/badge/Partner-GoTo-00A86B?style=for-the-badge" alt="GoTo" />
+  <img src="https://img.shields.io/badge/Project-Kopilogi%20Kita-8B6F47?style=for-the-badge" alt="Kopilogi Kita" />
+  <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js" alt="Next.js" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Status-Development%20%26%20Integration-F59E0B?style=for-the-badge" alt="Development and Integration" />
 </p>
 
 ---
 
 ## 📌 About the Project
 
-**Kopilogi Modern Coffee Shop Website** adalah proyek capstone yang dikembangkan oleh mahasiswa Teknik Informatika, Institut Teknologi Garut (ITG), dalam program **Dicoding Asah 2026**.
+**Kopilogi Kita** adalah platform digital yang dikembangkan sebagai bagian dari Capstone Project **Asah 2026 × GoTo** oleh Team A26-CS185.
 
-Proyek ini bertujuan mengembangkan website resmi Kopilogi sebagai pusat informasi bisnis, media promosi digital, dan sarana untuk membantu pelanggan menemukan menu, lokasi, serta kanal pemesanan yang tersedia.
+Proyek ini berfokus pada pengembangan website resmi Kopilogi untuk memperkuat kehadiran digital bisnis, memusatkan informasi, memperkenalkan produk, mempermudah pelanggan menemukan lokasi cabang, serta meningkatkan kualitas penyampaian informasi dan layanan pelanggan.
 
-Pengembangan website didasarkan pada hasil wawancara dengan **Kak Galfin selaku Store Manager Kopilogi**. Kebutuhan sistem dan ruang lingkup pengembangan ditentukan berdasarkan kondisi bisnis serta informasi yang diperoleh selama proses discovery.
+Pengembangan proyek dilakukan berdasarkan proses discovery, diskusi kebutuhan bisnis, perancangan UI/UX, implementasi sistem, dan koordinasi lintas spesialisasi dalam tim.
 
-Website ini tidak dimaksudkan untuk menggantikan sistem operasional internal Kopilogi, melainkan melengkapi kehadiran digital bisnis melalui pengalaman pengguna yang modern, informatif, responsive, accessible, dan mudah digunakan.
+Kopilogi Kita tidak hanya berfokus pada tampilan website publik, tetapi juga mengembangkan fondasi pengelolaan konten melalui dashboard administratif. Selain itu, proyek mencakup pengembangan chatbot berbasis AI dan eksplorasi pemanfaatan Data Science untuk menghasilkan insight bisnis yang lebih informatif.
 
-### Project Approach
+### Project Vision
 
-**Discover → Define → Design → Develop → Test → Deliver**
+Membangun ekosistem digital Kopilogi yang modern, informatif, mudah digunakan, dan dapat dikembangkan sesuai kebutuhan bisnis.
+
+### Project Workflow
+
+```text
+Discovery & Business Research
+            ↓
+Problem Identification
+            ↓
+Requirements & Project Planning
+            ↓
+UI/UX Design
+            ↓
+System Architecture
+            ↓
+Full-Stack Development
+            ↓
+AI & Data Science Integration
+            ↓
+Testing & Evaluation
+            ↓
+Deployment & Project Delivery
+```
 
 ---
 
 ## 🎯 Project Objectives
 
-Tujuan utama proyek ini adalah:
+Tujuan utama Kopilogi Kita meliputi:
 
 - Memperkuat kehadiran digital resmi Kopilogi.
-- Menyediakan informasi bisnis secara terpusat.
-- Memperkenalkan menu dan produk Kopilogi melalui tampilan yang menarik.
-- Mempermudah pelanggan menemukan informasi lokasi.
-- Mengarahkan pelanggan ke kanal pemesanan pihak ketiga yang tersedia.
-- Mendukung promosi digital dan memperluas jangkauan informasi di luar media sosial.
-- Membangun pengalaman pengguna yang responsive, accessible, dan mudah digunakan.
-- Mengembangkan fondasi website yang maintainable dan dapat diperluas sesuai kebutuhan bisnis.
+- Menyediakan informasi bisnis dalam satu platform.
+- Mempermudah pelanggan menjelajahi menu dan informasi produk.
+- Membantu pelanggan menemukan lokasi dan informasi cabang.
+- Mendukung promosi digital dan akses ke kanal pemesanan yang tersedia.
+- Menyediakan dashboard untuk pengelolaan data dan informasi website.
+- Menerapkan autentikasi dan pembatasan akses administratif berdasarkan peran.
+- Mengembangkan chatbot AI untuk membantu menjawab pertanyaan pelanggan.
+- Mengeksplorasi Data Science untuk analisis performa produk dan prediksi penjualan.
+- Mengembangkan AI Insight Generator untuk membantu menyajikan insight yang relevan dari data bisnis.
+- Menerapkan prinsip responsive design, accessibility, security, performance, dan maintainability.
 
 ---
 
 ## 🏪 About Kopilogi
 
-Kopilogi merupakan bisnis Food & Beverage (F&B) yang memulai perjalanan pada tahun **2015** sebagai angkringan sederhana di depan rumah.
+Kopilogi merupakan bisnis Food & Beverage (F&B) yang memulai perjalanannya pada tahun **2015** sebagai angkringan sederhana. Seiring perkembangan bisnis, Kopilogi berkembang melalui beberapa tahap hingga menghadirkan konsep coffee shop.
 
-Seiring berkembangnya usaha, Kopilogi kemudian berpindah ke Food Market Sehati sebelum akhirnya berkembang menjadi coffee shop dan menetap di lokasi Cikuray sekitar tahun **2017**.
+Dalam pengembangannya, Kopilogi Kita mengakomodasi kebutuhan informasi untuk beberapa cabang dengan karakteristik dan identitas yang berbeda.
 
-Berdasarkan hasil wawancara, Kopilogi menyediakan berbagai produk F&B, antara lain:
+Produk yang direpresentasikan dalam platform meliputi kategori seperti:
 
 - Coffee
 - Non-coffee beverages
@@ -61,450 +88,470 @@ Berdasarkan hasil wawancara, Kopilogi menyediakan berbagai produk F&B, antara la
 - Croissant
 - Produk F&B lainnya
 
-Kopilogi melayani pelanggan secara langsung di lokasi dan memanfaatkan platform pihak ketiga untuk pemesanan online.
+Platform ini dirancang untuk melengkapi kanal digital yang telah digunakan Kopilogi, termasuk media sosial dan layanan pemesanan pihak ketiga.
 
-Bisnis ini juga telah menggunakan sistem digital internal, termasuk POS untuk transaksi kasir dan spreadsheet untuk pendataan.
+### Business Profile
 
-### Business Information
+| Informasi              | Keterangan                                            |
+| ---------------------- | ----------------------------------------------------- |
+| Nama bisnis            | Kopilogi                                              |
+| Nama proyek            | Kopilogi Kita                                         |
+| Industri               | Food & Beverage (F&B)                                 |
+| Tahun mulai beroperasi | 2015                                                  |
+| Fokus platform         | Informasi, promosi, dan layanan pelanggan             |
+| Kontak discovery       | Kak Galfin — Store Manager                            |
+| Kanal digital          | Website, Instagram, dan kanal pemesanan yang tersedia |
 
-| Information | Description |
-| --- | --- |
-| Business | Kopilogi |
-| Industry | Food & Beverage (F&B) |
-| Established | 2015 |
-| Business Development | Berkembang menjadi coffee shop sekitar 2017 |
-| Interview Contact | Kak Galfin — Store Manager |
-| Official Website | Website ini dikembangkan sebagai digital presence resmi |
-| Main Digital Marketing Channel | Instagram |
-| Internal POS | Moka POS, sesuai informasi wawancara |
-| Data Management | Spreadsheet |
+Informasi bisnis yang bersifat dinamis harus mengikuti data yang diperoleh atau diverifikasi dari pihak Kopilogi.
 
-### Current Branch Information
+### Branch Network
 
-Website saat ini merepresentasikan beberapa lokasi Kopilogi berdasarkan data yang diperoleh selama proses pengembangan:
+Website dirancang untuk mengakomodasi empat entri cabang dalam pengelolaan sistem, dengan tiga cabang aktif yang menjadi fokus informasi pelanggan.
 
-| Branch | Location | Concept | Status |
-| --- | --- | --- | --- |
-| Kopilogi Cikuray | Jl. Cikuray No. 42, Garut | Modern Futuristic | Aktif |
-| Waroeng Kopilogi | Jl. Guntur No. 14, Garut | Traditional Heritage | Aktif |
-| Kopilogi Hallway | Garut | Hallway | Tutup permanen |
-| Kopilogi Tasik | Tasikmalaya | Cozy | Aktif |
+| Cabang           | Konsep visual        | Status         |
+| ---------------- | -------------------- | -------------- |
+| Kopilogi Cikuray | Modern Futuristic    | Aktif          |
+| Waroeng Kopilogi | Traditional Heritage | Aktif          |
+| Kopilogi Hallway | Konsep Hallway       | Tutup permanen |
+| Kopilogi Tasik   | Contemporary Cozy    | Aktif          |
 
-> **Data integrity:** Informasi bisnis yang bersifat dinamis seperti alamat lengkap, nomor kontak, jam operasional, harga menu, dan tautan pemesanan harus diverifikasi sebelum digunakan sebagai informasi resmi.
+**Catatan:** Nama, alamat lengkap, jam operasional, nomor kontak, dan tautan pemesanan cabang perlu mengikuti data terbaru yang telah dikonfirmasi. Cabang yang tutup permanen tidak diperlakukan sebagai lokasi aktif untuk pelanggan.
 
 ---
 
 ## 🔍 Problem Statement
 
-Berdasarkan hasil wawancara, Kopilogi telah memiliki sistem digital untuk mendukung beberapa aktivitas operasional dan menggunakan kanal pihak ketiga untuk pemesanan online.
+Kopilogi telah memanfaatkan kanal digital untuk promosi dan pemesanan. Namun, website resmi dapat menjadi sarana tambahan untuk mengintegrasikan informasi bisnis yang sebelumnya tersebar di beberapa kanal.
 
-Peluang pengembangan yang relevan bukanlah mengganti sistem internal tersebut, melainkan memperkuat akses informasi bagi pelanggan.
+Beberapa peluang pengembangan yang diidentifikasi adalah:
 
-**Kopilogi belum memiliki website resmi yang menjadi pusat informasi bisnis, menu, lokasi, dan kanal pemesanan secara terintegrasi.**
+| Area               | Peluang                                                    |
+| ------------------ | ---------------------------------------------------------- |
+| Digital presence   | Menghadirkan website resmi sebagai pusat informasi         |
+| Menu discovery     | Mempermudah pelanggan menemukan produk                     |
+| Branch information | Menyajikan informasi cabang secara terstruktur             |
+| Content management | Mempermudah pengelolaan informasi website                  |
+| Customer support   | Membantu menjawab pertanyaan pelanggan                     |
+| Business insights  | Mengolah data untuk memahami performa produk dan penjualan |
+| AI integration     | Menyajikan informasi dan insight secara lebih kontekstual  |
 
-Kondisi tersebut membuka peluang untuk membangun digital presence resmi yang melengkapi Instagram dan platform pemesanan yang telah digunakan.
+### Proposed Solution
 
-### Identified Opportunities
+Kopilogi Kita dikembangkan sebagai platform yang menggabungkan beberapa komponen:
 
-| Area | Opportunity |
-| --- | --- |
-| Digital Presence | Membangun website resmi Kopilogi |
-| Information Access | Memusatkan informasi bisnis |
-| Menu Discovery | Mempermudah pelanggan menjelajahi menu |
-| Location Discovery | Membantu pelanggan menemukan lokasi |
-| Digital Promotion | Menyediakan media promosi tambahan |
-| Customer Experience | Mempermudah akses ke informasi dan kanal pemesanan |
+1. **Public Website** — pengalaman digital untuk pelanggan.
+2. **Admin Dashboard** — pengelolaan data dan konten website.
+3. **Super Admin Dashboard** — pengelolaan administratif lintas cabang.
+4. **AI Chatbot** — sarana bantuan informasi bagi pelanggan.
+5. **Data Science** — analisis performa produk dan eksplorasi prediksi penjualan.
+6. **AI Insight Generator** — pengembangan insight berbasis data untuk membantu interpretasi informasi bisnis.
 
----
-
-## 💡 Proposed Solution
-
-Solusi yang dikembangkan adalah **website resmi Kopilogi** yang berfokus pada informasi, promosi, dan pengalaman pelanggan.
-
-Website dirancang sebagai:
-
-- **Information Hub** — pusat informasi bisnis.
-- **Digital Promotion Platform** — media promosi digital.
-- **Menu Showcase** — sarana memperkenalkan produk.
-- **Location Directory** — informasi lokasi dan status cabang.
-- **Customer Access Point** — penghubung menuju kontak dan kanal pemesanan yang tersedia.
-
-Website ini bukan sistem:
-
-- Kasir
-- Inventory
-- Keuangan
-- HR
-- POS
-- Payment Gateway
-- Marketplace
-- Pengganti platform pemesanan pihak ketiga
+Ruang lingkup tersebut tidak berarti seluruh komponen telah mencapai status produksi. Status implementasi dan pengujian mengikuti perkembangan aktual masing-masing fitur.
 
 ---
 
-# ✨ Features & Scope
+# ✨ Features & Functional Scope
 
-## P0 — MVP
+## 1. Public Website
 
-Fitur yang menjadi fokus utama MVP:
+Website publik menjadi antarmuka utama bagi pelanggan untuk mengenal bisnis Kopilogi.
 
-- [x] **Home** — landing page dengan brand introduction dan navigasi.
-- [x] **Hero Section** — visual introduction dengan slideshow ambience Kopilogi.
-- [x] **About / Story** — sejarah dan perjalanan Kopilogi.
-- [x] **Menu Showcase** — menampilkan produk berdasarkan kategori.
-- [x] **Menu Detail** — informasi detail produk.
-- [x] **Locations** — informasi lokasi aktif dan status cabang.
-- [x] **Branch Status** — membedakan lokasi aktif dan lokasi yang tutup permanen.
-- [x] **Responsive Design** — desktop, tablet, dan mobile.
-- [x] **Accessible Navigation** — semantic HTML, focus state, keyboard-friendly interaction, dan reduced-motion consideration.
-- [x] **Modern UI System** — reusable layout, typography, cards, buttons, dan section components.
-- [x] **Dynamic Menu Data** — menu publik berasal dari MongoDB.
-- [x] **Menu Image Support** — image URL dan Cloudinary support.
-- [x] **Basic SEO Foundation** — metadata dan struktur halaman.
-- [x] **Admin Authentication** — authentication dan role-based access untuk area admin.
+Fitur yang dikembangkan meliputi:
 
-### Current Public Experience
+- [x] Landing page dan pengenalan brand.
+- [x] Hero section dengan visual dan pengenalan Kopilogi.
+- [x] Informasi cerita dan profil bisnis.
+- [x] Tampilan menu berdasarkan kategori.
+- [x] Informasi detail produk.
+- [x] Informasi dan daftar cabang.
+- [x] Representasi status cabang.
+- [x] Navigasi responsive.
+- [x] Komponen UI yang reusable.
+- [x] Metadata dasar untuk SEO.
+- [x] Integrasi data dinamis melalui MongoDB untuk fitur yang telah dihubungkan.
 
-Landing page saat ini terdiri dari:
+Status setiap halaman tetap perlu diverifikasi melalui pengujian integrasi dan production build.
+
+### Public User Journey
 
 ```text
-Navbar
-   ↓
-Hero
-   ↓
-Menu
-   ↓
-Story / About
-   ↓
-Locations
-   ↓
-Footer
+Open Website
+     ↓
+Discover Kopilogi
+     ↓
+Explore Menu
+     ↓
+Read Product Information
+     ↓
+Find a Branch
+     ↓
+Visit or Continue to Available Ordering Channels
 ```
 
----
+Website publik berfokus pada penyediaan informasi dan akses ke kanal pemesanan yang tersedia, bukan menggantikan sistem pemesanan pihak ketiga.
 
-## P1 — Future Enhancements
+## 2. Admin Dashboard
 
-Fitur tambahan yang dapat dikembangkan berdasarkan kebutuhan bisnis:
+Dashboard admin dikembangkan untuk mendukung pengelolaan informasi website sesuai kewenangan masing-masing administrator.
 
-- [ ] Promotion and Campaign
-- [ ] Gallery and Ambience
-- [ ] Menu Search
-- [ ] Advanced Menu Filtering
-- [ ] Dynamic Content Management
-- [ ] More complete Branch Information
-- [ ] Verified Opening Hours
-- [ ] Verified Contact Information
-- [ ] Ordering Channel Management
-- [ ] Customer Feedback
+Area pengelolaan mencakup:
 
----
+- [x] Autentikasi untuk area administratif.
+- [x] Pembatasan akses berdasarkan role.
+- [x] Pengelolaan data menu.
+- [x] Pengelolaan informasi cabang sesuai akses.
+- [x] Dukungan data gambar produk melalui Cloudinary.
+- [x] Penggunaan data dinamis dari database.
+- [x] Struktur dashboard untuk pengelolaan konten.
 
-## P2 — Future Development
+Fitur administratif yang bergantung pada data, permission, dan konfigurasi tertentu harus diuji kembali sebelum dinyatakan siap untuk produksi.
 
-Fitur berikut berada di luar ruang lingkup MVP saat ini:
+## 3. Super Admin Dashboard
 
-- [ ] Online Ordering
-- [ ] Shopping Cart
-- [ ] Checkout
-- [ ] Payment Gateway
-- [ ] Customer Accounts
-- [ ] Loyalty Program
-- [ ] Table Reservation
-- [ ] Advanced CMS
-- [ ] Analytics Dashboard
-- [ ] POS Integration
-- [ ] GoFood Integration
-- [ ] Grab Integration
+Super Admin Dashboard ditujukan untuk pengelolaan administratif lintas cabang.
 
-> Fitur P1 dan P2 bukan bagian dari MVP wajib. Implementasinya harus berdasarkan kebutuhan bisnis, persetujuan pihak Kopilogi, dan kapasitas tim.
+Fitur yang telah dikembangkan pada antarmuka dashboard meliputi:
+
+- [x] Ringkasan statistik cabang.
+- [x] Informasi jumlah cabang aktif dan tidak aktif.
+- [x] Ringkasan jumlah administrator.
+- [x] Daftar cabang dengan identitas visual berbeda.
+- [x] Informasi status cabang.
+- [x] Daftar administrator beserta informasi penugasannya.
+- [x] Pencarian administrator berdasarkan nama atau email.
+- [x] Filter administrator berdasarkan cabang.
+- [x] Pagination daftar administrator.
+- [x] Dialog pembuatan administrator.
+- [x] Dialog pengeditan administrator.
+- [x] Dialog penghapusan administrator.
+- [x] Navigasi dashboard responsive.
+- [x] Penanganan cabang tidak aktif pada kartu dashboard.
+- [x] Area navigasi menuju pengaturan administratif.
+
+Dashboard menggunakan identitas visual yang membedakan cabang melalui gradient:
+
+| Cabang   | Identitas warna   |
+| -------- | ----------------- |
+| Cabang 1 | Silver Platinum   |
+| Cabang 2 | Traditional Brown |
+| Cabang 3 | Ocean Blue        |
+| Cabang 4 | Emerald Green     |
+
+Warna kartu membantu membedakan cabang secara visual, sementara data database tetap menjadi sumber informasi utama.
+
+> Checklist di atas menjelaskan fitur antarmuka dan alur yang dikembangkan. Kesiapan end-to-end tetap bergantung pada verifikasi API, database, authorization, dan pengujian fungsional.
+
+## 4. Content & FAQ Management
+
+Pengelolaan konten merupakan bagian dari upaya menjaga informasi website tetap relevan dan mudah diperbarui.
+
+Ruang lingkup pengembangan meliputi:
+
+- Pengelolaan FAQ untuk kebutuhan informasi pelanggan.
+- Pengaturan konten yang relevan bagi website.
+- Pengelolaan data yang diperlukan oleh fitur publik.
+- Integrasi data administratif dengan sistem yang tersedia.
+
+Fitur yang sudah terhubung dengan database perlu dibedakan dari fitur yang masih memerlukan integrasi atau penyempurnaan.
+
+## 5. Branch & Facility Management
+
+Pengelolaan cabang menjadi bagian penting karena Kopilogi memiliki beberapa lokasi dengan karakteristik berbeda.
+
+Ruang lingkupnya meliputi:
+
+- Informasi nama dan identitas cabang.
+- Konsep visual setiap cabang.
+- Status aktif atau tidak aktif.
+- Informasi alamat dan kontak yang tersedia.
+- Informasi fasilitas cabang melalui pengaturan fasilitas.
+- Pengelolaan informasi yang ditampilkan pada website publik.
+
+Pengaturan fasilitas dikembangkan untuk menjaga informasi fasilitas yang ditampilkan kepada pelanggan tetap konsisten dengan data yang dikelola secara administratif.
+
+**Catatan:** Status final fitur pengaturan fasilitas dan sinkronisasinya dengan halaman publik perlu dikonfirmasi melalui pengujian implementasi terbaru.
+
+## 6. AI Chatbot
+
+Chatbot AI dirancang untuk membantu pelanggan mendapatkan informasi terkait Kopilogi melalui percakapan.
+
+Sumber pengetahuan direncanakan atau disusun berdasarkan informasi umum dan informasi spesifik cabang agar jawaban lebih relevan dengan konteks pertanyaan.
+
+Cakupan informasi dapat meliputi:
+
+- Profil dan cerita Kopilogi.
+- Informasi umum bisnis.
+- Informasi cabang.
+- Menu dan produk berdasarkan data yang tersedia.
+- Pertanyaan yang sering diajukan.
+- Informasi layanan yang telah dikonfirmasi.
+
+Dokumen referensi chatbot dapat dipisahkan berdasarkan cakupan:
+
+```text
+Knowledge Base
+├── Informasi Umum Kopilogi
+├── Kopilogi Cikuray
+├── Waroeng Kopilogi
+└── Kopilogi Tasik
+```
+
+Pemisahan sumber membantu membedakan informasi umum dengan informasi spesifik cabang.
+
+Chatbot menggunakan pendekatan berbasis sumber informasi agar jawaban dapat mengikuti pengetahuan yang disediakan. Akurasi jawaban tetap bergantung pada kelengkapan dokumen, kualitas data, dan pengujian respons.
+
+## 7. Data Science
+
+Track Data Science berfokus pada pemanfaatan data bisnis untuk menghasilkan informasi yang dapat membantu pemahaman performa produk dan penjualan.
+
+Dua fokus analisis yang direncanakan adalah:
+
+### A. Analisis Performa Produk
+
+Tujuan:
+
+- Mengidentifikasi produk yang paling sering terjual.
+- Mengukur kontribusi masing-masing produk.
+- Membandingkan performa produk antar cabang jika data tersedia.
+- Menyajikan hasil analisis melalui agregasi dan visualisasi.
+
+Data pendukung dapat mencakup informasi menu, kategori, harga, deskripsi produk, serta data transaksi apabila tersedia dan dapat digunakan.
+
+**Penting:** Data menu dan harga saja belum cukup untuk menyimpulkan jumlah penjualan aktual. Analisis penjualan memerlukan data transaksi yang sesuai.
+
+### B. Prediksi Penjualan
+
+Tujuan:
+
+- Mengeksplorasi prediksi penjualan harian atau mingguan.
+- Membantu perencanaan operasional berbasis data.
+- Membandingkan hasil prediksi dengan data aktual.
+- Mengevaluasi performa model menggunakan data pengujian yang terpisah.
+
+Prediksi memerlukan data historis penjualan yang memadai. Jika data historis belum tersedia atau belum mencukupi, analisis dan validasi prediksi perlu disesuaikan dengan keterbatasan tersebut.
+
+## 8. Next-Gen AI Engineer — AI Insight Generator
+
+AI Insight Generator dirancang untuk menjadi komponen yang membantu menginterpretasikan hasil analisis dan menyajikan insight bisnis dengan bahasa yang mudah dipahami.
+
+Contoh ruang lingkup:
+
+- Merangkum hasil analisis performa produk.
+- Menjelaskan temuan utama dari visualisasi data.
+- Menyajikan insight berdasarkan hasil analisis yang tersedia.
+- Membantu pengguna memahami tren atau pola yang ditemukan.
+- Menyusun ringkasan yang mendukung eksplorasi data bisnis.
+
+Komponen ini memiliki tujuan yang berbeda dari chatbot pelanggan.
+
+| Komponen             | Tujuan utama                                                            |
+| -------------------- | ----------------------------------------------------------------------- |
+| AI Chatbot           | Menjawab pertanyaan pelanggan berdasarkan sumber pengetahuan Kopilogi   |
+| Data Science         | Menghasilkan analisis dan evaluasi berbasis data                        |
+| AI Insight Generator | Membantu menjelaskan hasil analisis menjadi insight yang mudah dipahami |
+
+AI Insight Generator tidak seharusnya mengarang angka atau menyimpulkan performa bisnis tanpa data pendukung. Insight harus didasarkan pada hasil analisis yang tersedia.
 
 ---
 
 # 👥 Target Users
 
-Website dirancang untuk memenuhi kebutuhan beberapa kelompok pengguna.
+| Pengguna                       | Kebutuhan utama                                              |
+| ------------------------------ | ------------------------------------------------------------ |
+| Calon pelanggan                | Mengenal Kopilogi dan menemukan informasi sebelum berkunjung |
+| Pelanggan                      | Menjelajahi menu dan mencari informasi cabang                |
+| Pelanggan online               | Mengakses kanal pemesanan yang tersedia                      |
+| Admin cabang                   | Mengelola informasi sesuai kewenangannya                     |
+| Super Admin                    | Mengelola administrator dan informasi lintas cabang          |
+| Manajemen Kopilogi             | Memperoleh sarana digital untuk informasi dan promosi        |
+| Pengguna internal yang relevan | Memahami hasil analisis dan insight bisnis                   |
 
-| User | Primary Need |
-| --- | --- |
-| Prospective Customers | Mengenal Kopilogi sebelum berkunjung |
-| Existing Customers | Menemukan menu dan lokasi |
-| Online Ordering Customers | Mengakses kanal pemesanan yang tersedia |
-| Kopilogi Management | Memiliki media informasi dan promosi resmi |
-| Admin | Mengelola data yang diperlukan dalam website |
-
----
-
-# 🧭 User Journey
-
-## New Visitor
-
-```text
-Open Website
-    ↓
-Discover Kopilogi
-    ↓
-Explore Menu
-    ↓
-Find Location
-    ↓
-Visit or Order
-```
-
-## Returning Customer
-
-```text
-Open Website
-    ↓
-Check Menu / Location
-    ↓
-Access Information
-    ↓
-Visit or Order
-```
-
-Prinsip utama user experience adalah membantu pengguna menemukan informasi penting dengan cepat dan meminimalkan langkah yang tidak diperlukan.
+Website publik tidak mewajibkan pelanggan untuk login. Autentikasi ditujukan untuk area administratif yang dilindungi.
 
 ---
 
-# 🎨 Design Direction
+# 🎨 UI/UX Design Direction
 
-Website dikembangkan dengan identitas visual:
+Kopilogi Kita menggunakan pendekatan visual yang modern dan berorientasi pada pengalaman pengguna.
 
-- Modern
-- Premium
-- Clean
-- Minimal
-- Warm
-- Coffee-oriented
-- Professional
-- Responsive
+### Design Principles
 
-### Visual Principles
-
-- Editorial layout dengan hierarki visual yang jelas.
-- Typography modern dan mudah dibaca.
-- Whitespace yang proporsional.
-- Fotografi produk dan ambience yang relevan.
-- Animasi halus dan purposeful.
-- Navigasi sederhana dan konsisten.
-- Responsive layout.
-- Mobile-friendly interaction.
+- Modern and premium.
+- Clean and readable.
+- Coffee-inspired visual identity.
+- Clear information hierarchy.
+- Consistent spacing and typography.
+- Responsive layouts.
 - Reusable components.
-- Consistent visual language antar halaman.
+- Accessible interactions.
+- Purposeful animation.
+- Consistent design across public and administrative pages.
 
-### Color Direction
+### Branch Visual Identity
 
-Palet visual menggunakan pendekatan neutral dan coffee-inspired yang dapat menyesuaikan dengan identitas Kopilogi.
+Setiap cabang memiliki identitas visual yang berbeda untuk membantu pengguna mengenali karakter cabang.
 
-Arah warna:
+| Konsep               | Arah visual                        |
+| -------------------- | ---------------------------------- |
+| Modern Futuristic    | Silver, platinum, graphite         |
+| Traditional Heritage | Cokelat, warna kayu, nuansa klasik |
+| Ocean Blue           | Navy, sapphire, biru muda          |
+| Contemporary Cozy    | Emerald, sage, nuansa hijau        |
 
-- Espresso / Charcoal
-- Warm Neutral
-- Cream
-- Off-white
-- Muted tones
-
-Implementasi warna mengikuti design token dan theme system project.
-
-### Imagery Guidelines
-
-Fotografi produk, interior, dan ambience asli Kopilogi menjadi prioritas.
-
-Aset visual yang digunakan untuk merepresentasikan kondisi bisnis harus berasal dari sumber yang sesuai dan tidak boleh menggambarkan lokasi atau produk secara menyesatkan.
+Identitas warna merupakan elemen antarmuka, bukan pengganti data cabang yang sebenarnya.
 
 ---
 
-# 🛠️ Tech Stack
+# 🛠️ Technology Stack
 
-## Core Framework
+Teknologi yang digunakan dalam pengembangan mengikuti implementasi project saat ini.
 
-| Technology | Purpose |
-| --- | --- |
-| Next.js 16 | Application framework and routing |
-| React | UI development |
-| TypeScript | Type safety |
-| Tailwind CSS | Styling and responsive layout |
-| CSS Variables | Design tokens |
+## Frontend
 
-## UI and Interaction
+| Teknologi                | Kegunaan                              |
+| ------------------------ | ------------------------------------- |
+| Next.js 16               | Framework aplikasi dan routing        |
+| React                    | Pembangunan antarmuka                 |
+| TypeScript               | Type safety                           |
+| Tailwind CSS v4          | Styling dan responsive layout         |
+| shadcn/ui dengan Base UI | Komponen antarmuka                    |
+| Lucide React             | Ikon                                  |
+| Framer Motion / Motion   | Animasi antarmuka sesuai implementasi |
+| Sonner                   | Notifikasi aplikasi                   |
 
-| Technology | Purpose |
-| --- | --- |
-| shadcn/ui / Base UI | Reusable UI primitives |
-| Lucide React | Interface icons |
-| Motion | UI animation |
-| Sonner | Toast notification |
+## Backend & Data
 
-## Backend and Data
+| Teknologi                                        | Kegunaan                                        |
+| ------------------------------------------------ | ----------------------------------------------- |
+| Next.js App Router                               | Struktur aplikasi dan routing                   |
+| Server Components                                | Rendering di sisi server                        |
+| Server Actions dan mekanisme server-side terkait | Operasi data sesuai implementasi                |
+| MongoDB                                          | Database utama                                  |
+| Mongoose                                         | Object modeling untuk MongoDB                   |
+| Zod                                              | Validasi data jika digunakan pada jalur terkait |
+| NextAuth.js v5 beta                              | Autentikasi dan pengelolaan sesi                |
 
-| Technology | Purpose |
-| --- | --- |
-| Next.js Server Components | Server-rendered UI |
-| Server Actions | Server-side mutations |
-| MongoDB | Database |
-| Mongoose | MongoDB object modeling |
-| Zod | Data validation |
-| NextAuth | Authentication and authorization |
+## AI & Data Science
+
+Komponen AI dan Data Science dikembangkan sesuai kebutuhan setiap track.
+
+| Komponen             | Tujuan                                                     |
+| -------------------- | ---------------------------------------------------------- |
+| AI Chatbot           | Bantuan informasi untuk pelanggan                          |
+| Knowledge Base       | Referensi informasi umum dan cabang                        |
+| Data Science         | Analisis performa produk dan eksplorasi prediksi penjualan |
+| AI Insight Generator | Penyajian insight berdasarkan hasil analisis               |
+
+Penyedia model AI, metode retrieval, library analitik, dan detail implementasi spesifik harus mengikuti konfigurasi aktual yang digunakan dalam repository.
 
 ## Image Management
 
-| Technology | Purpose |
-| --- | --- |
-| Cloudinary | Image hosting and management |
-| Next.js Image | Image optimization |
+| Teknologi     | Kegunaan                       |
+| ------------- | ------------------------------ |
+| Cloudinary    | Hosting dan pengelolaan gambar |
+| Next.js Image | Optimasi gambar yang didukung  |
 
 ## Development & Deployment
 
 - Git
 - GitHub
+- npm
 - Visual Studio Code
 - Figma
-- npm
 - Vercel
 - MongoDB Atlas
 
-> **Database menggunakan MongoDB dengan Mongoose. Project tidak menggunakan Prisma Client.**
+> **Database utama menggunakan MongoDB dengan Mongoose. Project ini tidak menggunakan Prisma sebagai ORM.**
 
 ---
 
-# 🏗️ Architecture Principles
+# 🏗️ System Architecture
 
-Pengembangan mengikuti prinsip:
+Secara konseptual, sistem dibagi menjadi beberapa lapisan agar tanggung jawab masing-masing bagian lebih jelas.
+
+```text
+                    USERS
+                      │
+          ┌───────────┴───────────┐
+          │                       │
+    Public Website          Admin Area
+          │                       │
+          │                Authentication
+          │                & Authorization
+          │                       │
+          └───────────┬───────────┘
+                      │
+               Next.js Application
+                      │
+          ┌───────────┼────────────┐
+          │           │            │
+      Data Access   AI Services   Admin Logic
+          │           │            │
+          │      Knowledge Base    │
+          │      & AI Processing   │
+          │                        │
+          └───────────┬────────────┘
+                      │
+                 MongoDB
+                      │
+              Business Data
+```
+
+Diagram tersebut merupakan gambaran konseptual. Detail pemanggilan layanan AI, alur data, dan pembagian modul mengikuti implementasi aktual.
+
+### Architecture Principles
 
 - Separation of concerns.
-- Reusable and focused components.
+- Reusable components.
 - Type-safe implementation.
 - Clear server/client boundaries.
 - Server Components by default.
-- Client Components only when interactivity requires them.
-- Centralized data access.
-- Repository and query pattern untuk data access.
 - Server-side validation.
-- Role-based authorization.
+- Server-side authorization.
+- Centralized data access.
 - Maintainable folder organization.
-- No unnecessary dependencies.
-- No dummy business data.
-
-### Feature-Based Structure
-
-Struktur utama project menggunakan pendekatan feature-based organization.
-
-```text
-src/
-├── app/
-│   ├── admin/
-│   ├── login/
-│   ├── menu/
-│   ├── page.tsx
-│   ├── layout.tsx
-│   └── ...
-│
-├── components/
-│   ├── layout/
-│   ├── shared/
-│   └── ui/
-│
-├── features/
-│   ├── auth/
-│   ├── branches/
-│   ├── home/
-│   └── menu/
-│
-├── lib/
-│   ├── mongodb/
-│   └── ...
-│
-└── ...
-```
-
-### Home Feature
-
-Komponen landing page dipisahkan berdasarkan section:
-
-```text
-src/features/home/
-└── components/
-    ├── hero-section.tsx
-    ├── menu-section.tsx
-    ├── story-section.tsx
-    ├── locations-section.tsx
-    └── home-footer.tsx
-```
-
-Pendekatan ini membantu menjaga setiap section tetap terisolasi, reusable, dan mudah dikembangkan.
+- Avoid unnecessary dependencies.
+- Protect sensitive business and administrative data.
 
 ---
 
 # 🗄️ Database Strategy
 
-MongoDB digunakan sebagai database utama untuk data dinamis.
+MongoDB digunakan untuk menyimpan data dinamis aplikasi. Mongoose digunakan untuk mendefinisikan model dan membantu interaksi dengan database.
 
-Mongoose digunakan sebagai object modeling layer.
-
-### Menu
+### Menu Data
 
 Data menu dapat mencakup:
 
-- Product name
-- Slug
-- Description
-- Category
-- Price
-- Image
-- Branch
-- Availability
-- Featured status
-- Price verification status
+- Nama produk.
+- Slug.
+- Deskripsi.
+- Kategori.
+- Harga.
+- Gambar produk.
+- Status ketersediaan.
+- Status featured jika digunakan.
+- Informasi cabang atau cakupan produk jika relevan.
 
-### Branch
+### Branch Data
 
 Data cabang dapat mencakup:
 
-- Branch name
-- Slug
-- Address
-- City
-- Concept
-- Coordinates
-- Maps URL
-- Contact information
-- Opening hours
-- Ordering links
-- Active status
+- Nama cabang.
+- Slug.
+- Alamat.
+- Kota.
+- Konsep cabang.
+- Informasi kontak.
+- URL Google Maps.
+- Jam operasional.
+- Tautan pemesanan.
+- Status aktif.
+- Informasi fasilitas yang dikelola.
 
-### User / Admin
+### User & Administrator
 
-Authentication system mendukung role:
-
-- `customer`
-- `admin`
-- `super_admin`
-
-Admin dapat dibatasi berdasarkan branch melalui `branchId`.
-
-### Data Integrity
-
-Data bisnis tidak boleh dibuat berdasarkan asumsi.
-
-Informasi seperti:
-
-- alamat,
-- harga,
-- jam operasional,
-- kontak,
-- status cabang,
-- tautan pemesanan,
-
-harus menggunakan data yang telah diperoleh atau diverifikasi dari sumber yang sesuai.
-
----
-
-# 🔐 Authentication & Authorization
-
-Area admin menggunakan authentication berbasis NextAuth.
-
-Role utama:
+Role aplikasi yang direncanakan atau digunakan:
 
 ```text
 customer
@@ -512,133 +559,155 @@ admin
 super_admin
 ```
 
-Konsep authorization:
+Penugasan administrator dapat dikaitkan dengan cabang untuk membatasi akses sesuai kebutuhan.
 
-- `customer` — akses sebagai pengguna publik.
-- `admin` — mengelola data berdasarkan cabang yang diberikan.
-- `super_admin` — memiliki akses administratif yang lebih luas.
+### Data Integrity
 
-Data administratif tidak boleh diakses atau dimodifikasi hanya berdasarkan informasi dari client.
+Informasi bisnis tidak boleh dibuat berdasarkan asumsi.
 
-Authorization harus tetap dilakukan di server.
+Data seperti harga, alamat, jam operasional, status cabang, fasilitas, dan tautan pemesanan harus bersumber dari data yang sesuai dan diverifikasi sebelum ditampilkan sebagai informasi resmi.
+
+Untuk Data Science, data historis transaksi juga harus diperiksa kualitas, kelengkapan, dan kesesuaiannya sebelum digunakan untuk analisis atau prediksi.
+
+---
+
+# 🔐 Authentication & Authorization
+
+Area administratif dilindungi melalui mekanisme autentikasi dan authorization.
+
+### Role Overview
+
+| Role          | Akses                                               |
+| ------------- | --------------------------------------------------- |
+| `customer`    | Pengalaman pelanggan sesuai fitur yang tersedia     |
+| `admin`       | Pengelolaan administratif sesuai penugasan dan izin |
+| `super_admin` | Pengelolaan administratif lintas cabang sesuai izin |
+
+### Security Principles
+
+- Autentikasi untuk area yang dilindungi.
+- Validasi role dan permission di server.
+- Pembatasan akses administrator berdasarkan cabang jika relevan.
+- Validasi data sebelum mutasi database.
+- Tidak mempercayai role atau identitas yang dikirim langsung dari client.
+- Penanganan kesalahan tanpa membocorkan informasi internal.
+- Pengamanan sesi dan secret aplikasi.
+
+Website publik tidak mewajibkan pelanggan untuk membuat akun hanya untuk membaca informasi bisnis.
 
 ---
 
 # ♿ Accessibility
 
-Website menargetkan praktik aksesibilitas yang mengacu pada **WCAG 2.2 Level AA**.
+Pengembangan antarmuka memperhatikan prinsip aksesibilitas agar website dapat digunakan oleh beragam pengguna.
 
-Implementasi memperhatikan:
+Praktik yang menjadi perhatian meliputi:
 
 - Semantic HTML.
-- Heading hierarchy.
-- Keyboard navigation.
-- Visible focus states.
-- Accessible navigation.
-- Accessible buttons and links.
-- Appropriate image alternative text.
-- Form labels.
-- Validation feedback.
-- Sufficient color contrast.
-- Reduced motion preferences.
-- Touch targets yang nyaman untuk perangkat mobile.
+- Hierarki heading yang jelas.
+- Navigasi keyboard.
+- Focus state yang terlihat.
+- Label untuk input.
+- Tombol dan tautan yang memiliki tujuan jelas.
+- Alternative text untuk gambar yang informatif.
+- Feedback validasi yang dapat dipahami.
+- Kontras warna yang memadai.
+- Dukungan reduced motion.
+- Interaksi mobile yang nyaman.
 
-Accessibility menjadi bagian dari proses development, bukan tahap tambahan setelah UI selesai.
+Target evaluasi adalah praktik aksesibilitas yang mengacu pada WCAG 2.2 Level AA. Kepatuhan penuh perlu dibuktikan melalui audit dan pengujian, bukan hanya berdasarkan implementasi desain.
 
 ---
 
 # ⚡ Performance
 
-Performa menjadi salah satu prinsip utama pengembangan.
-
-Strategi yang digunakan:
+Strategi pengembangan performa mencakup:
 
 - Next.js Image Optimization.
 - Responsive image sizing.
-- Server Components by default.
-- Minimal client-side JavaScript.
-- Efficient database queries.
-- Appropriate database indexing.
-- Lazy loading untuk asset non-critical.
-- Avoiding unnecessary dependencies.
-- Avoiding unnecessary animation.
-- Responsive layouts.
-- Production build verification.
+- Server Components jika sesuai.
+- Mengurangi JavaScript client yang tidak diperlukan.
+- Query database yang efisien.
+- Menghindari dependency yang tidak diperlukan.
+- Lazy loading untuk aset non-kritis jika sesuai.
+- Animasi yang proporsional.
+- Responsive layout.
+- Pemeriksaan production build.
 
-Target evaluasi:
+Evaluasi performa dapat dilakukan menggunakan:
 
+- Lighthouse.
 - Core Web Vitals.
-- Lighthouse performance.
-- Accessibility.
-- Best Practices.
-- SEO.
+- Browser DevTools.
+- Pengujian pada desktop dan perangkat mobile.
+
+Hasil evaluasi harus didasarkan pada pengukuran aktual.
 
 ---
 
 # 🔎 SEO
 
-Optimasi mesin pencari mencakup:
+Website publik memperhatikan dasar-dasar SEO, termasuk:
 
 - Page metadata.
-- Title and description.
+- Title dan description.
 - Open Graph metadata.
 - Social sharing metadata.
-- Canonical URLs.
-- XML sitemap.
-- Robots configuration.
-- Semantic content structure.
-- Descriptive image alternative text.
-- Structured data jika informasi bisnis telah terverifikasi.
+- Struktur konten semantik.
+- Alternative text untuk gambar.
+- Canonical URL jika dikonfigurasi.
+- Sitemap dan robots configuration jika tersedia.
+- Structured data yang sesuai apabila informasi bisnis telah diverifikasi.
 
-Structured data dapat menggunakan schema yang relevan seperti:
+Schema yang relevan dapat mencakup `CafeOrCoffeeShop` atau `LocalBusiness` apabila sesuai dengan informasi yang benar-benar tersedia.
 
-```text
-CafeOrCoffeeShop
-LocalBusiness
-```
-
-Informasi yang digunakan dalam structured data harus berasal dari data bisnis yang terverifikasi.
+Structured data tidak boleh memuat alamat, harga, jam operasional, atau informasi lain yang tidak dapat diverifikasi.
 
 ---
 
 # 🔒 Security
 
-Prinsip keamanan yang diterapkan:
+Prinsip keamanan yang diterapkan atau menjadi bagian dari proses evaluasi:
 
 - Server-side validation.
-- Safe handling of untrusted input.
 - Secure environment variables.
-- Restricted database access.
-- No secrets exposed to client bundles.
 - Server-side authorization.
 - Role-based access control.
-- Safe rendering of user-provided content.
-- Secure production configuration.
+- Pembatasan akses database.
+- Penanganan input yang tidak tepercaya.
+- Pengamanan data administratif.
+- Penanganan error yang aman.
+- Konfigurasi production yang sesuai.
+- Tidak mengekspos credential ke client bundle.
 
 ### Environment Variables
 
-Secret disimpan melalui:
+Konfigurasi lokal disimpan dalam file environment lokal, misalnya:
 
 ```text
 .env.local
 ```
 
-untuk development dan environment variables pada Vercel untuk production.
+Credential production dikelola melalui konfigurasi environment pada platform deployment.
 
-**Jangan pernah commit `.env.local` atau credential ke repository.**
+**Jangan pernah mengunggah secret, token, password, atau credential ke repository.**
 
 ---
 
 # 🚀 Getting Started
 
+Panduan berikut menjelaskan alur umum untuk menjalankan project secara lokal. Nama variabel environment dan script harus dicocokkan dengan konfigurasi aktual di repository.
+
 ## Prerequisites
 
-Pastikan perangkat memiliki:
+Pastikan sudah tersedia:
 
-- Node.js LTS
-- npm
-- Git
-- Visual Studio Code atau editor sejenis
+- Node.js yang kompatibel dengan versi Next.js project.
+- npm.
+- Git.
+- MongoDB Atlas atau MongoDB instance yang dapat diakses.
+- Akun Cloudinary jika fitur upload gambar memerlukannya.
+- Credential layanan autentikasi dan AI yang diperlukan oleh fitur terkait.
 
 Periksa instalasi:
 
@@ -648,39 +717,31 @@ npm -v
 git --version
 ```
 
----
+## 1. Clone Repository
 
-## Installation
-
-Clone repository:
+Gunakan URL repository yang sesuai dengan akses tim:
 
 ```bash
 git clone <repository-url>
 ```
 
-Masuk ke project:
+Masuk ke folder project:
 
 ```bash
-cd kopilogi
+cd <project-directory>
 ```
 
-Install dependencies:
+## 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
----
+## 3. Configure Environment Variables
 
-## Environment Variables
+Buat file `.env.local` di root project.
 
-Buat file:
-
-```text
-.env.local
-```
-
-Contoh konfigurasi:
+Contoh berikut merupakan template umum, bukan jaminan bahwa semua nama variabel ini sama dengan yang digunakan kode saat ini:
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
@@ -692,21 +753,17 @@ CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
-Nama environment variable harus mengikuti konfigurasi aktual yang digunakan project.
+Tambahkan variabel khusus AI atau layanan lain apabila memang dibutuhkan oleh implementasi yang digunakan.
 
-Jangan menggunakan credential production di repository.
+Periksa konfigurasi aktual sebelum menjalankan aplikasi. Jangan mengisi variabel dengan credential palsu untuk production.
 
----
-
-## Run Development Server
-
-Jalankan:
+## 4. Run Development Server
 
 ```bash
 npm run dev
 ```
 
-Kemudian buka:
+Buka alamat lokal:
 
 ```text
 http://localhost:3000
@@ -714,207 +771,287 @@ http://localhost:3000
 
 ---
 
-# 🧪 Quality Checks
+# 🧪 Quality Assurance
 
-Sebelum commit dan deployment, jalankan:
+Pemeriksaan kualitas dilakukan secara bertahap selama pengembangan dan sebelum deployment.
+
+## Recommended Checks
+
+Jalankan lint jika script tersedia:
 
 ```bash
 npm run lint
 ```
 
-Kemudian:
+Periksa TypeScript:
 
 ```bash
 npx tsc --noEmit
 ```
 
-Dan pastikan production build berhasil:
+Periksa production build:
 
 ```bash
 npm run build
 ```
 
-Jika build berhasil, jalankan production server:
+Jalankan production server secara lokal setelah build berhasil:
 
 ```bash
 npm run start
 ```
 
+Gunakan script yang benar-benar tersedia pada `package.json` project. Jika nama atau konfigurasi script berbeda, ikuti konfigurasi repository.
+
+## Functional Testing Checklist
+
+- [ ] Landing page tampil dengan benar.
+- [ ] Navigasi publik berfungsi.
+- [ ] Data menu dimuat sesuai sumbernya.
+- [ ] Detail produk menampilkan informasi yang benar.
+- [ ] Informasi cabang sesuai data terbaru.
+- [ ] Status cabang ditampilkan dengan benar.
+- [ ] Login administratif berfungsi.
+- [ ] Role dan permission diuji di server.
+- [ ] Admin hanya dapat mengakses fitur sesuai kewenangannya.
+- [ ] Super Admin dapat mengelola data sesuai hak aksesnya.
+- [ ] Pengelolaan FAQ diuji.
+- [ ] Pengelolaan fasilitas diuji.
+- [ ] Upload gambar diuji jika tersedia.
+- [ ] Chatbot diuji menggunakan pertanyaan representatif.
+- [ ] Sumber pengetahuan chatbot diuji untuk setiap cabang.
+- [ ] Alur Data Science dievaluasi menggunakan data yang sesuai.
+- [ ] AI Insight Generator diuji terhadap hasil analisis yang benar.
+- [ ] Responsive layout diuji pada perangkat desktop dan mobile.
+- [ ] Error handling diperiksa.
+- [ ] Production build berhasil.
+
+Checklist ini merupakan daftar pengujian yang perlu dipenuhi; status selesai harus ditentukan berdasarkan hasil pengujian aktual.
+
 ---
 
 # ☁️ Deployment
 
-Project ditargetkan untuk deployment menggunakan **Vercel**.
+Platform deployment yang ditargetkan adalah Vercel.
 
-### Deployment Flow
+### Deployment Workflow
 
 ```text
 Local Development
        ↓
-Lint
+Code Review
        ↓
-TypeScript Check
+Lint & TypeScript Check
        ↓
 Production Build
+       ↓
+Functional Testing
        ↓
 Git Commit
        ↓
 Git Push
        ↓
-GitHub
-       ↓
 Vercel Deployment
+       ↓
+Production Verification
 ```
 
-### Vercel Environment Variables
+### Production Configuration
 
-Environment variables yang dibutuhkan harus ditambahkan melalui:
+Periksa konfigurasi berikut sebelum deployment:
 
-```text
-Vercel Project
-→ Settings
-→ Environment Variables
-```
+- Environment variables.
+- Koneksi MongoDB.
+- Konfigurasi autentikasi.
+- Konfigurasi Cloudinary.
+- Credential AI yang dibutuhkan.
+- URL aplikasi dan canonical metadata.
+- Akses administrator.
+- Data bisnis dan status cabang.
+- Perilaku website pada perangkat mobile.
 
-Minimal konfigurasi production harus mencakup environment yang dibutuhkan oleh:
-
-- MongoDB
-- Authentication
-- Cloudinary
-
-### Production Checklist
-
-Sebelum deployment production:
-
-- [ ] `npm run lint` berhasil.
-- [ ] `npx tsc --noEmit` berhasil.
-- [ ] `npm run build` berhasil.
-- [ ] Environment variables telah dikonfigurasi.
-- [ ] MongoDB production dapat diakses.
-- [ ] Cloudinary configuration valid.
-- [ ] Authentication secret tersedia.
-- [ ] Tidak ada credential di repository.
-- [ ] Responsive layout diperiksa.
-- [ ] Navigation diperiksa.
-- [ ] Menu data diperiksa.
-- [ ] Branch information diperiksa.
-- [ ] SEO metadata diperiksa.
+Deployment dianggap berhasil setelah aplikasi dapat diakses dan alur penting telah diuji pada environment production.
 
 ---
 
 # 📅 Development Roadmap
 
+Roadmap berikut merangkum tahapan pengembangan dan pekerjaan lanjutan. Status akhir setiap item harus mengikuti hasil implementasi dan pengujian.
+
 ## Phase 01 — Discovery & Define
 
 - [x] Menentukan Kopilogi sebagai objek studi.
-- [x] Menghubungi pihak Kopilogi.
-- [x] Melakukan wawancara dengan Store Manager.
-- [x] Mengidentifikasi masalah dan peluang digital presence.
-- [x] Menentukan fokus website.
-- [x] Menentukan project scope.
-- [x] Menentukan target users.
-- [x] Menyusun user journey.
-- [x] Menentukan MVP scope.
+- [x] Melakukan koordinasi dengan pihak Kopilogi.
+- [x] Mengidentifikasi kebutuhan dan peluang pengembangan digital.
+- [x] Melakukan discovery melalui wawancara.
+- [x] Menentukan fokus platform.
+- [x] Menyusun ruang lingkup proyek.
+- [x] Mengidentifikasi target pengguna.
+- [x] Menyusun alur pengguna dan kebutuhan utama.
 
----
+## Phase 02 — UI/UX Design
 
-## Phase 02 — Design / T03
+- [x] Menentukan arah visual.
+- [x] Menentukan hierarki informasi.
+- [x] Menentukan arah typography dan warna.
+- [x] Mengembangkan layout halaman publik.
+- [x] Mengembangkan komponen UI reusable.
+- [x] Menyusun desain responsive.
+- [x] Mengembangkan identitas visual cabang.
+- [x] Memperhatikan accessibility dan interaction states.
 
-### UI/UX Foundation
+## Phase 03 — Foundation & Full-Stack Development
 
-- [x] Menentukan visual direction.
-- [x] Menentukan typography direction.
-- [x] Menentukan color direction.
-- [x] Menyusun information architecture.
-- [x] Menyusun user flow.
-- [x] Menentukan layout structure.
-- [x] Membuat landing page interface.
-- [x] Membuat responsive layout.
-- [x] Membuat reusable UI components.
-- [x] Menyesuaikan visual hierarchy.
-- [x] Menambahkan interaction states.
-- [x] Menambahkan accessibility consideration.
+- [x] Mengembangkan aplikasi berbasis Next.js App Router.
+- [x] Menggunakan TypeScript.
+- [x] Menggunakan Tailwind CSS.
+- [x] Menyiapkan integrasi MongoDB dan Mongoose.
+- [x] Mengembangkan fondasi autentikasi.
+- [x] Mengembangkan pengaturan role dan akses administratif.
+- [x] Mengembangkan fitur publik terkait menu dan cabang.
+- [x] Mengembangkan dashboard administratif.
+- [x] Mengembangkan dukungan pengelolaan gambar.
 
-### Current Landing Page
+## Phase 04 — Administrative Features
 
-- [x] Navbar.
-- [x] Hero section.
-- [x] Menu section.
-- [x] Story / About section.
-- [x] Locations section.
-- [x] Footer.
-- [x] Mobile navigation.
-- [x] Responsive behavior.
-- [x] Reduced-motion consideration.
+- [x] Mengembangkan tampilan Super Admin Dashboard.
+- [x] Mengembangkan ringkasan statistik.
+- [x] Mengembangkan kartu informasi cabang.
+- [x] Mengembangkan daftar administrator.
+- [x] Mengembangkan pencarian dan filter administrator.
+- [x] Mengembangkan pagination administrator.
+- [x] Mengembangkan dialog administrasi akun.
+- [x] Mengembangkan identitas warna untuk masing-masing cabang.
+- [ ] Memastikan pengujian end-to-end seluruh operasi administratif.
+- [ ] Memverifikasi seluruh perubahan data terhadap database.
+- [ ] Menuntaskan verifikasi pengaturan fasilitas pada website publik.
 
-> **T03 UI/UX Design telah mencapai tahap yang dapat digunakan sebagai dasar implementasi MVP.**
+## Phase 05 — AI & Data Science
 
----
+- [x] Menentukan kebutuhan chatbot informasi Kopilogi.
+- [x] Menyusun arah pemisahan sumber informasi umum dan per cabang.
+- [x] Mengidentifikasi kebutuhan data produk untuk analisis.
+- [x] Menetapkan fokus analisis performa produk.
+- [x] Menetapkan fokus eksplorasi prediksi penjualan.
+- [x] Menentukan perbedaan peran chatbot dan AI Insight Generator.
+- [ ] Menuntaskan pengujian chatbot terhadap sumber pengetahuannya.
+- [ ] Memastikan ketersediaan dan kualitas data historis penjualan.
+- [ ] Menjalankan analisis performa produk menggunakan data yang sesuai.
+- [ ] Mengevaluasi model prediksi menggunakan data pengujian.
+- [ ] Mengintegrasikan AI Insight Generator dengan hasil analisis.
+- [ ] Memvalidasi akurasi dan relevansi insight yang dihasilkan.
 
-## Phase 03 — Foundation & Development
+## Phase 06 — Quality Assurance
 
-- [x] Setup Next.js App Router.
-- [x] Setup TypeScript.
-- [x] Setup Tailwind CSS.
-- [x] Setup reusable UI components.
-- [x] Setup MongoDB.
-- [x] Setup Mongoose.
-- [x] Setup authentication.
-- [x] Setup role-based authorization.
-- [x] Setup menu data model.
-- [x] Setup branch data model.
-- [x] Setup repository pattern.
-- [x] Setup public menu queries.
-- [x] Setup Cloudinary image support.
-- [x] Implement public menu.
-- [x] Implement admin menu management.
-- [x] Implement branch-based admin access.
-- [x] Implement public landing page.
-
----
-
-## Phase 04 — MVP Development
-
-- [x] Home.
-- [x] Hero.
-- [x] Story / About.
-- [x] Menu.
-- [x] Menu Detail.
-- [x] Locations.
-- [x] Branch status.
-- [x] Responsive interactions.
-- [ ] Final verified contact information.
-- [ ] Final verified ordering links.
-- [ ] Final business information verification.
-
----
-
-## Phase 05 — Quality Assurance
-
+- [ ] Final lint check.
+- [ ] Final TypeScript check.
+- [ ] Production build verification.
 - [ ] Functional testing.
-- [ ] TypeScript checks.
-- [ ] Production build.
 - [ ] Responsive testing.
-- [ ] Accessibility testing.
+- [ ] Accessibility audit.
 - [ ] SEO verification.
 - [ ] Performance evaluation.
 - [ ] Security review.
 - [ ] Cross-browser testing.
-- [ ] Client feedback and revisions.
+- [ ] Final content verification.
+- [ ] User feedback and revisions.
+
+## Phase 07 — Deployment & Delivery
+
+- [ ] Final production configuration.
+- [ ] Deployment to Vercel.
+- [ ] Production environment verification.
+- [ ] Domain and metadata verification.
+- [ ] Final presentation and demonstration.
+- [ ] Documentation finalization.
+- [ ] Project evaluation.
+- [ ] Handover considerations.
 
 ---
 
-## Phase 06 — Delivery
+# 👥 Team & Collaboration
 
-- [ ] Production deployment.
-- [ ] Vercel configuration.
-- [ ] Domain verification.
-- [ ] Metadata verification.
-- [ ] Final content verification.
-- [ ] Documentation finalization.
-- [ ] Final demonstration.
-- [ ] Project evaluation.
-- [ ] Handover considerations.
+Kopilogi Kita dikembangkan oleh Team A26-CS185 dalam program Asah 2026 × GoTo.
+
+Anggota tim berasal dari Institut Teknologi Garut (ITG) dan Universitas Negeri Surabaya (Unesa).
+
+| Anggota                 | Spesialisasi / Peran                      |
+| ----------------------- | ----------------------------------------- |
+| Jakir Apriyan           | AI Full-Stack Developer · Project Manager |
+| Putri Fitriani Azzahra  | Full-Stack Development                    |
+| Moch. Elqy Syaputra     | Full-Stack Development                    |
+| Erika Alvia Nurfadilah  | Data Science                              |
+| As’ Syifa Ramdani       | Data Science                              |
+| Ulur Rosyad Rachmandani | Next-Gen AI Engineer                      |
+
+### Collaboration Model
+
+Kolaborasi dilakukan lintas spesialisasi:
+
+- **AI Full-Stack Development:** pengembangan website, antarmuka, backend, autentikasi, dan integrasi sistem.
+- **Data Science:** eksplorasi data, analisis performa produk, dan prediksi penjualan.
+- **Next-Gen AI Engineering:** pengembangan AI Insight Generator dan pemanfaatan AI untuk interpretasi hasil analisis.
+- **Project Management:** koordinasi tim, pengelolaan ruang lingkup, pemantauan progres, dan penyelarasan hasil kerja.
+
+Pembagian peran tersebut menjelaskan fokus kontribusi masing-masing track dan tidak menggantikan pencatatan tugas aktual dalam proses pengembangan.
+
+---
+
+# 📂 Project Organization
+
+Struktur folder aktual dapat berkembang mengikuti kebutuhan implementasi. Gambaran konseptual berikut menunjukkan pengelompokan tanggung jawab aplikasi:
+
+```text
+project-root/
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── logo/
+│
+├── src/
+│   ├── app/
+│   │   ├── admin/
+│   │   ├── login/
+│   │   └── ...
+│   │
+│   ├── components/
+│   │   ├── admin/
+│   │   ├── layout/
+│   │   ├── shared/
+│   │   └── ui/
+│   │
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── branches/
+│   │   ├── home/
+│   │   ├── menu/
+│   │   └── ...
+│   │
+│   └── lib/
+│       ├── mongodb/
+│       └── ...
+│
+├── docs/
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+Struktur di atas adalah ilustrasi pengelompokan modul, bukan daftar lengkap setiap file yang sudah tersedia.
+
+Dokumentasi tambahan dapat dikelompokkan ke dalam:
+
+```text
+docs/
+├── research/
+├── requirements/
+├── design/
+├── architecture/
+├── testing/
+└── project-documentation/
+```
+
+Gunakan struktur dan nama file yang konsisten dengan repository aktual.
 
 ---
 
@@ -922,9 +1059,9 @@ Sebelum deployment production:
 
 Dokumentasi proyek dapat mencakup:
 
-- Business Interview and Discovery.
+- Business Discovery & Interview.
 - Problem Statement.
-- Project Scope.
+- Project Plan.
 - Functional Requirements.
 - Non-functional Requirements.
 - User Persona.
@@ -934,114 +1071,82 @@ Dokumentasi proyek dapat mencakup:
 - UI/UX Design.
 - System Architecture.
 - Database Design.
+- API dan Integrasi.
+- AI Chatbot Knowledge Base.
+- Data Science Methodology.
+- AI Insight Generator.
 - Testing Documentation.
 - Deployment Guide.
-- Evaluation and Feedback.
+- Project Evaluation.
+- Final Presentation.
 
-Dokumentasi tambahan dapat disimpan di folder:
-
-```text
-docs/
-```
+Dokumen dan dataset yang memuat informasi internal harus dikelola sesuai izin akses dan kebutuhan proyek.
 
 ---
 
-# 👥 Team & Collaboration
+# 🤝 Development Principles
 
-| Item | Description |
-| --- | --- |
-| Program | Dicoding Asah 2026 |
-| Institution | Institut Teknologi Garut |
-| Study Object | Kopilogi |
-| Business Contact | Kak Galfin — Store Manager |
-| Project Focus | Website informasi, promosi, dan layanan pelanggan |
-| Development Workflow | Git and GitHub |
-| Deployment | Vercel |
+Prinsip pengembangan Kopilogi Kita:
 
-Informasi anggota tim dan pembagian tugas dapat ditambahkan sesuai kesepakatan tim.
-
----
-
-# 📸 Project Assets
-
-Asset project dikelola secara terstruktur.
-
-```text
-public/
-├── images/
-├── icons/
-└── ...
-```
-
-Asset eksternal seperti image produk dan ambience dapat dikelola menggunakan Cloudinary apabila diperlukan.
-
-Dokumentasi project dapat disimpan di:
-
-```text
-docs/
-├── research/
-├── requirements/
-├── design/
-└── documentation/
-```
-
-Foto produk, logo, alamat cabang, harga, dan informasi bisnis lainnya harus menggunakan sumber yang sesuai serta memiliki izin penggunaan apabila diperlukan.
+1. **Business-first development** — fitur harus memiliki manfaat bisnis atau pengguna yang jelas.
+2. **User-centered design** — informasi harus mudah ditemukan dan dipahami.
+3. **Verified information** — informasi bisnis tidak dibuat berdasarkan asumsi.
+4. **Maintainable architecture** — struktur kode harus mudah dipahami dan dikembangkan.
+5. **Security by design** — akses administratif harus dilindungi.
+6. **Responsive by default** — antarmuka harus mempertimbangkan berbagai ukuran layar.
+7. **Accessibility awareness** — interaksi dirancang agar dapat digunakan secara inklusif.
+8. **Data-driven analysis** — insight bisnis harus didasarkan pada data yang sesuai.
+9. **Responsible AI** — jawaban dan insight harus mengikuti sumber informasi dan hasil analisis yang tersedia.
+10. **Incremental delivery** — fitur dikembangkan dan diverifikasi secara bertahap.
+11. **Clear scope management** — fitur yang direncanakan tidak boleh dinyatakan selesai sebelum diimplementasikan.
+12. **Team collaboration** — pengembangan dilakukan melalui koordinasi lintas spesialisasi.
 
 ---
 
-# 🤝 Collaboration Principles
+# 📌 Current Project Status
 
-Pengembangan project mengikuti prinsip:
+Kopilogi Kita telah melalui tahapan discovery, perancangan UI/UX, dan pengembangan fondasi website. Pengembangan berlanjut pada penyempurnaan dashboard administratif, integrasi fitur, AI, Data Science, dan verifikasi kualitas.
 
-1. Business needs before technical complexity.
-2. User experience before decorative features.
-3. Verified business information over assumptions.
-4. Simplicity and maintainability over premature abstraction.
-5. Accessibility and performance from the beginning.
-6. Server-side security for protected functionality.
-7. Incremental development with verification at each stage.
-8. No unnecessary dependencies.
-9. No dummy business data.
-10. Consistent design across the entire product.
+| Area                 | Fokus saat ini                                    |
+| -------------------- | ------------------------------------------------- |
+| Discovery & Planning | Hasil discovery dan ruang lingkup proyek          |
+| UI/UX                | Antarmuka publik dan administratif                |
+| Full-Stack           | Integrasi fitur dan pengelolaan data              |
+| Admin Dashboard      | Pengelolaan cabang dan administrator              |
+| AI Chatbot           | Sumber pengetahuan dan pengujian respons          |
+| Data Science         | Analisis performa produk dan prediksi penjualan   |
+| Next-Gen AI          | AI Insight Generator                              |
+| QA & Deployment      | Pengujian, konfigurasi production, dan verifikasi |
 
-Setiap fitur harus memiliki alasan bisnis atau manfaat pengguna yang jelas.
+### Prioritas Berikutnya
 
----
+- Menyelesaikan integrasi fitur yang masih berjalan.
+- Memastikan pengelolaan cabang, FAQ, dan fasilitas berjalan sesuai kebutuhan.
+- Menguji autentikasi dan authorization pada seluruh area yang dilindungi.
+- Memverifikasi kualitas sumber pengetahuan chatbot.
+- Menuntaskan analisis dan evaluasi Data Science berdasarkan data yang tersedia.
+- Mengintegrasikan AI Insight Generator dengan hasil analisis yang valid.
+- Menjalankan lint, TypeScript check, dan production build.
+- Melakukan pengujian responsive, accessibility, security, dan performance.
+- Memverifikasi website pada environment production.
+- Menyelesaikan dokumentasi dan persiapan evaluasi capstone.
 
-# 📌 Project Status
-
-Current development status:
-
-```text
-Discovery       ████████████████████  Completed
-Define          ████████████████████  Completed
-Design / T03    ████████████████████  Completed
-Development     ███████████████░░░░░  In Progress
-Testing         ████████░░░░░░░░░░░░  In Progress
-Deployment      █████░░░░░░░░░░░░░░░  Preparing
-```
-
-### Current Focus
-
-Project saat ini memasuki tahap:
-
-**Development → Testing → Deployment**
-
-Prioritas berikutnya adalah:
-
-- memastikan production build,
-- melakukan final responsive check,
-- memastikan environment variables,
-- melakukan deployment ke Vercel,
-- melakukan pengecekan website production,
-- dan memperbaiki issue yang ditemukan setelah deployment.
+Status akhir proyek harus mengikuti hasil implementasi, pengujian, dan evaluasi yang benar-benar telah dilakukan.
 
 ---
 
-# 📄 License
+# 📄 License & Usage
 
-This project is developed for educational and capstone project purposes as part of **Dicoding Asah 2026**.
+Kopilogi Kita dikembangkan untuk keperluan edukasi, pembelajaran, dan Capstone Project Asah 2026 × GoTo.
 
-The use of Kopilogi's brand, logo, photography, and business information must respect the rights of their respective owners.
+Hak atas nama bisnis, logo, foto, materi promosi, dan informasi milik Kopilogi tetap berada pada pemilik atau pemegang hak masing-masing. Penggunaan aset tersebut harus mengikuti izin dan ketentuan yang berlaku.
 
-© 2026 Kopilogi Digital Solution Team — Institut Teknologi Garut.
+Kode proyek mengikuti ketentuan lisensi yang secara eksplisit ditetapkan dalam repository. Apabila belum terdapat file lisensi, penggunaan publik atau redistribusi kode tidak boleh diasumsikan otomatis diizinkan.
+
+---
+
+<p align="center">
+  <strong>Kopilogi Kita</strong><br />
+  <sub>Bringing Kopilogi's digital experience together.</sub><br />
+  <sub>Capstone Project · Asah 2026 × GoTo · Team A26-CS185</sub>
+</p>
