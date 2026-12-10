@@ -4,25 +4,25 @@ import { GeistMono } from "geist/font/mono";
 import Script from "next/script";
 import { Toaster } from "sonner";
 
+import { TutorialVideo } from "@/components/layout/tutorial-video";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
-  // Wajib agar Google tahu domain utama situs Anda
   metadataBase: new URL("https://kopilogi-kita.vercel.app"),
 
   title: {
     default: "Kopilogi — Coffee, Food & Good Moments",
     template: "%s",
   },
+
   description:
     "Jelajahi Kopilogi, tempat untuk menikmati kopi, makanan, dan pengalaman bersama dalam suasana modern.",
 
-  // Menghasilkan tag rel canonical otomatis
   alternates: {
     canonical: "/",
   },
 
-  // Mengatur nama brand resmi di hasil pencarian Google & Social Media
   openGraph: {
     siteName: "Kopilogi",
     title: "Kopilogi — Coffee, Food & Good Moments",
@@ -46,6 +46,8 @@ export default function RootLayout({
     <html lang="id" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="min-h-screen bg-background text-foreground antialiased">
         {children}
+
+        <TutorialVideo />
 
         <Toaster position="top-right" richColors />
 
