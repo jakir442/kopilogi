@@ -93,3 +93,46 @@ export async function getAdminTablesByBranchId(branchId: string): Promise<TableD
 
   return tables.map((table) => serializeTable(table as LeanTable));
 }
+
+/**
+ * Mengambil satu meja untuk halaman publik.
+ * Meja harus berasal dari cabang aktif, berstatus aktif,
+ * dan tidak sedang maintenance.
+ */
+export async function getPublicTableByIdAndBranchSlug(
+  branchSlug: string,
+  tableId: string,
+): Promise<TableData | null> {
+  if (!Types.ObjectId.isValid(tableId)) {
+    return null;
+  }
+
+  await connectToDatabase();
+
+  const branch = await Branch.findOne({
+    slug: branchSlug,
+    isActive: true,
+  })
+    .select("_id")
+    .lean()
+    .exec();
+
+  if (!branch) {
+    return null;
+  }
+
+  const table = await Table.findOne({
+    _id: new Types.ObjectId(tableId),
+    branchId: branch._id,
+    isActive: true,
+    status: { $ne: "maintenance" },
+  })
+    .lean()
+    .exec();
+
+  if (!table) {
+    return null;
+  }
+
+  return serializeTable(table as LeanTable);
+}

@@ -16,7 +16,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } fr
 import { SiWhatsapp } from "react-icons/si";
 
 import { BranchContentSections } from "@/features/content/components/public/branch-content-sections";
-import { TableAvailability } from "@/features/tables/components/public/table-availability";
+import { TableAvailability } from "@/features/tables/components/table-availability";
 import type { PublicMenu, PublicMenuCategory } from "@/features/menu/types";
 import type { BranchContent } from "@/features/content/types";
 import type { WeeklyOpeningHours } from "@/features/branches/types";

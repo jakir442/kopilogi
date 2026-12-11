@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -13,6 +13,8 @@ import {
   Sparkles,
   Trees,
   Users,
+  X,
+  ArrowUpRight,
 } from "lucide-react";
 import type { TableArea, TableData, TableStatus } from "@/features/tables/types/table.types";
 
@@ -798,6 +800,30 @@ function GroupHeader({
    KARTU MEJA
 ========================================================= */
 
+/** Teks "Lihat detail meja" yang berada di dalam kartu. */
+function DetailLink({
+  color,
+  borderColor,
+  fontFamily,
+  className = "",
+}: {
+  color: string;
+  borderColor: string;
+  fontFamily?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex items-center justify-between gap-2 border-t pt-3 text-sm font-bold transition-opacity group-hover/table:opacity-75 ${className}`}
+      style={{ color, borderColor, fontFamily }}
+    >
+      <span>Lihat detail meja</span>
+      <ArrowUpRight className="size-4 transition-transform group-hover/table:translate-x-0.5 group-hover/table:-translate-y-0.5" />
+    </span>
+  );
+}
+
 function useCardColors(table: TableData, theme: BranchTheme) {
   const isVip = table.area === "vip";
   const c = theme.card;
@@ -885,6 +911,12 @@ function RowCard({ table, theme }: { table: TableData; theme: BranchTheme }) {
         </span>
         <StatusPill status={table.status} theme={theme} className="rounded-md" />
       </div>
+      <DetailLink
+        color={a.solid}
+        borderColor={a.border}
+        fontFamily={MONO}
+        className="col-span-full"
+      />
     </article>
   );
 }
@@ -963,6 +995,12 @@ function TicketCard({ table, theme }: { table: TableData; theme: BranchTheme }) 
             {tableLabel(table)}
           </span>
         </div>
+        <DetailLink
+          color={theme.accent}
+          borderColor={a.border}
+          fontFamily={SERIF}
+          className="mt-4 border-dashed"
+        />
       </div>
     </article>
   );
@@ -1045,6 +1083,7 @@ function SoftCard({ table, theme }: { table: TableData; theme: BranchTheme }) {
             {AREA_LABELS[table.area]}
           </span>
         </div>
+        <DetailLink color={theme.accent} borderColor={c.border} className="mt-4" />
       </div>
     </article>
   );
@@ -1053,6 +1092,24 @@ function SoftCard({ table, theme }: { table: TableData; theme: BranchTheme }) {
 export function TableAvailability({ tables, branchSlug, branchConcept }: TableAvailabilityProps) {
   const [activeArea, setActiveArea] = useState<AreaFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedTable, setSelectedTable] = useState<TableData | null>(null);
+
+  // Tutup modal detail dengan tombol Escape.
+  useEffect(() => {
+    if (!selectedTable) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelectedTable(null);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedTable]);
 
   const theme = resolveBranchTheme(branchSlug, branchConcept);
   const variant = theme.variant;
@@ -1412,15 +1469,23 @@ export function TableAvailability({ tables, branchSlug, branchConcept }: TableAv
                 />
 
                 <div className={gridClass}>
-                  {group.items.map((table) =>
-                    variant === "futuristic" ? (
-                      <RowCard key={table._id} table={table} theme={theme} />
-                    ) : variant === "heritage" ? (
-                      <TicketCard key={table._id} table={table} theme={theme} />
-                    ) : (
-                      <SoftCard key={table._id} table={table} theme={theme} />
-                    ),
-                  )}
+                  {group.items.map((table) => (
+                    <button
+                      key={table._id}
+                      type="button"
+                      onClick={() => setSelectedTable(table)}
+                      aria-label={`Lihat detail ${table.name || `Meja ${table.tableNumber}`}`}
+                      className="group/table w-full cursor-pointer rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                    >
+                      {variant === "futuristic" ? (
+                        <RowCard table={table} theme={theme} />
+                      ) : variant === "heritage" ? (
+                        <TicketCard table={table} theme={theme} />
+                      ) : (
+                        <SoftCard table={table} theme={theme} />
+                      )}
+                    </button>
+                  ))}
                 </div>
               </section>
             );
@@ -1559,43 +1624,487 @@ export function TableAvailability({ tables, branchSlug, branchConcept }: TableAv
     </>
   );
 
+  const areaName = (area: TableArea) => AREA_LABELS[area];
+
   return (
-    <section
-      id="ketersediaan-meja"
-      aria-labelledby="table-availability-title"
-      className="scroll-mt-24 border-t px-5 py-14 sm:px-8 sm:py-18 lg:px-12 lg:py-22"
-      style={{
-        backgroundColor: theme.sectionBackground,
-        color: theme.ink,
-        borderColor: theme.sectionDivider,
-      }}
-    >
-      <div className="mx-auto max-w-7xl">
-        {theme.shell ? (
-          <div
-            className="relative overflow-hidden rounded-3xl border p-5 sm:p-8 lg:p-12"
-            style={{
-              backgroundColor: theme.shell.color,
-              backgroundImage: theme.shell.image,
-              backgroundSize: theme.shell.size,
-              borderColor: theme.shell.border,
-              color: theme.ink,
-              boxShadow: "inset 0 1px 0 #FFFFFF, 0 24px 60px -48px #52694755",
-            }}
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-12 top-0 h-px"
+    <>
+      <section
+        id="ketersediaan-meja"
+        aria-labelledby="table-availability-title"
+        className="scroll-mt-24 border-t px-5 py-14 sm:px-8 sm:py-18 lg:px-12 lg:py-22"
+        style={{
+          backgroundColor: theme.sectionBackground,
+          color: theme.ink,
+          borderColor: theme.sectionDivider,
+        }}
+      >
+        <div className="mx-auto max-w-7xl">
+          {theme.shell ? (
+            <div
+              className="relative overflow-hidden rounded-3xl border p-5 sm:p-8 lg:p-12"
               style={{
-                background: `linear-gradient(90deg, transparent, ${theme.accent}, transparent)`,
+                backgroundColor: theme.shell.color,
+                backgroundImage: theme.shell.image,
+                backgroundSize: theme.shell.size,
+                borderColor: theme.shell.border,
+                color: theme.ink,
+                boxShadow: "inset 0 1px 0 #FFFFFF, 0 24px 60px -48px #52694755",
               }}
-            />
-            <div className="relative">{content}</div>
-          </div>
-        ) : (
-          content
-        )}
-      </div>
-    </section>
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-12 top-0 h-px"
+                style={{
+                  background: `linear-gradient(90deg, transparent, ${theme.accent}, transparent)`,
+                }}
+              />
+              <div className="relative">{content}</div>
+            </div>
+          ) : (
+            content
+          )}
+        </div>
+      </section>
+
+      {selectedTable && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedTable(null)}
+        >
+          {(() => {
+            const detailTheme = {
+              futuristic: {
+                panel: "border-cyan-400/25 bg-[#0B1118] text-slate-100",
+                header: "border-cyan-400/15 bg-[#0B1118]/95",
+                eyebrow: "text-cyan-400",
+                muted: "text-slate-400",
+                close: "border-cyan-400/20 hover:bg-cyan-400/10 hover:text-cyan-300",
+                chip: "border-cyan-400/20 bg-cyan-400/10 text-cyan-200",
+                card: "border-cyan-400/10 bg-[#111B25]",
+                icon: "text-cyan-400",
+                amenity: "border-cyan-400/15 bg-[#111B25] hover:border-cyan-400/40",
+                check: "text-cyan-400",
+                note: "border-cyan-400/15 bg-cyan-400/5 text-slate-300",
+                button: "bg-cyan-400 text-slate-950 hover:bg-cyan-300",
+              },
+              heritage: {
+                panel: "border-amber-900/20 bg-[#FFF9ED] text-[#422C1C]",
+                header: "border-amber-900/15 bg-[#FFF9ED]/95",
+                eyebrow: "text-amber-800",
+                muted: "text-[#8C725B]",
+                close: "border-amber-900/20 hover:bg-amber-100 hover:text-amber-900",
+                chip: "border-amber-800/15 bg-amber-100 text-amber-950",
+                card: "border-amber-900/10 bg-[#F8EEDC]",
+                icon: "text-amber-800",
+                amenity: "border-amber-900/15 bg-[#FFFDF7] hover:border-amber-700/40",
+                check: "text-amber-800",
+                note: "border-amber-900/15 bg-amber-100/60 text-amber-950/80",
+                button: "bg-[#654329] text-amber-50 hover:bg-[#4D321F]",
+              },
+              cozy: {
+                panel: "border-emerald-900/15 bg-[#F6FAF5] text-[#203D32]",
+                header: "border-emerald-900/10 bg-[#F6FAF5]/95",
+                eyebrow: "text-emerald-800",
+                muted: "text-[#718477]",
+                close: "border-emerald-900/15 hover:bg-emerald-100 hover:text-emerald-900",
+                chip: "border-emerald-800/15 bg-emerald-100 text-emerald-900",
+                card: "border-emerald-900/10 bg-white",
+                icon: "text-emerald-700",
+                amenity: "border-emerald-900/10 bg-white hover:border-emerald-600/35",
+                check: "text-emerald-600",
+                note: "border-emerald-900/10 bg-emerald-50 text-emerald-900/80",
+                button: "bg-emerald-800 text-white hover:bg-emerald-700",
+              },
+            } as const;
+
+            const areaThemeMap = {
+              futuristic: {
+                indoor: {
+                  label: "INDOOR",
+                  subtitle: "Ruang dalam yang nyaman",
+                  symbol: "01",
+                  accent: "text-sky-400",
+                  line: "bg-sky-400",
+                  border: "border-sky-400/50",
+                  halo: "bg-sky-400/15",
+                  banner: "border-sky-400/35 bg-sky-400/10",
+                  bannerText: "text-sky-300",
+                  chip: "border-sky-400/40 bg-sky-400/15 text-sky-200",
+                  card: "border-sky-400/25 bg-sky-400/[0.06]",
+                  amenity: "border-sky-400/20 hover:border-sky-400/55",
+                  check: "text-sky-400",
+                  note: "border-sky-400/25 bg-sky-400/[0.06]",
+                  button: "bg-sky-400 text-slate-950 hover:bg-sky-300",
+                },
+                outdoor: {
+                  label: "OUTDOOR",
+                  subtitle: "Suasana terbuka dan alami",
+                  symbol: "02",
+                  accent: "text-emerald-400",
+                  line: "bg-emerald-400",
+                  border: "border-emerald-400/50",
+                  halo: "bg-emerald-400/15",
+                  banner: "border-emerald-400/35 bg-emerald-400/10",
+                  bannerText: "text-emerald-300",
+                  chip: "border-emerald-400/40 bg-emerald-400/15 text-emerald-200",
+                  card: "border-emerald-400/25 bg-emerald-400/[0.06]",
+                  amenity: "border-emerald-400/20 hover:border-emerald-400/55",
+                  check: "text-emerald-400",
+                  note: "border-emerald-400/25 bg-emerald-400/[0.06]",
+                  button: "bg-emerald-400 text-emerald-950 hover:bg-emerald-300",
+                },
+                vip: {
+                  label: "VIP ROOM",
+                  subtitle: "Ruang eksklusif dengan sentuhan premium",
+                  symbol: "03",
+                  accent: "text-amber-400",
+                  line: "bg-amber-400",
+                  border: "border-amber-400/55",
+                  halo: "bg-amber-400/20",
+                  banner: "border-amber-400/40 bg-amber-400/10",
+                  bannerText: "text-amber-300",
+                  chip: "border-amber-400/45 bg-amber-400/15 text-amber-200",
+                  card: "border-amber-400/30 bg-amber-400/[0.07]",
+                  amenity: "border-amber-400/20 hover:border-amber-400/55",
+                  check: "text-amber-400",
+                  note: "border-amber-400/30 bg-amber-400/[0.07]",
+                  button: "bg-amber-400 text-amber-950 hover:bg-amber-300",
+                },
+              },
+
+              heritage: {
+                indoor: {
+                  label: "INDOOR",
+                  subtitle: "Kenyamanan dalam nuansa espresso",
+                  symbol: "01",
+                  accent: "text-[#8B5E3C]",
+                  line: "bg-[#8B5E3C]",
+                  border: "border-[#8B5E3C]/55",
+                  halo: "bg-[#8B5E3C]/15",
+                  banner: "border-[#8B5E3C]/35 bg-[#8B5E3C]/10",
+                  bannerText: "text-[#79502F]",
+                  chip: "border-[#8B5E3C]/35 bg-[#8B5E3C]/10 text-[#654329]",
+                  card: "border-[#8B5E3C]/25 bg-[#F2E3D0]",
+                  amenity: "border-[#8B5E3C]/20 hover:border-[#8B5E3C]/55",
+                  check: "text-[#8B5E3C]",
+                  note: "border-[#8B5E3C]/25 bg-[#8B5E3C]/[0.07]",
+                  button: "bg-[#654329] text-[#FFF9ED] hover:bg-[#4D321F]",
+                },
+                outdoor: {
+                  label: "OUTDOOR",
+                  subtitle: "Suasana terbuka bernuansa lime",
+                  symbol: "02",
+                  accent: "text-lime-700",
+                  line: "bg-lime-500",
+                  border: "border-lime-600/55",
+                  halo: "bg-lime-400/20",
+                  banner: "border-lime-600/35 bg-lime-400/15",
+                  bannerText: "text-lime-800",
+                  chip: "border-lime-600/35 bg-lime-400/20 text-lime-900",
+                  card: "border-lime-600/25 bg-[#F1F5D8]",
+                  amenity: "border-lime-600/20 hover:border-lime-600/55",
+                  check: "text-lime-700",
+                  note: "border-lime-600/25 bg-lime-400/10",
+                  button: "bg-lime-700 text-white hover:bg-lime-800",
+                },
+                vip: {
+                  label: "VIP ROOM",
+                  subtitle: "Ruang eksklusif bernuansa merah ati",
+                  symbol: "03",
+                  accent: "text-[#8B2332]",
+                  line: "bg-[#8B2332]",
+                  border: "border-[#8B2332]/55",
+                  halo: "bg-[#8B2332]/15",
+                  banner: "border-[#8B2332]/35 bg-[#8B2332]/10",
+                  bannerText: "text-[#8B2332]",
+                  chip: "border-[#8B2332]/35 bg-[#8B2332]/10 text-[#761B2B]",
+                  card: "border-[#8B2332]/25 bg-[#F7E9E8]",
+                  amenity: "border-[#8B2332]/20 hover:border-[#8B2332]/55",
+                  check: "text-[#8B2332]",
+                  note: "border-[#8B2332]/25 bg-[#8B2332]/[0.06]",
+                  button: "bg-[#8B2332] text-white hover:bg-[#701A29]",
+                },
+              },
+
+              cozy: {
+                indoor: {
+                  label: "INDOOR",
+                  subtitle: "Kenyamanan dalam nuansa espresso",
+                  symbol: "01",
+                  accent: "text-[#8B5E3C]",
+                  line: "bg-[#8B5E3C]",
+                  border: "border-[#8B5E3C]/55",
+                  halo: "bg-[#8B5E3C]/15",
+                  banner: "border-[#8B5E3C]/35 bg-[#8B5E3C]/10",
+                  bannerText: "text-[#79502F]",
+                  chip: "border-[#8B5E3C]/35 bg-[#8B5E3C]/10 text-[#654329]",
+                  card: "border-[#8B5E3C]/25 bg-[#F2E3D0]",
+                  amenity: "border-[#8B5E3C]/20 hover:border-[#8B5E3C]/55",
+                  check: "text-[#8B5E3C]",
+                  note: "border-[#8B5E3C]/25 bg-[#8B5E3C]/[0.07]",
+                  button: "bg-[#654329] text-white hover:bg-[#4D321F]",
+                },
+                outdoor: {
+                  label: "OUTDOOR",
+                  subtitle: "Suasana terbuka bernuansa lime",
+                  symbol: "02",
+                  accent: "text-lime-700",
+                  line: "bg-lime-500",
+                  border: "border-lime-600/55",
+                  halo: "bg-lime-400/20",
+                  banner: "border-lime-600/35 bg-lime-400/15",
+                  bannerText: "text-lime-800",
+                  chip: "border-lime-600/35 bg-lime-400/20 text-lime-900",
+                  card: "border-lime-600/25 bg-[#F1F5D8]",
+                  amenity: "border-lime-600/20 hover:border-lime-600/55",
+                  check: "text-lime-700",
+                  note: "border-lime-600/25 bg-lime-400/10",
+                  button: "bg-lime-700 text-white hover:bg-lime-800",
+                },
+                vip: {
+                  label: "VIP ROOM",
+                  subtitle: "Ruang eksklusif bernuansa merah ati",
+                  symbol: "03",
+                  accent: "text-[#8B2332]",
+                  line: "bg-[#8B2332]",
+                  border: "border-[#8B2332]/55",
+                  halo: "bg-[#8B2332]/15",
+                  banner: "border-[#8B2332]/35 bg-[#8B2332]/10",
+                  bannerText: "text-[#8B2332]",
+                  chip: "border-[#8B2332]/35 bg-[#8B2332]/10 text-[#761B2B]",
+                  card: "border-[#8B2332]/25 bg-[#F7E9E8]",
+                  amenity: "border-[#8B2332]/20 hover:border-[#8B2332]/55",
+                  check: "text-[#8B2332]",
+                  note: "border-[#8B2332]/25 bg-[#8B2332]/[0.06]",
+                  button: "bg-[#8B2332] text-white hover:bg-[#701A29]",
+                },
+              },
+            } as const;
+
+            const branchTheme = detailTheme[variant];
+            const areaTheme = areaThemeMap[variant][selectedTable.area];
+
+            const statusStyle =
+              selectedTable.status === "available"
+                ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-500"
+                : selectedTable.status === "occupied"
+                  ? "border-rose-500/25 bg-rose-500/10 text-rose-500"
+                  : selectedTable.status === "reserved"
+                    ? "border-amber-500/25 bg-amber-500/10 text-amber-600"
+                    : "border-slate-500/25 bg-slate-500/10 text-slate-500";
+
+            const statusLabel =
+              selectedTable.status === "available"
+                ? "Tersedia"
+                : selectedTable.status === "occupied"
+                  ? "Sedang digunakan"
+                  : selectedTable.status === "reserved"
+                    ? "Sudah dipesan"
+                    : "Tidak tersedia";
+
+            const branchName =
+              variant === "futuristic"
+                ? "KOPILOGI · CIKURAY"
+                : variant === "heritage"
+                  ? "WAROENG KOPILOGI"
+                  : "KOPILOGI · TASIK";
+
+            return (
+              <section
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="table-detail-title"
+                onClick={(event) => event.stopPropagation()}
+                className={`relative isolate max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border shadow-2xl animate-in fade-in zoom-in-95 duration-200 ${branchTheme.panel} ${areaTheme.border}`}
+              >
+                <div
+                  className={`pointer-events-none absolute -right-20 -top-20 -z-10 size-56 rounded-full blur-3xl ${areaTheme.halo}`}
+                />
+
+                <div className={`h-1.5 w-full ${areaTheme.line}`} />
+
+                <div
+                  className={`sticky top-0 z-20 flex items-center justify-between gap-4 border-b px-5 py-4 backdrop-blur-xl sm:px-7 ${branchTheme.header}`}
+                >
+                  <div className="min-w-0">
+                    <p
+                      className={`text-xs font-bold uppercase tracking-[0.2em] ${branchTheme.eyebrow}`}
+                    >
+                      Detail meja
+                    </p>
+
+                    <h2
+                      id="table-detail-title"
+                      className="mt-1 truncate text-xl font-bold tracking-tight sm:text-2xl"
+                    >
+                      {selectedTable.name || `Meja ${selectedTable.tableNumber}`}
+                    </h2>
+
+                    <p className={`mt-1 text-xs ${branchTheme.muted}`}>{branchName}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTable(null)}
+                    aria-label="Tutup detail meja"
+                    className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current ${branchTheme.close}`}
+                  >
+                    <X className="size-5" />
+                  </button>
+                </div>
+
+                <div className="space-y-6 p-5 sm:p-7">
+                  {/* Banner identitas area */}
+                  <div
+                    className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 ${areaTheme.banner}`}
+                  >
+                    <div
+                      className={`pointer-events-none absolute -right-5 -top-8 size-32 rounded-full blur-3xl ${areaTheme.halo}`}
+                    />
+
+                    <div className="relative flex items-center gap-4">
+                      <div
+                        className={`flex size-14 shrink-0 items-center justify-center rounded-2xl border text-lg font-black ${areaTheme.chip}`}
+                      >
+                        {areaTheme.symbol}
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <p className={`text-xs font-bold tracking-[0.2em] ${areaTheme.bannerText}`}>
+                          AREA MEJA
+                        </p>
+
+                        <h3
+                          className={`mt-1 text-lg font-extrabold tracking-wide sm:text-xl ${areaTheme.bannerText}`}
+                        >
+                          {areaTheme.label}
+                        </h3>
+
+                        <p className={`mt-1 text-sm ${branchTheme.muted}`}>{areaTheme.subtitle}</p>
+                      </div>
+
+                      <div
+                        className={`hidden h-12 w-1 shrink-0 rounded-full sm:block ${areaTheme.line}`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Badge informasi */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${areaTheme.chip}`}
+                    >
+                      Meja {selectedTable.tableNumber}
+                    </span>
+
+                    <span
+                      className={`rounded-full border px-3 py-1.5 text-sm font-medium ${areaTheme.chip}`}
+                    >
+                      {areaName(selectedTable.area)}
+                    </span>
+
+                    <span
+                      className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${statusStyle}`}
+                    >
+                      {statusLabel}
+                    </span>
+                  </div>
+
+                  {/* Kapasitas dan area */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className={`rounded-2xl border p-4 sm:p-5 ${areaTheme.card}`}>
+                      <Users className={`mb-3 size-5 ${areaTheme.accent}`} />
+
+                      <p className="text-2xl font-bold tracking-tight">{selectedTable.capacity}</p>
+
+                      <p className={`mt-1 text-sm ${branchTheme.muted}`}>Kapasitas orang</p>
+                    </div>
+
+                    <div className={`rounded-2xl border p-4 sm:p-5 ${areaTheme.card}`}>
+                      <Armchair className={`mb-3 size-5 ${areaTheme.accent}`} />
+
+                      <p className="text-lg font-bold tracking-tight">
+                        {areaName(selectedTable.area)}
+                      </p>
+
+                      <p className={`mt-1 text-sm ${branchTheme.muted}`}>Area meja</p>
+                    </div>
+                  </div>
+
+                  {/* Deskripsi */}
+                  <div>
+                    <h3 className="mb-2 flex items-center gap-2 font-bold">
+                      <span className={`h-5 w-1 rounded-full ${areaTheme.line}`} />
+                      Tentang meja ini
+                    </h3>
+
+                    <p className={`whitespace-pre-line text-sm leading-7 ${branchTheme.muted}`}>
+                      {selectedTable.description || "Informasi deskripsi meja belum tersedia."}
+                    </p>
+                  </div>
+
+                  {/* Fasilitas */}
+                  <div>
+                    <div className="mb-3 flex items-center gap-2">
+                      <Sparkles className={`size-5 ${areaTheme.accent}`} />
+
+                      <h3 className="font-bold">Fasilitas yang tersedia</h3>
+
+                      <span
+                        className={`ml-auto rounded-full border px-2.5 py-1 text-xs font-semibold ${areaTheme.chip}`}
+                      >
+                        {selectedTable.amenities?.length ?? 0} fasilitas
+                      </span>
+                    </div>
+
+                    {selectedTable.amenities?.length ? (
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {selectedTable.amenities.map((amenity, index) => (
+                          <div
+                            key={`${amenity}-${index}`}
+                            className={`flex items-start gap-3 rounded-xl border p-3 text-sm transition-colors ${areaTheme.card} ${areaTheme.amenity}`}
+                          >
+                            <CheckCircle2 className={`mt-0.5 size-4 shrink-0 ${areaTheme.check}`} />
+
+                            <span className="leading-6">{amenity}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p
+                        className={`rounded-xl border p-4 text-sm leading-6 ${areaTheme.card} ${branchTheme.muted}`}
+                      >
+                        Informasi fasilitas meja ini belum tersedia.
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Catatan */}
+                  <div className={`rounded-2xl border p-4 ${areaTheme.note}`}>
+                    <div className="flex items-start gap-3">
+                      <Sparkles className={`mt-0.5 size-5 shrink-0 ${areaTheme.accent}`} />
+
+                      <p className="text-sm leading-6">
+                        Tertarik dengan meja ini? Tanyakan ketersediaannya kepada staf Kopilogi saat
+                        berkunjung.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Tombol tutup */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTable(null)}
+                    className={`w-full rounded-xl px-5 py-3.5 font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${areaTheme.button}`}
+                  >
+                    Mengerti, tutup detail
+                  </button>
+                </div>
+              </section>
+            );
+          })()}
+        </div>
+      )}
+    </>
   );
 }
