@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Script from "next/script";
 import { Toaster } from "sonner";
+import { SessionProvider } from "next-auth/react";
 
 import { TutorialVideo } from "@/components/layout/tutorial-video";
 
@@ -47,7 +48,9 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         {children}
 
-        <TutorialVideo />
+        <SessionProvider>
+          <TutorialVideo />
+        </SessionProvider>
 
         <Toaster position="top-right" richColors />
 

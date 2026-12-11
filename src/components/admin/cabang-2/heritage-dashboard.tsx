@@ -243,6 +243,21 @@ export function HeritageDashboard({
   const todayKey = now ? getTodayKey(now) : null;
   const partnerships = branchView?.partnerships ?? [];
 
+  const todaySchedule = schedule && todayKey ? schedule[todayKey] : null;
+
+  const openDaysCount = schedule ? WEEK_DAYS.filter(({ key }) => schedule[key].isOpen).length : 0;
+
+  const closedDaysCount = schedule ? WEEK_DAYS.length - openDaysCount : 0;
+
+  const todayDateLabel = now
+    ? now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : "Memuat tanggal...";
+
   const visibleDays = schedule
     ? showAllDays
       ? WEEK_DAYS
@@ -982,19 +997,24 @@ export function HeritageDashboard({
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8DDD0] text-[#755339]">
                         <Clock3 size={20} strokeWidth={1.6} />
                       </div>
+
                       <div>
-                        <SectionLabel>Jadwal Mingguan</SectionLabel>
+                        <SectionLabel>Jadwal Operasional</SectionLabel>
                         <h3 className="mt-2 text-lg font-semibold text-[#49372A]">
                           Jam operasional
                         </h3>
+                        <p className="mt-1 text-xs text-[#88745F]">
+                          Informasi waktu operasional Waroeng Kopilogi.
+                        </p>
                       </div>
                     </div>
+
                     {schedule && (
                       <button
                         type="button"
                         onClick={() => setShowAllDays((current) => !current)}
                         aria-expanded={showAllDays}
-                        className="shrink-0 text-xs font-semibold text-[#755339] hover:text-[#49372A]"
+                        className="shrink-0 rounded-lg border border-[#D8C5AC] bg-[#F8F2E9] px-3 py-2 text-xs font-semibold text-[#755339] transition-colors hover:bg-[#EFE5D7]"
                       >
                         {showAllDays ? "Ringkas" : "Lihat semua"}
                       </button>
@@ -1002,46 +1022,200 @@ export function HeritageDashboard({
                   </div>
 
                   {schedule ? (
-                    <ul className="mt-5 space-y-2">
-                      {visibleDays.map(({ key, label }) => {
-                        const day = schedule[key];
-                        const isToday = key === todayKey;
+                    <>
+                      {/* Ringkasan hari ini */}
+                      <div className="mt-6 overflow-hidden rounded-2xl border border-[#D8C5AC] bg-[#F1E7D8]">
+                        <div className="flex items-center justify-between gap-3 border-b border-[#D8C5AC] px-4 py-3">
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A7156]">
+                              Hari Ini
+                            </p>
+                            <p className="mt-1 text-sm font-semibold capitalize text-[#49372A]">
+                              {todayDateLabel}
+                            </p>
+                          </div>
 
-                        return (
-                          <li
-                            key={key}
-                            className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${
-                              isToday
-                                ? "border-[#765239]/60 bg-[#F1E7D8]"
-                                : "border-[#E1D6C5] bg-[#F8F2E9]"
-                            }`}
-                          >
-                            <span className="text-sm font-semibold text-[#49372A]">
-                              {label}
-                              {isToday && " (Hari ini)"}
-                            </span>
-                            <span
-                              className={`text-sm ${day.isOpen ? "font-medium text-[#5E4A38]" : "text-[#A18A72]"}`}
-                            >
-                              {day.isOpen
-                                ? `${formatTime(day.open)} - ${formatTime(day.close)}`
-                                : "Tutup"}
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FBF8F2] text-[#755339]">
+                            <Clock3 size={19} strokeWidth={1.7} />
+                          </div>
+                        </div>
+
+                        <div className="p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              <p className="text-xs text-[#88745F]">Jam operasional hari ini</p>
+
+                              <p className="mt-2 font-serif text-2xl font-semibold text-[#49372A]">
+                                {todaySchedule?.isOpen
+                                  ? `${formatTime(todaySchedule.open)} – ${formatTime(todaySchedule.close)}`
+                                  : "Tutup"}
+                              </p>
+                            </div>
+
+                            {openingStatus ? (
+                              <span
+                                className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold ${
+                                  openingStatus.isOpen
+                                    ? "border-[#C5D0B7] bg-[#E5E8DA] text-[#51603F]"
+                                    : "border-[#E0C8BB] bg-[#F5E6DD] text-[#A8584A]"
+                                }`}
+                              >
+                                <span
+                                  className={`h-2 w-2 rounded-full ${
+                                    openingStatus.isOpen ? "bg-[#667451]" : "bg-[#B86B57]"
+                                  }`}
+                                />
+                                {openingStatus.label}
+                              </span>
+                            ) : (
+                              <span className="rounded-full border border-[#D8C5AC] bg-[#FBF8F2] px-3 py-2 text-xs font-medium text-[#88745F]">
+                                Memuat status...
+                              </span>
+                            )}
+                          </div>
+
+                          {openingStatus && (
+                            <p className="mt-3 text-xs leading-5 text-[#79634D]">
+                              {openingStatus.detail}
+                            </p>
+                          )}
+
+                          {!hasWeeklySchedule && (
+                            <p className="mt-3 border-t border-[#D8C5AC] pt-3 text-xs leading-5 text-[#8A7156]">
+                              Jadwal ini menggunakan pengaturan jam operasional lama. Perbarui
+                              jadwal mingguan melalui menu Pengaturan agar jam setiap hari dapat
+                              dikelola secara terpisah.
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Ringkasan mingguan */}
+                      <div className="mt-4 grid grid-cols-2 gap-3">
+                        <div className="rounded-xl border border-[#D7DDCB] bg-[#F0F1E9] p-4">
+                          <div className="flex items-center gap-2">
+                            <span className="h-2 w-2 rounded-full bg-[#667451]" />
+                            <p className="text-xs font-medium text-[#687452]">Hari Buka</p>
+                          </div>
+
+                          <p className="mt-2 font-serif text-3xl font-semibold text-[#49372A]">
+                            {openDaysCount}
+                            <span className="ml-1 text-sm font-medium text-[#88745F]">hari</span>
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl border border-[#E1D1C4] bg-[#F7ECE5] p-4">
+                          <div className="flex items-center gap-2">
+                            <span className="h-2 w-2 rounded-full bg-[#B86B57]" />
+                            <p className="text-xs font-medium text-[#A16F5D]">Hari Tutup</p>
+                          </div>
+
+                          <p className="mt-2 font-serif text-3xl font-semibold text-[#49372A]">
+                            {closedDaysCount}
+                            <span className="ml-1 text-sm font-medium text-[#88745F]">hari</span>
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Daftar jadwal */}
+                      <div className="mt-6">
+                        <div className="flex items-center justify-between gap-3">
+                          <div>
+                            <h4 className="text-sm font-semibold text-[#49372A]">
+                              Jadwal Mingguan
+                            </h4>
+                            <p className="mt-1 text-xs text-[#88745F]">
+                              {showAllDays
+                                ? "Jadwal operasional untuk seluruh hari."
+                                : "Jadwal operasional hari ini."}
+                            </p>
+                          </div>
+
+                          <span className="shrink-0 rounded-full border border-[#D8C5AC] bg-[#F8F2E9] px-3 py-1.5 text-[10px] font-semibold text-[#806B55]">
+                            {showAllDays ? "7 Hari" : "Hari Ini"}
+                          </span>
+                        </div>
+
+                        <ul className="mt-4 space-y-2">
+                          {visibleDays.map(({ key, label }) => {
+                            const day = schedule[key];
+                            const isToday = key === todayKey;
+
+                            return (
+                              <li
+                                key={key}
+                                className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors ${
+                                  isToday
+                                    ? "border-[#B99A76] bg-[#F1E7D8]"
+                                    : "border-[#E1D6C5] bg-[#F8F2E9]"
+                                }`}
+                              >
+                                <div className="flex min-w-0 items-center gap-3">
+                                  <span
+                                    className={`h-2 w-2 shrink-0 rounded-full ${
+                                      day.isOpen ? "bg-[#667451]" : "bg-[#B86B57]"
+                                    }`}
+                                  />
+
+                                  <div className="min-w-0">
+                                    <p className="text-sm font-semibold text-[#49372A]">{label}</p>
+
+                                    {isToday && (
+                                      <p className="mt-0.5 text-[10px] font-semibold text-[#8A6848]">
+                                        Hari ini
+                                      </p>
+                                    )}
+                                  </div>
+                                </div>
+
+                                <div className="shrink-0 text-right">
+                                  <p
+                                    className={`text-sm ${
+                                      day.isOpen
+                                        ? "font-semibold text-[#5E4A38]"
+                                        : "font-medium text-[#A18A72]"
+                                    }`}
+                                  >
+                                    {day.isOpen
+                                      ? `${formatTime(day.open)} – ${formatTime(day.close)}`
+                                      : "Tutup"}
+                                  </p>
+
+                                  <p
+                                    className={`mt-0.5 text-[10px] ${
+                                      day.isOpen ? "text-[#667451]" : "text-[#A18A72]"
+                                    }`}
+                                  >
+                                    {day.isOpen ? "Beroperasi" : "Tidak beroperasi"}
+                                  </p>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    </>
                   ) : (
-                    <p className="mt-5 rounded-xl border border-dashed border-[#D8C5AC] px-4 py-5 text-center text-sm text-[#88745F]">
-                      Jadwal mingguan belum diatur.
-                    </p>
-                  )}
+                    <div className="mt-6 rounded-xl border border-dashed border-[#D8C5AC] bg-[#F8F2E9] px-4 py-7 text-center">
+                      <Clock3 size={26} strokeWidth={1.5} className="mx-auto text-[#A18A72]" />
 
-                  {schedule && !hasWeeklySchedule && (
-                    <p className="mt-3 text-xs text-[#A18A72]">
-                      Menampilkan jam operasional lama. Simpan jadwal mingguan di Pengaturan untuk
-                      memperbarui.
-                    </p>
+                      <p className="mt-3 text-sm font-semibold text-[#49372A]">
+                        Jadwal operasional belum tersedia
+                      </p>
+
+                      <p className="mt-1 text-xs leading-5 text-[#88745F]">
+                        Atur jam operasional melalui menu Pengaturan Cabang untuk menampilkan status
+                        buka dan jadwal mingguan.
+                      </p>
+
+                      <Link
+                        href="/admin/cabang-2?tab=settings"
+                        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#49372A] px-4 py-2.5 text-xs font-semibold text-[#FFF8EE] transition-colors hover:bg-[#604836]"
+                      >
+                        Atur Jam Operasional
+                        <ArrowRight size={14} />
+                      </Link>
+                    </div>
                   )}
                 </div>
 

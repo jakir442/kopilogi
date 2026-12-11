@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   Armchair,
@@ -263,9 +264,30 @@ export function FuturisticDashboard({
   activeTab = "dashboard",
   onSaveSettings,
 }: FuturisticDashboardProps) {
+  const router = useRouter();
+
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(() => new Date());
   const [showAllSchedule, setShowAllSchedule] = useState(false);
+
+  const handleSaveSettings = async (
+    values: BranchSettingsValues,
+  ): Promise<BranchSettingsResult> => {
+    if (!onSaveSettings) {
+      return {
+        success: false,
+        message: "Fungsi penyimpanan pengaturan belum tersedia.",
+      };
+    }
+
+    const result = await onSaveSettings(values);
+
+    if (result.success) {
+      router.refresh();
+    }
+
+    return result;
+  };
 
   const navItems = createNavItems(branchSlug);
 
@@ -285,11 +307,25 @@ export function FuturisticDashboard({
 
   const openingStatus = getOpeningStatus(branchView?.weeklyOpeningHours, currentTime);
 
-  const hoursLabel = branchView?.weeklyOpeningHours
-    ? openingStatus.label
-    : branchView?.openingTime && branchView?.closingTime
-      ? `${branchView.openingTime} – ${branchView.closingTime}`
-      : branchView?.openingHours || "Belum diatur";
+  const todayIndex = currentTime.getDay();
+  const todayKey = DAY_KEYS[todayIndex];
+
+  const DAY_LABELS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] as const;
+
+  const todayLabel = DAY_LABELS[todayIndex];
+  const todaySchedule = branchView?.weeklyOpeningHours?.[todayKey];
+
+  const hoursLabel = !branchView
+    ? "Data cabang belum tersedia"
+    : !branchView.weeklyOpeningHours
+      ? branchView.openingTime && branchView.closingTime
+        ? `${formatScheduleTime(branchView.openingTime)} – ${formatScheduleTime(branchView.closingTime)}`
+        : "Jadwal operasional belum diatur"
+      : !todaySchedule
+        ? "Jadwal operasional belum diatur"
+        : !todaySchedule.isOpen
+          ? `${todayLabel} · Tutup sepanjang hari`
+          : `${todayLabel} · ${formatScheduleTime(todaySchedule.open)} – ${formatScheduleTime(todaySchedule.close)}`;
 
   const partnerLinks = (branchView?.partnerships ?? [])
     .filter((partner) => partner?.name?.trim())
@@ -599,6 +635,15 @@ export function FuturisticDashboard({
           />
         ) : activeTab === "settings" ? (
           <BranchSettings
+            key={JSON.stringify({
+              id: branch?._id ? String(branch._id) : null,
+              phone: branch?.phone ?? "",
+              googleMapsUrl: branch?.googleMapsUrl ?? "",
+              weeklyOpeningHours: branchView?.weeklyOpeningHours ?? null,
+              openingTime: branchView?.openingTime ?? "",
+              closingTime: branchView?.closingTime ?? "",
+              partnerships: branchView?.partnerships ?? [],
+            })}
             initialData={{
               name: branch?.name ?? "",
               address: branch?.address ?? "",
@@ -612,7 +657,7 @@ export function FuturisticDashboard({
                 url: partner.url ?? "",
               })),
             }}
-            onSave={onSaveSettings}
+            onSave={handleSaveSettings}
             onToggleMobileNav={() => setMobileNavOpen((open) => !open)}
             mobileNavOpen={mobileNavOpen}
           />
@@ -886,8 +931,9 @@ export function FuturisticDashboard({
 
                     <div>
                       <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#92999D] sm:text-xs">
-                        Status Operasional
+                        Jam Operasional Hari Ini
                       </p>
+
                       <p
                         className={`mt-1.5 text-sm font-semibold leading-6 sm:text-base ${
                           branchView?.weeklyOpeningHours
@@ -899,6 +945,10 @@ export function FuturisticDashboard({
                       >
                         {hoursLabel}
                       </p>
+
+                      {branchView?.weeklyOpeningHours && (
+                        <p className="mt-1 text-xs text-[#92999D]">{openingStatus.label}</p>
+                      )}
                     </div>
 
                     <DetailItem label="Nomor Kontak" value={branch?.phone || "Belum tersedia"} />
@@ -944,10 +994,16 @@ export function FuturisticDashboard({
                               >
                                 {day.label} {isToday && "(Hari ini)"}
                               </span>
-                              <span className="text-right text-xs text-[#C8CDCF]">
-                                {daySchedule.isOpen
-                                  ? `${formatScheduleTime(daySchedule.open)} – ${formatScheduleTime(daySchedule.close)}`
-                                  : "Tutup"}
+                              <span
+                                className={`text-right text-xs ${
+                                  daySchedule?.isOpen ? "text-[#C8CDCF]" : "text-amber-400"
+                                }`}
+                              >
+                                {!daySchedule
+                                  ? "Belum diatur"
+                                  : daySchedule.isOpen
+                                    ? `${formatScheduleTime(daySchedule.open)} – ${formatScheduleTime(daySchedule.close)}`
+                                    : "Tutup sepanjang hari"}
                               </span>
                             </div>
                           );

@@ -33,6 +33,7 @@ function readBranchExtras(branch: BranchExtras) {
   return {
     openingTime: branch.openingTime ?? undefined,
     closingTime: branch.closingTime ?? undefined,
+    weeklyOpeningHours: branch.weeklyOpeningHours ?? undefined,
     partnerships: (branch.partnerships ?? []).map((partnership) => ({
       name: partnership.name,
       url: partnership.url || undefined,

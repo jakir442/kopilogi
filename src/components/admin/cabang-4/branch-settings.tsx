@@ -15,6 +15,8 @@ import {
   Handshake,
   CheckCircle2,
   XCircle,
+  Navigation,
+  ExternalLink,
 } from "lucide-react";
 
 export type BranchPartnership = {
@@ -60,9 +62,7 @@ type BranchSettingsInitialData = {
 
 type CozyBranchSettingsProps = {
   initialData: BranchSettingsInitialData;
-  onSave?: (
-    values: BranchSettingsValues,
-  ) => Promise<{ success: boolean; message: string }>;
+  onSave?: (values: BranchSettingsValues) => Promise<{ success: boolean; message: string }>;
 };
 
 type Notice = {
@@ -83,18 +83,13 @@ const DAYS: {
   { key: "sunday", label: "Minggu" },
 ];
 
-const createDefaultDay = (
-  open = "08:00",
-  close = "22:00",
-): DailyOpeningHours => ({
+const createDefaultDay = (open = "08:00", close = "22:00"): DailyOpeningHours => ({
   isOpen: true,
   open,
   close,
 });
 
-function createInitialSchedule(
-  initialData: BranchSettingsInitialData,
-): WeeklyOpeningHours {
+function createInitialSchedule(initialData: BranchSettingsInitialData): WeeklyOpeningHours {
   if (initialData.weeklyOpeningHours) {
     return initialData.weeklyOpeningHours;
   }
@@ -115,10 +110,7 @@ function createInitialSchedule(
   };
 }
 
-export function CozyBranchSettings({
-  initialData,
-  onSave,
-}: CozyBranchSettingsProps) {
+export function CozyBranchSettings({ initialData, onSave }: CozyBranchSettingsProps) {
   const [form, setForm] = useState<BranchSettingsValues>(() => ({
     name: initialData.name,
     address: initialData.address,
@@ -131,17 +123,24 @@ export function CozyBranchSettings({
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
 
-  // Notifikasi hilang otomatis setelah 4 detik
+  // Google Maps menggunakan alamat cabang sebagai tujuan.
+  // Origin tidak ditentukan agar pengguna dapat memakai lokasi saat ini.
+  const directionsUrl = form.address.trim()
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+        form.address.trim(),
+      )}&travelmode=driving`
+    : "";
+
+  // Notifikasi hilang otomatis setelah 4 detik.
   useEffect(() => {
     if (!notice) return;
+
     const timer = setTimeout(() => setNotice(null), 4000);
+
     return () => clearTimeout(timer);
   }, [notice]);
 
-  const handleChange = (
-    field: "phone" | "googleMapsUrl",
-    value: string,
-  ) => {
+  const handleChange = (field: "phone" | "googleMapsUrl", value: string) => {
     setForm((current) => ({
       ...current,
       [field]: value,
@@ -179,10 +178,16 @@ export function CozyBranchSettings({
   };
 
   const addPartnership = () => {
-    setForm((current) => ({
-      ...current,
-      partnerships: [...current.partnerships, { name: "", url: "" }],
-    }));
+    setForm((current) => {
+      if (current.partnerships.length >= 10) {
+        return current;
+      }
+
+      return {
+        ...current,
+        partnerships: [...current.partnerships, { name: "", url: "" }],
+      };
+    });
   };
 
   const removePartnership = (index: number) => {
@@ -207,13 +212,23 @@ export function CozyBranchSettings({
     setNotice(null);
 
     try {
-      const result = await onSave(form);
+      const result = await onSave({
+        ...form,
+        weeklyOpeningHours: {
+          ...form.weeklyOpeningHours,
+        },
+        partnerships: form.partnerships.map((partner) => ({
+          ...partner,
+        })),
+      });
+
       setNotice({
         type: result.success ? "success" : "error",
         message: result.message,
       });
     } catch (error) {
       console.error("[FORM cabang-4] onSave error:", error);
+
       setNotice({
         type: "error",
         message: "Terjadi kesalahan. Silakan coba lagi.",
@@ -253,11 +268,13 @@ export function CozyBranchSettings({
           ) : (
             <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
           )}
+
           <span>{notice.message}</span>
         </div>
       )}
 
       <div className="mx-auto max-w-5xl">
+        {/* HEADER */}
         <div className="mb-8">
           <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 sm:text-[11px]">
             <Settings2 className="h-4 w-4" />
@@ -280,11 +297,11 @@ export function CozyBranchSettings({
               <div className={iconBoxClass}>
                 <Building2 className="h-5 w-5" />
               </div>
+
               <div>
                 <h2 className="font-semibold text-neutral-950">Informasi Cabang</h2>
-                <p className="mt-1 text-xs text-neutral-500">
-                  Identitas utama cabang Kopilogi.
-                </p>
+
+                <p className="mt-1 text-xs text-neutral-500">Identitas utama cabang Kopilogi.</p>
               </div>
             </div>
 
@@ -299,12 +316,7 @@ export function CozyBranchSettings({
 
               <label className="block text-sm text-neutral-700">
                 Alamat Cabang
-                <textarea
-                  className={readOnlyClass}
-                  value={form.address}
-                  readOnly
-                  rows={3}
-                />
+                <textarea className={readOnlyClass} value={form.address} readOnly rows={3} />
                 <span className="mt-1 block text-xs text-neutral-400">
                   Alamat cabang tidak dapat diubah melalui halaman ini.
                 </span>
@@ -315,6 +327,7 @@ export function CozyBranchSettings({
                   <Phone className="h-4 w-4" />
                   Nomor Telepon
                 </span>
+
                 <input
                   className={inputClass}
                   value={form.phone}
@@ -332,10 +345,12 @@ export function CozyBranchSettings({
               <div className={iconBoxClass}>
                 <MapPin className="h-5 w-5" />
               </div>
+
               <div>
                 <h2 className="font-semibold text-neutral-950">Lokasi Cabang</h2>
+
                 <p className="mt-1 text-xs text-neutral-500">
-                  Tautan lokasi cabang pada Google Maps.
+                  Tautan lokasi dan rute menuju cabang Kopilogi.
                 </p>
               </div>
             </div>
@@ -347,9 +362,53 @@ export function CozyBranchSettings({
                 type="url"
                 value={form.googleMapsUrl}
                 onChange={(e) => handleChange("googleMapsUrl", e.target.value)}
-                placeholder="https://maps.google.com/..."
+                placeholder="https://maps.app.goo.gl/..."
               />
+              <span className="mt-2 block text-xs leading-5 text-neutral-400">
+                Masukkan tautan Google Maps yang mengarah ke lokasi resmi cabang ini. Tautan
+                tersebut tetap disimpan sebagai informasi lokasi cabang.
+              </span>
             </label>
+
+            <div className="mt-5 rounded-xl border border-black/[0.07] bg-[#F5F5F3] p-4 sm:p-5">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-neutral-950 text-white">
+                  <Navigation className="h-5 w-5" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-semibold text-neutral-950">Rute ke Cabang</h3>
+
+                  <p className="mt-1 text-xs leading-5 text-neutral-500">
+                    Dapatkan petunjuk arah dari lokasi Anda menuju alamat cabang ini melalui Google
+                    Maps. Pastikan alamat cabang sudah benar.
+                  </p>
+
+                  {directionsUrl ? (
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buka rute menuju ${form.name} di Google Maps`}
+                      className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800"
+                    >
+                      <Navigation className="h-4 w-4" />
+                      Rute ke Cabang
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      className="mt-4 inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-neutral-200 px-4 py-3 text-sm font-semibold text-neutral-500"
+                    >
+                      <Navigation className="h-4 w-4" />
+                      Alamat cabang belum tersedia
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
           </section>
 
           {/* JAM OPERASIONAL */}
@@ -358,8 +417,10 @@ export function CozyBranchSettings({
               <div className={iconBoxClass}>
                 <Clock3 className="h-5 w-5" />
               </div>
+
               <div>
                 <h2 className="font-semibold text-neutral-950">Jam Operasional</h2>
+
                 <p className="mt-1 text-xs text-neutral-500">
                   Atur jadwal buka dan tutup untuk setiap hari.
                 </p>
@@ -376,9 +437,7 @@ export function CozyBranchSettings({
                     className="rounded-xl border border-black/[0.07] bg-[#F5F5F3] p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-sm font-semibold text-neutral-900">
-                        {day.label}
-                      </span>
+                      <span className="text-sm font-semibold text-neutral-900">{day.label}</span>
 
                       <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-700">
                         <input
@@ -402,9 +461,7 @@ export function CozyBranchSettings({
                             type="time"
                             value={schedule.open}
                             required
-                            onChange={(e) =>
-                              handleScheduleChange(day.key, "open", e.target.value)
-                            }
+                            onChange={(e) => handleScheduleChange(day.key, "open", e.target.value)}
                           />
                         </label>
 
@@ -415,16 +472,12 @@ export function CozyBranchSettings({
                             type="time"
                             value={schedule.close}
                             required
-                            onChange={(e) =>
-                              handleScheduleChange(day.key, "close", e.target.value)
-                            }
+                            onChange={(e) => handleScheduleChange(day.key, "close", e.target.value)}
                           />
                         </label>
                       </div>
                     ) : (
-                      <p className="mt-3 text-sm text-neutral-400">
-                        Tutup sepanjang hari
-                      </p>
+                      <p className="mt-3 text-sm text-neutral-400">Tutup sepanjang hari</p>
                     )}
                   </div>
                 );
@@ -432,8 +485,8 @@ export function CozyBranchSettings({
             </div>
 
             <p className="mt-4 text-xs leading-5 text-neutral-400">
-              Jadwal ini akan digunakan untuk menentukan status buka atau tutup
-              cabang berdasarkan hari dan waktu saat ini.
+              Jadwal ini akan digunakan untuk menentukan status buka atau tutup cabang berdasarkan
+              hari dan waktu saat ini.
             </p>
           </section>
 
@@ -444,8 +497,10 @@ export function CozyBranchSettings({
                 <div className={iconBoxClass}>
                   <Handshake className="h-5 w-5" />
                 </div>
+
                 <div>
                   <h2 className="font-semibold text-neutral-950">Media Kerja Sama</h2>
+
                   <p className="mt-1 text-xs text-neutral-500">
                     Kelola platform partner seperti Gojek dan Grab.
                   </p>
@@ -471,10 +526,7 @@ export function CozyBranchSettings({
               )}
 
               {form.partnerships.map((partner, index) => (
-                <div
-                  key={index}
-                  className="rounded-xl border border-black/[0.07] bg-[#F5F5F3] p-4"
-                >
+                <div key={index} className="rounded-xl border border-black/[0.07] bg-[#F5F5F3] p-4">
                   <div className="mb-4 flex items-center justify-between">
                     <span className="text-sm font-semibold text-neutral-800">
                       Partner {index + 1}
@@ -495,9 +547,7 @@ export function CozyBranchSettings({
                     <input
                       className={inputClass}
                       value={partner.name}
-                      onChange={(e) =>
-                        handlePartnershipChange(index, "name", e.target.value)
-                      }
+                      onChange={(e) => handlePartnershipChange(index, "name", e.target.value)}
                       placeholder="Contoh: Gojek"
                       maxLength={60}
                       required
@@ -510,9 +560,7 @@ export function CozyBranchSettings({
                       className={inputClass}
                       type="url"
                       value={partner.url}
-                      onChange={(e) =>
-                        handlePartnershipChange(index, "url", e.target.value)
-                      }
+                      onChange={(e) => handlePartnershipChange(index, "url", e.target.value)}
                       placeholder="https://..."
                       maxLength={500}
                     />

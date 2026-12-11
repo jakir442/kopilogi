@@ -15,6 +15,8 @@ import {
   Handshake,
   CheckCircle2,
   XCircle,
+  Navigation,
+  ExternalLink,
 } from "lucide-react";
 
 export type BranchPartnership = {
@@ -65,9 +67,7 @@ type BranchSettingsInitialData = {
 
 type BranchSettingsProps = {
   initialData: BranchSettingsInitialData;
-  onSave?: (
-    values: BranchSettingsValues,
-  ) => Promise<{ success: boolean; message: string }>;
+  onSave?: (values: BranchSettingsValues) => Promise<BranchSettingsResult>;
   onToggleMobileNav?: () => void;
   mobileNavOpen?: boolean;
 };
@@ -90,20 +90,25 @@ const DAYS: {
   { key: "sunday", label: "Minggu" },
 ];
 
-const createDefaultDay = (
-  open = "08:00",
-  close = "22:00",
-): DailyOpeningHours => ({
+const createDefaultDay = (open = "08:00", close = "22:00"): DailyOpeningHours => ({
   isOpen: true,
   open,
   close,
 });
 
-function createInitialSchedule(
-  initialData: BranchSettingsInitialData,
-): WeeklyOpeningHours {
-  if (initialData.weeklyOpeningHours) {
-    return initialData.weeklyOpeningHours;
+function createInitialSchedule(initialData: BranchSettingsInitialData): WeeklyOpeningHours {
+  const schedule = initialData.weeklyOpeningHours;
+
+  if (schedule) {
+    return {
+      monday: { ...schedule.monday },
+      tuesday: { ...schedule.tuesday },
+      wednesday: { ...schedule.wednesday },
+      thursday: { ...schedule.thursday },
+      friday: { ...schedule.friday },
+      saturday: { ...schedule.saturday },
+      sunday: { ...schedule.sunday },
+    };
   }
 
   const legacyDay = createDefaultDay(
@@ -122,33 +127,74 @@ function createInitialSchedule(
   };
 }
 
-export function BranchSettings({
-  initialData,
-  onSave,
-}: BranchSettingsProps) {
+function cloneForm(values: BranchSettingsValues): BranchSettingsValues {
+  return {
+    ...values,
+    weeklyOpeningHours: {
+      monday: { ...values.weeklyOpeningHours.monday },
+      tuesday: { ...values.weeklyOpeningHours.tuesday },
+      wednesday: { ...values.weeklyOpeningHours.wednesday },
+      thursday: { ...values.weeklyOpeningHours.thursday },
+      friday: { ...values.weeklyOpeningHours.friday },
+      saturday: { ...values.weeklyOpeningHours.saturday },
+      sunday: { ...values.weeklyOpeningHours.sunday },
+    },
+    partnerships: values.partnerships.map((partner) => ({
+      ...partner,
+    })),
+  };
+}
+
+/**
+ * Membuat URL Google Maps Directions.
+ *
+ * Titik awal tidak ditentukan secara manual agar Google Maps
+ * dapat menggunakan lokasi pengguna jika tersedia.
+ *
+ * Titik tujuan menggunakan alamat cabang yang sedang dibuka.
+ */
+function createDirectionsUrl(address: string): string {
+  const destination = address.trim();
+
+  if (!destination) {
+    return "";
+  }
+
+  const params = new URLSearchParams({
+    api: "1",
+    destination,
+    travelmode: "driving",
+  });
+
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
+export function BranchSettings({ initialData, onSave }: BranchSettingsProps) {
   const [form, setForm] = useState<BranchSettingsValues>(() => ({
     name: initialData.name,
     address: initialData.address,
     phone: initialData.phone || "",
     googleMapsUrl: initialData.googleMapsUrl || "",
     weeklyOpeningHours: createInitialSchedule(initialData),
-    partnerships: initialData.partnerships || [],
+    partnerships: (initialData.partnerships || []).map((partner) => ({
+      ...partner,
+    })),
   }));
 
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
 
-  // Notifikasi hilang otomatis setelah 4 detik
   useEffect(() => {
     if (!notice) return;
+
     const timer = setTimeout(() => setNotice(null), 4000);
+
     return () => clearTimeout(timer);
   }, [notice]);
 
-  const handleChange = (
-    field: "phone" | "googleMapsUrl",
-    value: string,
-  ) => {
+  const directionsUrl = createDirectionsUrl(form.address);
+
+  const handleChange = (field: "phone" | "googleMapsUrl", value: string) => {
     setForm((current) => ({
       ...current,
       [field]: value,
@@ -186,28 +232,29 @@ export function BranchSettings({
   };
 
   const addPartnership = () => {
-    setForm((current) => ({
-      ...current,
-      partnerships: [
-        ...current.partnerships,
-        { name: "", url: "" },
-      ],
-    }));
+    setForm((current) => {
+      if (current.partnerships.length >= 10) {
+        return current;
+      }
+
+      return {
+        ...current,
+        partnerships: [...current.partnerships, { name: "", url: "" }],
+      };
+    });
   };
 
   const removePartnership = (index: number) => {
     setForm((current) => ({
       ...current,
-      partnerships: current.partnerships.filter(
-        (_, i) => i !== index,
-      ),
+      partnerships: current.partnerships.filter((_, i) => i !== index),
     }));
   };
 
-  const handleSubmit = async (
-    event: FormEvent<HTMLFormElement>,
-  ) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (saving) return;
 
     if (!onSave) {
       setNotice({
@@ -217,24 +264,52 @@ export function BranchSettings({
       return;
     }
 
+    const values = cloneForm(form);
+
+    for (const day of DAYS) {
+      const schedule = values.weeklyOpeningHours[day.key];
+
+      if (!schedule.isOpen) continue;
+
+      const validTime = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+      if (!validTime.test(schedule.open) || !validTime.test(schedule.close)) {
+        setNotice({
+          type: "error",
+          message: `Format jam operasional hari ${day.label} tidak valid.`,
+        });
+        return;
+      }
+
+      if (schedule.open === schedule.close) {
+        setNotice({
+          type: "error",
+          message: `Jam buka dan tutup hari ${day.label} tidak boleh sama.`,
+        });
+        return;
+      }
+    }
+
     setSaving(true);
     setNotice(null);
 
-    // [DEBUG] data yang dikirim form ke onSave (muncul di Console browser)
     console.log(
-      "[FORM] weeklyOpeningHours yang dikirim:",
-      JSON.stringify(form.weeklyOpeningHours),
+      "[FORM] Snapshot jadwal sebelum disimpan:",
+      JSON.stringify(values.weeklyOpeningHours, null, 2),
     );
 
     try {
-      const result = await onSave(form);
-      console.log("[FORM] hasil onSave:", result);
+      const result = await onSave(values);
+
+      console.log("[FORM] Hasil penyimpanan:", result);
+
       setNotice({
         type: result.success ? "success" : "error",
         message: result.message,
       });
-    } catch (error) {
-      console.error("[FORM] onSave error:", error);
+    } catch (error: unknown) {
+      console.error("[FORM] Gagal menyimpan:", error);
+
       setNotice({
         type: "error",
         message: "Terjadi kesalahan. Silakan coba lagi.",
@@ -252,7 +327,7 @@ export function BranchSettings({
 
   return (
     <main className="min-h-screen bg-[#101112] px-4 py-7 text-[#E7E9EA] sm:px-6 lg:px-8">
-      {/* NOTIFIKASI */}
+      {/* Notifikasi */}
       {notice && (
         <div
           role="status"
@@ -268,20 +343,29 @@ export function BranchSettings({
           ) : (
             <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
           )}
-          <span>{notice.message}</span>
+
+          <span className="min-w-0 flex-1">{notice.message}</span>
+
+          <button
+            type="button"
+            aria-label="Tutup notifikasi"
+            onClick={() => setNotice(null)}
+            className="shrink-0 opacity-70 transition hover:opacity-100"
+          >
+            ×
+          </button>
         </div>
       )}
 
       <div className="mx-auto max-w-5xl">
+        {/* Header */}
         <div className="mb-8">
           <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#92999D]">
             <Settings2 className="h-4 w-4" />
             Cabang 01 / Pengaturan
           </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Pengaturan Cabang
-          </h1>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pengaturan Cabang</h1>
 
           <p className="mt-3 max-w-2xl text-sm leading-6 text-[#A0A6AA]">
             Kelola informasi dan detail operasional cabang Kopilogi.
@@ -295,22 +379,17 @@ export function BranchSettings({
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
                 <Building2 className="h-5 w-5 text-[#D5DADD]" />
               </div>
+
               <div>
                 <h2 className="font-semibold">Informasi Cabang</h2>
-                <p className="mt-1 text-xs text-[#92999D]">
-                  Identitas utama cabang Kopilogi.
-                </p>
+                <p className="mt-1 text-xs text-[#92999D]">Identitas utama cabang Kopilogi.</p>
               </div>
             </div>
 
             <div className="space-y-5">
               <label className="block text-sm text-[#C8CDCF]">
                 Nama Cabang
-                <input
-                  className={readOnlyClass}
-                  value={form.name}
-                  readOnly
-                />
+                <input className={readOnlyClass} value={form.name} readOnly />
                 <span className="mt-1 block text-xs text-[#697176]">
                   Nama cabang tidak dapat diubah melalui halaman ini.
                 </span>
@@ -318,14 +397,9 @@ export function BranchSettings({
 
               <label className="block text-sm text-[#C8CDCF]">
                 Alamat Cabang
-                <textarea
-                  className={readOnlyClass}
-                  value={form.address}
-                  readOnly
-                  rows={3}
-                />
+                <textarea className={readOnlyClass} value={form.address} readOnly rows={3} />
                 <span className="mt-1 block text-xs text-[#697176]">
-                  Alamat cabang tidak dapat diubah melalui halaman ini.
+                  Alamat cabang digunakan sebagai titik akhir rute.
                 </span>
               </label>
 
@@ -334,12 +408,11 @@ export function BranchSettings({
                   <Phone className="h-4 w-4" />
                   Nomor Telepon
                 </span>
+
                 <input
                   className={inputClass}
                   value={form.phone}
-                  onChange={(e) =>
-                    handleChange("phone", e.target.value)
-                  }
+                  onChange={(event) => handleChange("phone", event.target.value)}
                   placeholder="Contoh: 081234567890"
                   maxLength={30}
                 />
@@ -353,26 +426,96 @@ export function BranchSettings({
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
                 <MapPin className="h-5 w-5 text-[#D5DADD]" />
               </div>
+
               <div>
                 <h2 className="font-semibold">Lokasi Cabang</h2>
                 <p className="mt-1 text-xs text-[#92999D]">
-                  Tautan lokasi cabang pada Google Maps.
+                  Lihat lokasi dan mulai navigasi menuju cabang ini.
                 </p>
               </div>
             </div>
 
-            <label className="block text-sm text-[#C8CDCF]">
-              URL Google Maps
-              <input
-                className={inputClass}
-                type="url"
-                value={form.googleMapsUrl}
-                onChange={(e) =>
-                  handleChange("googleMapsUrl", e.target.value)
-                }
-                placeholder="https://maps.google.com/..."
-              />
-            </label>
+            <div className="space-y-5">
+              {/* URL lokasi Google Maps */}
+              <label className="block text-sm text-[#C8CDCF]">
+                URL Google Maps
+                <input
+                  className={inputClass}
+                  type="url"
+                  value={form.googleMapsUrl}
+                  onChange={(event) => handleChange("googleMapsUrl", event.target.value)}
+                  placeholder="https://maps.google.com/..."
+                />
+                <span className="mt-2 block text-xs leading-5 text-[#697176]">
+                  Tautan ini menyimpan referensi lokasi cabang. Tombol rute di bawah menggunakan
+                  alamat cabang sebagai tujuan tetap.
+                </span>
+              </label>
+
+              {/* Ringkasan tujuan */}
+              <div className="rounded-xl border border-white/10 bg-[#101112] p-4 sm:p-5">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <MapPin className="h-5 w-5 text-[#D5DADD]" />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#92999D]">
+                      Titik akhir perjalanan
+                    </p>
+
+                    <h3 className="mt-2 break-words text-base font-semibold text-[#E7E9EA]">
+                      {form.name}
+                    </h3>
+
+                    <p className="mt-2 break-words text-sm leading-6 text-[#A0A6AA]">
+                      {form.address || "Alamat cabang belum tersedia."}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="my-4 border-t border-white/10" />
+
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <Navigation className="h-5 w-5 text-[#D5DADD]" />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-sm font-medium text-[#E7E9EA]">Titik awal otomatis</h4>
+
+                    <p className="mt-1 text-xs leading-5 text-[#92999D]">
+                      Google Maps akan mencoba menentukan lokasi awal perjalanan berdasarkan lokasi
+                      perangkat. Jika lokasi tidak tersedia, kamu dapat memasukkan titik awal
+                      langsung di Google Maps.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Tombol rute */}
+                {directionsUrl ? (
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#D9DEE1] px-5 py-3 text-sm font-semibold text-[#17191A] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:w-auto"
+                  >
+                    <Navigation className="h-4 w-4" />
+                    Rute ke {form.name}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <p className="mt-5 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] px-4 py-3 text-xs leading-5 text-amber-200">
+                    Rute belum tersedia karena alamat cabang belum diisi.
+                  </p>
+                )}
+
+                <p className="mt-3 text-xs leading-5 text-[#697176]">
+                  Navigasi dibuka di Google Maps. Rute dan estimasi perjalanan ditentukan oleh
+                  Google Maps berdasarkan kondisi terkini.
+                </p>
+              </div>
+            </div>
           </section>
 
           {/* JAM OPERASIONAL */}
@@ -381,6 +524,7 @@ export function BranchSettings({
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
                 <Clock3 className="h-5 w-5 text-[#D5DADD]" />
               </div>
+
               <div>
                 <h2 className="font-semibold">Jam Operasional</h2>
                 <p className="mt-1 text-xs text-[#92999D]">
@@ -394,25 +538,16 @@ export function BranchSettings({
                 const schedule = form.weeklyOpeningHours[day.key];
 
                 return (
-                  <div
-                    key={day.key}
-                    className="rounded-xl border border-white/10 bg-[#101112] p-4"
-                  >
+                  <div key={day.key} className="rounded-xl border border-white/10 bg-[#101112] p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-sm font-medium text-[#E7E9EA]">
-                        {day.label}
-                      </span>
+                      <span className="text-sm font-medium text-[#E7E9EA]">{day.label}</span>
 
                       <label className="flex cursor-pointer items-center gap-2 text-sm text-[#C8CDCF]">
                         <input
                           type="checkbox"
                           checked={schedule.isOpen}
-                          onChange={(e) =>
-                            handleScheduleChange(
-                              day.key,
-                              "isOpen",
-                              e.target.checked,
-                            )
+                          onChange={(event) =>
+                            handleScheduleChange(day.key, "isOpen", event.target.checked)
                           }
                           className="h-4 w-4 accent-white"
                         />
@@ -429,12 +564,8 @@ export function BranchSettings({
                             type="time"
                             value={schedule.open}
                             required
-                            onChange={(e) =>
-                              handleScheduleChange(
-                                day.key,
-                                "open",
-                                e.target.value,
-                              )
+                            onChange={(event) =>
+                              handleScheduleChange(day.key, "open", event.target.value)
                             }
                           />
                         </label>
@@ -446,20 +577,14 @@ export function BranchSettings({
                             type="time"
                             value={schedule.close}
                             required
-                            onChange={(e) =>
-                              handleScheduleChange(
-                                day.key,
-                                "close",
-                                e.target.value,
-                              )
+                            onChange={(event) =>
+                              handleScheduleChange(day.key, "close", event.target.value)
                             }
                           />
                         </label>
                       </div>
                     ) : (
-                      <p className="mt-3 text-sm text-[#92999D]">
-                        Tutup sepanjang hari
-                      </p>
+                      <p className="mt-3 text-sm text-[#92999D]">Tutup sepanjang hari</p>
                     )}
                   </div>
                 );
@@ -467,8 +592,8 @@ export function BranchSettings({
             </div>
 
             <p className="mt-4 text-xs leading-5 text-[#697176]">
-              Jadwal ini akan digunakan untuk menentukan status buka atau
-              tutup cabang berdasarkan hari dan waktu saat ini.
+              Jadwal ini digunakan untuk menentukan status buka atau tutup cabang berdasarkan hari
+              dan waktu saat ini.
             </p>
           </section>
 
@@ -479,6 +604,7 @@ export function BranchSettings({
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
                   <Handshake className="h-5 w-5 text-[#D5DADD]" />
                 </div>
+
                 <div>
                   <h2 className="font-semibold">Media Kerja Sama</h2>
                   <p className="mt-1 text-xs text-[#92999D]">
@@ -501,20 +627,14 @@ export function BranchSettings({
             <div className="space-y-4">
               {form.partnerships.length === 0 && (
                 <p className="rounded-xl border border-dashed border-white/10 px-4 py-6 text-center text-sm text-[#697176]">
-                  Belum ada media kerja sama. Klik Tambah untuk menambahkan
-                  partner.
+                  Belum ada media kerja sama. Klik Tambah untuk menambahkan partner.
                 </p>
               )}
 
               {form.partnerships.map((partner, index) => (
-                <div
-                  key={index}
-                  className="rounded-xl border border-white/10 bg-[#101112] p-4"
-                >
+                <div key={index} className="rounded-xl border border-white/10 bg-[#101112] p-4">
                   <div className="mb-4 flex items-center justify-between">
-                    <span className="text-sm font-medium text-[#C8CDCF]">
-                      Partner {index + 1}
-                    </span>
+                    <span className="text-sm font-medium text-[#C8CDCF]">Partner {index + 1}</span>
 
                     <button
                       type="button"
@@ -531,12 +651,8 @@ export function BranchSettings({
                     <input
                       className={inputClass}
                       value={partner.name}
-                      onChange={(e) =>
-                        handlePartnershipChange(
-                          index,
-                          "name",
-                          e.target.value,
-                        )
+                      onChange={(event) =>
+                        handlePartnershipChange(index, "name", event.target.value)
                       }
                       placeholder="Contoh: Gojek"
                       maxLength={60}
@@ -550,12 +666,8 @@ export function BranchSettings({
                       className={inputClass}
                       type="url"
                       value={partner.url}
-                      onChange={(e) =>
-                        handlePartnershipChange(
-                          index,
-                          "url",
-                          e.target.value,
-                        )
+                      onChange={(event) =>
+                        handlePartnershipChange(index, "url", event.target.value)
                       }
                       placeholder="https://..."
                       maxLength={500}
@@ -566,11 +678,9 @@ export function BranchSettings({
             </div>
           </section>
 
-          {/* TOMBOL SIMPAN */}
+          {/* SIMPAN */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[#92999D]">
-              Perubahan akan disimpan setelah tombol diklik.
-            </p>
+            <p className="text-xs text-[#92999D]">Perubahan akan disimpan setelah tombol diklik.</p>
 
             <button
               type="submit"
