@@ -387,6 +387,15 @@ export function CozyDashboard({
   const openingStatus = now ? getOpeningStatus(openingSource, now) : null;
 
   const todayKey = now ? getTodayKey(now) : null;
+
+  const todayLabel = WEEK_DAYS.find((day) => day.key === todayKey)?.label ?? "Hari ini";
+
+  const todaySchedule = todayKey && schedule ? schedule[todayKey] : null;
+
+  const openDaysCount = schedule ? WEEK_DAYS.filter((day) => schedule[day.key].isOpen).length : 0;
+
+  const closedDaysCount = schedule ? WEEK_DAYS.length - openDaysCount : 0;
+
   const partnerships = branchView?.partnerships ?? [];
 
   const visibleDays = schedule
@@ -976,6 +985,108 @@ export function CozyDashboard({
           </motion.article>
         </section>
 
+        {/* Jam Operasional Hari Ini */}
+        <motion.section variants={fadeUp} initial="hidden" animate="visible" className="mt-6">
+          <article className="relative overflow-hidden rounded-2xl border border-[#C0C4C6]/60 bg-white p-5 shadow-[0_8px_28px_rgba(44,48,46,0.035)] sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-[#4A6B53]/[0.06] blur-2xl"
+            />
+
+            <div className="relative grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+              <div>
+                <div className="flex items-center gap-2">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8EEE7] text-[#4A6B53]">
+                    <Clock3 className="h-5 w-5" />
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#4A6B53]">
+                      Operating Hours
+                    </p>
+
+                    <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#2C302E]">
+                      Jam Operasional Hari Ini
+                    </h2>
+                  </div>
+                </div>
+
+                <p className="mt-5 text-sm font-medium text-[#747A74]">
+                  {todayLabel}
+                  {now && (
+                    <span className="ml-2">
+                      ·{" "}
+                      {now.toLocaleDateString("id-ID", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}
+                    </span>
+                  )}
+                </p>
+
+                <p className="mt-2 text-3xl font-semibold tracking-tight text-[#344B3A] sm:text-4xl">
+                  {todaySchedule?.isOpen
+                    ? `${formatTime(todaySchedule.open)} – ${formatTime(todaySchedule.close)}`
+                    : todaySchedule
+                      ? "Tutup sepanjang hari"
+                      : "Jadwal belum tersedia"}
+                </p>
+
+                <p className="mt-3 max-w-xl text-sm leading-6 text-[#747A74]">
+                  {todaySchedule
+                    ? todaySchedule.isOpen
+                      ? "Periksa status operasional untuk mengetahui apakah cabang sedang buka atau sudah tutup."
+                      : "Cabang dijadwalkan tutup hari ini. Periksa pengaturan jika jadwal perlu diperbarui."
+                    : "Atur jadwal operasional melalui menu Pengaturan Cabang agar informasi ini dapat ditampilkan."}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#C0C4C6]/40 bg-[#F4F3EF] p-5 sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#747A74]">
+                  Status Saat Ini
+                </p>
+
+                {openingStatus ? (
+                  <>
+                    <div className="mt-4">
+                      <span
+                        className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold ${
+                          openingStatus.isOpen
+                            ? "bg-[#E8EEE7] text-[#344B3A]"
+                            : "bg-[#F7E8E5] text-[#9B4438]"
+                        }`}
+                      >
+                        <span
+                          className={`h-2 w-2 rounded-full ${
+                            openingStatus.isOpen ? "bg-[#4A6B53]" : "bg-[#B94C40]"
+                          }`}
+                        />
+
+                        {openingStatus.label}
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-sm leading-6 text-[#747A74]">{openingStatus.detail}</p>
+                  </>
+                ) : (
+                  <p className="mt-4 text-sm leading-6 text-[#747A74]">
+                    {schedule ? "Memuat status operasional..." : "Jadwal operasional belum diatur."}
+                  </p>
+                )}
+
+                <Link
+                  href="/admin/cabang-4?tab=settings"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#4A6B53] transition-colors hover:text-[#344B3A]"
+                >
+                  Kelola jam operasional
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </article>
+        </motion.section>
+
         {/* Jadwal operasional dan media kerja sama */}
         <section className="mt-6 grid gap-6 lg:grid-cols-2">
           <motion.article
@@ -1004,38 +1115,64 @@ export function CozyDashboard({
             </div>
 
             {schedule ? (
-              <ul className="mt-6 space-y-2">
-                {visibleDays.map(({ key, label }) => {
-                  const day = schedule[key];
-                  const isToday = key === todayKey;
+              <>
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-[#4A6B53]/15 bg-[#E8EEE7] p-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A6B53]">
+                      Hari Buka
+                    </p>
 
-                  return (
-                    <li
-                      key={key}
-                      className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${
-                        isToday
-                          ? "border-[#4A6B53]/30 bg-[#E8EEE7]"
-                          : "border-[#C0C4C6]/40 bg-[#F8F8F5]"
-                      }`}
-                    >
-                      <span className="text-sm font-semibold text-[#2C302E]">
-                        {label}
-                        {isToday && <span className="ml-1 text-[#4A6B53]">(Hari ini)</span>}
-                      </span>
+                    <p className="mt-2 text-2xl font-semibold text-[#344B3A]">
+                      {openDaysCount}
+                      <span className="ml-1 text-xs font-medium text-[#747A74]">dari 7 hari</span>
+                    </p>
+                  </div>
 
-                      <span
-                        className={`text-sm ${
-                          day.isOpen ? "font-medium text-[#344B3A]" : "text-[#747A74]"
+                  <div className="rounded-xl border border-[#C0C4C6]/40 bg-[#F4F3EF] p-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#747A74]">
+                      Hari Tutup
+                    </p>
+
+                    <p className="mt-2 text-2xl font-semibold text-[#2C302E]">
+                      {closedDaysCount}
+                      <span className="ml-1 text-xs font-medium text-[#747A74]">dari 7 hari</span>
+                    </p>
+                  </div>
+                </div>
+
+                <ul className="mt-5 space-y-2">
+                  {visibleDays.map(({ key, label }) => {
+                    const day = schedule[key];
+                    const isToday = key === todayKey;
+
+                    return (
+                      <li
+                        key={key}
+                        className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${
+                          isToday
+                            ? "border-[#4A6B53]/30 bg-[#E8EEE7]"
+                            : "border-[#C0C4C6]/40 bg-[#F8F8F5]"
                         }`}
                       >
-                        {day.isOpen
-                          ? `${formatTime(day.open)} - ${formatTime(day.close)}`
-                          : "Tutup"}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+                        <span className="text-sm font-semibold text-[#2C302E]">
+                          {label}
+                          {isToday && <span className="ml-1 text-[#4A6B53]">(Hari ini)</span>}
+                        </span>
+
+                        <span
+                          className={`text-right text-sm ${
+                            day.isOpen ? "font-medium text-[#344B3A]" : "text-[#747A74]"
+                          }`}
+                        >
+                          {day.isOpen
+                            ? `${formatTime(day.open)} - ${formatTime(day.close)}`
+                            : "Tutup"}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
             ) : (
               <p className="mt-6 rounded-xl border border-dashed border-[#C0C4C6] px-4 py-5 text-center text-sm text-[#747A74]">
                 Jadwal mingguan belum diatur.

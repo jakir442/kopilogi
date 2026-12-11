@@ -80,18 +80,6 @@ const EMPTY_FORM: TableFormValues = {
   isActive: true,
 };
 
-/*
- * WARM HERITAGE — WAROENG KOPILOGI
- *
- * Espresso       #241812
- * Dark Walnut    #38271D
- * Heritage Brown #513A2A
- * Warm Surface   #624833
- * Terracotta     #B96F43
- * Sand           #E5C69B
- * Cream          #FFF4E4
- */
-
 const theme = {
   page: "min-w-0 w-full text-[#FFF4E4]",
 
@@ -139,7 +127,7 @@ function getAreaStyle(area: TableArea): {
         badge: "border-slate-300/35 bg-slate-300/10 text-slate-200",
         marker: "bg-slate-300",
         icon: "text-slate-200",
-        surface: "bg-slate-300/[0.04]",
+        surface: "bg-[#38271D]",
         border: "border-l-slate-300",
       };
 
@@ -148,7 +136,7 @@ function getAreaStyle(area: TableArea): {
         badge: "border-emerald-400/35 bg-emerald-400/10 text-emerald-300",
         marker: "bg-emerald-400",
         icon: "text-emerald-300",
-        surface: "bg-emerald-400/[0.04]",
+        surface: "bg-[#302D21]",
         border: "border-l-emerald-400",
       };
 
@@ -157,7 +145,7 @@ function getAreaStyle(area: TableArea): {
         badge: "border-violet-400/35 bg-violet-400/10 text-violet-300",
         marker: "bg-violet-400",
         icon: "text-violet-300",
-        surface: "bg-violet-400/[0.04]",
+        surface: "bg-[#302438]",
         border: "border-l-violet-400",
       };
   }
@@ -246,7 +234,6 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
           table.amenities.some((amenity) => amenity.toLowerCase().includes(keyword));
 
         const matchesArea = areaFilter === "all" || table.area === areaFilter;
-
         const matchesStatus = statusFilter === "all" || table.status === statusFilter;
 
         const matchesPublication =
@@ -271,7 +258,6 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
   const totalPages = Math.max(1, Math.ceil(filteredTables.length / TABLES_PER_PAGE));
 
   const safeCurrentPage = Math.min(currentPage, totalPages);
-
   const startIndex = (safeCurrentPage - 1) * TABLES_PER_PAGE;
 
   const paginatedTables = filteredTables.slice(startIndex, startIndex + TABLES_PER_PAGE);
@@ -285,6 +271,24 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
     }),
     [initialTables],
   );
+
+  const areaCounts = useMemo(() => {
+    const counts: Record<TableArea, number> = {
+      indoor: 0,
+      outdoor: 0,
+      vip: 0,
+    };
+
+    filteredTables.forEach((table) => {
+      counts[table.area] += 1;
+    });
+
+    return counts;
+  }, [filteredTables]);
+
+  function resetPage() {
+    setCurrentPage(1);
+  }
 
   function openCreateModal() {
     setEditingTable(null);
@@ -419,6 +423,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
         setForm({ ...EMPTY_FORM, amenities: [] });
         setMessage(result.message);
         setErrorMessage("");
+        setCurrentPage(1);
 
         router.refresh();
       } catch (error: unknown) {
@@ -515,6 +520,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
         }
 
         setMessage(result.message);
+        setCurrentPage(1);
         router.refresh();
       } catch (error: unknown) {
         setErrorMessage(getErrorMessage(error));
@@ -596,7 +602,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
         </button>
       </header>
 
-      {/* Notifikasi sukses */}
+      {/* Notifikasi */}
       {message && (
         <div
           role="status"
@@ -615,7 +621,6 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
         </div>
       )}
 
-      {/* Notifikasi error */}
       {errorMessage && !isModalOpen && (
         <div
           role="alert"
@@ -642,7 +647,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
           return (
             <article
               key={stat.label}
-              className={`group relative min-w-0 overflow-hidden rounded-2xl border border-[#D7B894]/30 border-l-4 ${stat.accent} bg-[#513A2A] p-5 shadow-[0_8px_25px_rgba(20,12,7,0.15)] transition hover:-translate-y-0.5 hover:border-t-[#E5C69B]/55 hover:bg-[#624833] sm:p-6`}
+              className={`group relative min-w-0 overflow-hidden rounded-2xl border border-[#D7B894]/30 border-l-4 ${stat.accent} bg-[#513A2A] p-5 shadow-[0_8px_25px_rgba(20,12,7,0.15)] transition hover:-translate-y-0.5 hover:bg-[#624833] sm:p-6`}
             >
               <div className="pointer-events-none absolute -right-7 -top-7 size-24 rounded-full border border-[#E5C69B]/10 transition group-hover:scale-125" />
 
@@ -694,7 +699,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
               value={search}
               onChange={(event) => {
                 setSearch(event.target.value);
-                setCurrentPage(1);
+                resetPage();
               }}
               placeholder="Nomor meja, fasilitas..."
               className={`${theme.input} pl-10`}
@@ -706,7 +711,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
             value={areaFilter}
             onChange={(event) => {
               setAreaFilter(event.target.value as "all" | TableArea);
-              setCurrentPage(1);
+              resetPage();
             }}
             className={theme.input}
           >
@@ -721,7 +726,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
             value={statusFilter}
             onChange={(event) => {
               setStatusFilter(event.target.value as "all" | TableStatus);
-              setCurrentPage(1);
+              resetPage();
             }}
             className={theme.input}
           >
@@ -738,7 +743,7 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
             value={publicationFilter}
             onChange={(event) => {
               setPublicationFilter(event.target.value as "all" | "active" | "inactive");
-              setCurrentPage(1);
+              resetPage();
             }}
             className={theme.input}
           >
@@ -750,8 +755,13 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
 
         <div className="mt-5 flex flex-col gap-3 border-t border-[#E5C69B]/25 pt-4 text-xs text-[#E8D4BC] min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
           <span>
-            Menampilkan <strong className="font-bold text-white">{filteredTables.length}</strong>{" "}
-            dari <strong className="font-bold text-white">{initialTables.length}</strong> meja
+            Menampilkan{" "}
+            <strong className="font-bold text-white">
+              {filteredTables.length === 0 ? 0 : startIndex + 1}–
+              {Math.min(startIndex + TABLES_PER_PAGE, filteredTables.length)}
+            </strong>{" "}
+            dari <strong className="font-bold text-white">{filteredTables.length}</strong> meja yang
+            sesuai filter
           </span>
 
           {isPending && (
@@ -788,191 +798,305 @@ export function TableManagement({ branchSlug, branchName, initialTables }: Table
           )}
         </section>
       ) : (
-        <section className="min-w-0 overflow-hidden rounded-2xl border border-[#D7B894]/30 bg-[#513A2A] shadow-[0_16px_50px_rgba(20,12,7,0.2)]">
-          <div className="hidden grid-cols-[minmax(180px,1.5fr)_minmax(110px,0.8fr)_minmax(100px,0.7fr)_minmax(150px,1fr)_minmax(180px,1fr)] gap-4 border-b border-[#E5C69B]/25 bg-[#38271D] px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F0C99D] xl:grid xl:px-6">
-            <span>Nomor Meja</span>
-            <span>Area</span>
-            <span>Kapasitas</span>
-            <span>Status</span>
-            <span className="text-right">Aksi</span>
-          </div>
-
-          <div className="divide-y divide-[#E5C69B]/20">
-            {paginatedTables.map((table, index) => {
-              const previousTable = paginatedTables[index - 1];
-
-              const showGroupHeader = index === 0 || previousTable?.area !== table.area;
-
-              const areaStyle = getAreaStyle(table.area);
-              const AreaIcon = getAreaIcon(table.area);
-
-              const areaTableCount = filteredTables.filter(
-                (item) => item.area === table.area,
-              ).length;
-
-              const areaDescription = {
-                indoor: "Area dalam ruangan",
-                outdoor: "Area luar ruangan",
-                vip: "Area eksklusif VIP",
-              }[table.area];
+        <section className="min-w-0 space-y-5">
+          {/* Ringkasan area */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {(
+              [
+                {
+                  area: "indoor",
+                  description: "Area dalam ruangan",
+                },
+                {
+                  area: "outdoor",
+                  description: "Area luar ruangan",
+                },
+                {
+                  area: "vip",
+                  description: "Area eksklusif VIP",
+                },
+              ] as const
+            ).map(({ area, description }) => {
+              const AreaIcon = getAreaIcon(area);
+              const areaStyle = getAreaStyle(area);
+              const isSelected = areaFilter === area;
 
               return (
-                <div key={table._id}>
-                  {showGroupHeader && (
-                    <div className="flex flex-col gap-3 border-b border-[#E5C69B]/20 bg-[#38271D] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div
-                          className={`flex size-10 shrink-0 items-center justify-center rounded-xl border ${areaStyle.badge}`}
-                        >
-                          <AreaIcon className={`size-5 ${areaStyle.icon}`} />
-                        </div>
-
-                        <div className="min-w-0">
-                          <h3 className="font-bold text-white">{TABLE_AREA_LABELS[table.area]}</h3>
-
-                          <p className="mt-1 text-xs text-[#D7B894]">{areaDescription}</p>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold ${areaStyle.badge}`}
-                      >
-                        <span className={`size-1.5 rounded-full ${areaStyle.marker}`} />
-                        {areaTableCount} meja
-                      </span>
-                    </div>
-                  )}
-
-                  <article
-                    className={`grid min-w-0 gap-4 border-l-4 p-4 transition-colors hover:bg-[#624833]/70 sm:gap-5 sm:p-5 lg:p-6 xl:grid-cols-[minmax(180px,1.5fr)_minmax(110px,0.8fr)_minmax(100px,0.7fr)_minmax(150px,1fr)_minmax(180px,1fr)] xl:items-center ${areaStyle.border}`}
+                <button
+                  key={area}
+                  type="button"
+                  onClick={() => {
+                    setAreaFilter(isSelected ? "all" : area);
+                    resetPage();
+                  }}
+                  aria-pressed={isSelected}
+                  className={`flex min-w-0 items-center gap-3 rounded-2xl border p-4 text-left transition sm:p-5 ${
+                    isSelected
+                      ? "border-[#E6A16F] bg-[#624833] ring-1 ring-[#E6A16F]/30"
+                      : "border-[#D7B894]/25 bg-[#38271D] hover:border-[#E5C69B]/60 hover:bg-[#513A2A]"
+                  }`}
+                >
+                  <span
+                    className={`flex size-11 shrink-0 items-center justify-center rounded-xl border ${areaStyle.badge}`}
                   >
-                    {/* Identitas meja */}
-                    <div className="flex min-w-0 items-start gap-3">
-                      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#E5C69B]/30 bg-[#38271D] sm:size-12">
-                        <Armchair className="size-5 text-[#F0C99D]" />
-                      </div>
+                    <AreaIcon className={`size-5 ${areaStyle.icon}`} />
+                  </span>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="break-words font-bold text-white">
-                            Meja {table.tableNumber}
-                          </h3>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold text-white">
+                      {TABLE_AREA_LABELS[area]}
+                    </span>
+                    <span className="mt-1 block text-xs leading-5 text-[#D7B894]">
+                      {description}
+                    </span>
+                  </span>
 
-                          {!table.isActive && (
-                            <span className="rounded-md border border-amber-300/40 bg-amber-950/60 px-2 py-1 text-[10px] font-semibold text-amber-100">
-                              Tersembunyi
-                            </span>
-                          )}
-                        </div>
+                  <span className="shrink-0 rounded-lg border border-[#E5C69B]/25 bg-[#241812] px-2.5 py-1.5 text-sm font-bold tabular-nums text-[#FFF4E4]">
+                    {areaCounts[area]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-                        {table.amenities.length > 0 && (
-                          <p className="mt-2 break-words text-xs leading-5 text-[#E8D4BC]">
-                            {table.amenities.join(" · ")}
-                          </p>
+          {/* Kartu meja */}
+          {paginatedTables.map((table) => {
+            const areaStyle = getAreaStyle(table.area);
+            const AreaIcon = getAreaIcon(table.area);
+
+            return (
+              <article
+                key={table._id}
+                className={`group min-w-0 overflow-hidden rounded-2xl border border-[#D7B894]/30 border-l-4 ${areaStyle.border} bg-[#513A2A] shadow-[0_8px_26px_rgba(20,12,7,0.16)] transition hover:border-t-[#E5C69B]/60 hover:bg-[#59402E]`}
+              >
+                {/* Header kartu */}
+                <div className="flex min-w-0 flex-col gap-4 border-b border-[#E5C69B]/20 bg-[#38271D]/75 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-[#E5C69B]/30 bg-[#241812]">
+                      <Armchair className="size-5 text-[#F0C99D]" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="break-words text-lg font-bold text-white sm:text-xl">
+                          Meja {table.tableNumber}
+                        </h3>
+
+                        {!table.isActive && (
+                          <span className="rounded-md border border-amber-300/40 bg-amber-950/60 px-2 py-1 text-[10px] font-semibold text-amber-100">
+                            Tersembunyi
+                          </span>
                         )}
                       </div>
-                    </div>
 
-                    {/* Area */}
-                    <div className="min-w-0 rounded-xl border border-[#E5C69B]/20 bg-[#38271D]/60 px-3 py-2.5 xl:border-0 xl:bg-transparent xl:px-0 xl:py-0">
-                      <span className="text-xs font-medium text-[#E5C69B] xl:hidden">Area</span>
-                      <p className="mt-1 text-sm font-medium text-white xl:mt-0">
-                        {TABLE_AREA_LABELS[table.area]}
-                      </p>
+                      <p className="mt-1 text-xs text-[#D7B894]">ID meja: {table._id}</p>
                     </div>
+                  </div>
 
-                    {/* Kapasitas */}
-                    <div className="min-w-0 rounded-xl border border-[#E5C69B]/20 bg-[#38271D]/60 px-3 py-2.5 xl:border-0 xl:bg-transparent xl:px-0 xl:py-0">
-                      <span className="text-xs font-medium text-[#E5C69B] xl:hidden">
-                        Kapasitas
-                      </span>
-                      <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-white xl:mt-0">
-                        <Users className="size-3.5 shrink-0 text-[#F0C99D]" />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold ${areaStyle.badge}`}
+                    >
+                      <AreaIcon className={`size-3.5 ${areaStyle.icon}`} />
+                      {TABLE_AREA_LABELS[table.area]}
+                    </span>
+
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${getStatusStyle(table.status)}`}
+                    >
+                      <span className="size-1.5 rounded-full bg-current" />
+                      {getStatusLabel(table.status)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Informasi utama */}
+                <div className="grid min-w-0 grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-xl border border-[#E5C69B]/20 bg-[#38271D] p-3.5">
+                      <span className="text-xs font-medium text-[#D7B894]">Kapasitas</span>
+
+                      <p className="mt-2 flex items-center gap-2 text-base font-bold text-white">
+                        <Users className="size-4 shrink-0 text-[#F0C99D]" />
                         {table.capacity} orang
                       </p>
                     </div>
 
-                    {/* Status */}
-                    <div className="min-w-0 space-y-3">
-                      <span
-                        className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${getStatusStyle(table.status)}`}
-                      >
-                        <span className="size-1.5 shrink-0 rounded-full bg-current" />
-                        {getStatusLabel(table.status)}
-                      </span>
+                    <div className="rounded-xl border border-[#E5C69B]/20 bg-[#38271D] p-3.5">
+                      <span className="text-xs font-medium text-[#D7B894]">Publikasi</span>
 
-                      <div className="relative">
-                        <select
-                          aria-label={`Ubah status meja ${table.tableNumber}`}
-                          value={table.status}
-                          disabled={isPending}
-                          onChange={(event) =>
-                            handleStatusChange(table, event.target.value as TableStatus)
-                          }
-                          className="w-full appearance-none rounded-lg border border-[#C6A783]/35 bg-[#241812] px-3 py-2.5 pr-9 text-xs font-medium text-[#FFF4E4] outline-none transition focus:border-[#E6A16F] focus:ring-2 focus:ring-[#E6A16F]/25 disabled:opacity-50"
-                        >
-                          {STATUS_OPTIONS.map((status) => (
-                            <option key={status.value} value={status.value}>
-                              {status.label}
-                            </option>
-                          ))}
-                        </select>
-
-                        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-[#F0C99D]" />
-                      </div>
-                    </div>
-
-                    {/* Aksi */}
-                    <div className="flex min-w-0 flex-wrap items-center gap-2 xl:justify-end">
-                      <button
-                        type="button"
-                        disabled={isPending}
-                        onClick={() => handlePublicationToggle(table)}
-                        title={table.isActive ? "Sembunyikan dari publik" : "Tampilkan ke publik"}
-                        className={`${theme.buttonSecondary} flex-1 sm:flex-none`}
+                      <p
+                        className={`mt-2 flex items-center gap-2 text-sm font-bold ${
+                          table.isActive ? "text-emerald-200" : "text-amber-200"
+                        }`}
                       >
                         {table.isActive ? (
-                          <EyeOff className="size-3.5 shrink-0" />
+                          <Eye className="size-4 shrink-0" />
                         ) : (
-                          <Eye className="size-3.5 shrink-0" />
+                          <EyeOff className="size-4 shrink-0" />
                         )}
-                        {table.isActive ? "Sembunyikan" : "Publikasikan"}
-                      </button>
-
-                      <button
-                        type="button"
-                        disabled={isPending}
-                        onClick={() => openEditModal(table)}
-                        aria-label={`Edit meja ${table.tableNumber}`}
-                        className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#E5C69B]/35 bg-[#38271D] text-[#FFF4E4] transition hover:border-[#F0C99D] hover:bg-[#624833] disabled:opacity-50"
-                      >
-                        <Pencil className="size-4" />
-                      </button>
-
-                      <button
-                        type="button"
-                        disabled={isPending}
-                        onClick={() => handleDelete(table)}
-                        aria-label={`Hapus meja ${table.tableNumber}`}
-                        className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-rose-300/40 bg-rose-950/35 text-rose-200 transition hover:bg-rose-900/70 hover:text-white disabled:opacity-50"
-                      >
-                        <Trash2 className="size-4" />
-                      </button>
-                    </div>
-
-                    {/* Deskripsi dan tanggal */}
-                    <div className="min-w-0 border-t border-[#E5C69B]/20 pt-3 text-xs leading-6 text-[#E8D4BC] xl:col-span-5">
-                      <p className="break-words">{table.description || "Belum ada deskripsi."}</p>
-
-                      <p className="mt-1 text-[11px] text-[#D7B894]">
-                        Diperbarui {formatDate(table.updatedAt)}
+                        {table.isActive ? "Ditampilkan" : "Disembunyikan"}
                       </p>
                     </div>
-                  </article>
+                  </div>
+
+                  <div className="min-w-0 rounded-xl border border-[#E5C69B]/20 bg-[#38271D] p-3.5 sm:p-4">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#F0C99D]">
+                      Deskripsi Meja
+                    </h4>
+
+                    <p className="mt-2 break-words text-sm leading-6 text-[#F0DEC7]">
+                      {table.description || "Belum ada deskripsi meja."}
+                    </p>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Fasilitas */}
+                <div className="mx-4 mb-4 rounded-xl border border-[#E5C69B]/20 bg-[#38271D]/70 p-4 sm:mx-5 sm:mb-5">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#F0C99D]">
+                      Fasilitas Meja
+                    </h4>
+
+                    <span className="rounded-full border border-[#E5C69B]/25 bg-[#241812] px-2.5 py-1 text-[10px] font-semibold text-[#E8D4BC]">
+                      {table.amenities.length} fasilitas
+                    </span>
+                  </div>
+
+                  {table.amenities.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {table.amenities.map((amenity) => (
+                        <span
+                          key={amenity}
+                          className="inline-flex max-w-full items-center gap-2 rounded-lg border border-[#D7B894]/25 bg-[#513A2A] px-3 py-2 text-xs font-medium text-[#FFF4E4]"
+                        >
+                          <Check className="size-3.5 shrink-0 text-[#E6A16F]" />
+                          <span className="break-words">{amenity}</span>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs leading-5 text-[#D7B894]">
+                      Belum ada fasilitas yang ditambahkan untuk meja ini.
+                    </p>
+                  )}
+                </div>
+
+                {/* Kontrol dan aksi */}
+                <div className="grid min-w-0 grid-cols-1 gap-4 border-t border-[#E5C69B]/20 bg-[#38271D]/45 p-4 sm:p-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] xl:items-end">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor={`table-status-${table._id}`}
+                      className="mb-2 block text-xs font-semibold text-[#E8D4BC]"
+                    >
+                      Ubah Status Meja
+                    </label>
+
+                    <div className="relative">
+                      <select
+                        id={`table-status-${table._id}`}
+                        aria-label={`Ubah status meja ${table.tableNumber}`}
+                        value={table.status}
+                        disabled={isPending}
+                        onChange={(event) =>
+                          handleStatusChange(table, event.target.value as TableStatus)
+                        }
+                        className="w-full appearance-none rounded-xl border border-[#C6A783]/35 bg-[#241812] px-3.5 py-3 pr-10 text-sm font-medium text-[#FFF4E4] outline-none transition focus:border-[#E6A16F] focus:ring-2 focus:ring-[#E6A16F]/25 disabled:opacity-50"
+                      >
+                        {STATUS_OPTIONS.map((status) => (
+                          <option key={status.value} value={status.value}>
+                            {status.label}
+                          </option>
+                        ))}
+                      </select>
+
+                      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-[#F0C99D]" />
+                    </div>
+                  </div>
+
+                  <div className="flex min-w-0 flex-wrap gap-2 xl:justify-end">
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      onClick={() => handlePublicationToggle(table)}
+                      title={table.isActive ? "Sembunyikan dari publik" : "Tampilkan ke publik"}
+                      className={`${theme.buttonSecondary} flex-1 sm:flex-none`}
+                    >
+                      {table.isActive ? (
+                        <EyeOff className="size-3.5 shrink-0" />
+                      ) : (
+                        <Eye className="size-3.5 shrink-0" />
+                      )}
+                      {table.isActive ? "Sembunyikan" : "Publikasikan"}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      onClick={() => openEditModal(table)}
+                      aria-label={`Edit meja ${table.tableNumber}`}
+                      className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#E5C69B]/35 bg-[#241812] text-[#FFF4E4] transition hover:border-[#F0C99D] hover:bg-[#624833] disabled:opacity-50"
+                    >
+                      <Pencil className="size-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      onClick={() => handleDelete(table)}
+                      aria-label={`Hapus meja ${table.tableNumber}`}
+                      className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-rose-300/40 bg-rose-950/35 text-rose-200 transition hover:bg-rose-900/70 hover:text-white disabled:opacity-50"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  </div>
+
+                  <p className="text-[11px] text-[#D7B894] xl:col-span-2">
+                    Terakhir diperbarui: {formatDate(table.updatedAt)}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <nav
+              aria-label="Navigasi halaman daftar meja"
+              className="flex flex-col gap-4 rounded-2xl border border-[#D7B894]/30 bg-[#38271D] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+            >
+              <p className="text-xs leading-5 text-[#D7B894]">
+                Halaman <strong className="text-white">{safeCurrentPage}</strong> dari{" "}
+                <strong className="text-white">{totalPages}</strong>
+              </p>
+
+              <div className="flex items-center justify-between gap-2 sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                  disabled={safeCurrentPage <= 1}
+                  className={`${theme.buttonSecondary} disabled:cursor-not-allowed disabled:opacity-40`}
+                >
+                  <ChevronLeft className="size-4" />
+                  Sebelumnya
+                </button>
+
+                <span className="inline-flex min-w-10 items-center justify-center rounded-lg border border-[#E5C69B]/25 bg-[#241812] px-3 py-2.5 text-xs font-bold tabular-nums text-white">
+                  {safeCurrentPage}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                  disabled={safeCurrentPage >= totalPages}
+                  className={`${theme.buttonSecondary} disabled:cursor-not-allowed disabled:opacity-40`}
+                >
+                  Berikutnya
+                  <ChevronRight className="size-4" />
+                </button>
+              </div>
+            </nav>
+          )}
         </section>
       )}
 

@@ -15,6 +15,8 @@ import {
   Handshake,
   CheckCircle2,
   XCircle,
+  Navigation,
+  ExternalLink,
 } from "lucide-react";
 
 export type BranchPartnership = {
@@ -60,9 +62,7 @@ type BranchSettingsInitialData = {
 
 type HeritageBranchSettingsProps = {
   initialData: BranchSettingsInitialData;
-  onSave?: (
-    values: BranchSettingsValues,
-  ) => Promise<{ success: boolean; message: string }>;
+  onSave?: (values: BranchSettingsValues) => Promise<{ success: boolean; message: string }>;
 };
 
 type Notice = {
@@ -83,18 +83,13 @@ const DAYS: {
   { key: "sunday", label: "Minggu" },
 ];
 
-const createDefaultDay = (
-  open = "08:00",
-  close = "22:00",
-): DailyOpeningHours => ({
+const createDefaultDay = (open = "08:00", close = "22:00"): DailyOpeningHours => ({
   isOpen: true,
   open,
   close,
 });
 
-function createInitialSchedule(
-  initialData: BranchSettingsInitialData,
-): WeeklyOpeningHours {
+function createInitialSchedule(initialData: BranchSettingsInitialData): WeeklyOpeningHours {
   if (initialData.weeklyOpeningHours) {
     return initialData.weeklyOpeningHours;
   }
@@ -115,10 +110,7 @@ function createInitialSchedule(
   };
 }
 
-export function HeritageBranchSettings({
-  initialData,
-  onSave,
-}: HeritageBranchSettingsProps) {
+export function HeritageBranchSettings({ initialData, onSave }: HeritageBranchSettingsProps) {
   const [form, setForm] = useState<BranchSettingsValues>(() => ({
     name: initialData.name,
     address: initialData.address,
@@ -131,17 +123,25 @@ export function HeritageBranchSettings({
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
 
-  // Notifikasi hilang otomatis setelah 4 detik
+  // URL rute menggunakan alamat cabang sebagai tujuan.
+  // Origin sengaja tidak ditentukan agar Google Maps dapat
+  // menggunakan lokasi pengguna sebagai titik awal.
+  const directionsUrl = form.address.trim()
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+        form.address.trim(),
+      )}&travelmode=driving`
+    : "";
+
+  // Notifikasi hilang otomatis setelah 4 detik.
   useEffect(() => {
     if (!notice) return;
+
     const timer = setTimeout(() => setNotice(null), 4000);
+
     return () => clearTimeout(timer);
   }, [notice]);
 
-  const handleChange = (
-    field: "phone" | "googleMapsUrl",
-    value: string,
-  ) => {
+  const handleChange = (field: "phone" | "googleMapsUrl", value: string) => {
     setForm((current) => ({
       ...current,
       [field]: value,
@@ -179,10 +179,16 @@ export function HeritageBranchSettings({
   };
 
   const addPartnership = () => {
-    setForm((current) => ({
-      ...current,
-      partnerships: [...current.partnerships, { name: "", url: "" }],
-    }));
+    setForm((current) => {
+      if (current.partnerships.length >= 10) {
+        return current;
+      }
+
+      return {
+        ...current,
+        partnerships: [...current.partnerships, { name: "", url: "" }],
+      };
+    });
   };
 
   const removePartnership = (index: number) => {
@@ -207,13 +213,23 @@ export function HeritageBranchSettings({
     setNotice(null);
 
     try {
-      const result = await onSave(form);
+      const result = await onSave({
+        ...form,
+        weeklyOpeningHours: {
+          ...form.weeklyOpeningHours,
+        },
+        partnerships: form.partnerships.map((partner) => ({
+          ...partner,
+        })),
+      });
+
       setNotice({
         type: result.success ? "success" : "error",
         message: result.message,
       });
     } catch (error) {
       console.error("[FORM cabang-2] onSave error:", error);
+
       setNotice({
         type: "error",
         message: "Terjadi kesalahan. Silakan coba lagi.",
@@ -229,8 +245,7 @@ export function HeritageBranchSettings({
   const readOnlyClass =
     "mt-2 w-full cursor-not-allowed rounded-xl border border-[#E3D7C6] bg-[#F1E8DC] px-4 py-3 text-sm text-[#88745F] outline-none";
 
-  const cardClass =
-    "rounded-2xl border border-[#DED1BF] bg-[#FBF8F2] p-5 sm:p-7";
+  const cardClass = "rounded-2xl border border-[#DED1BF] bg-[#FBF8F2] p-5 sm:p-7";
 
   const iconBoxClass =
     "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8DDD0] text-[#755339]";
@@ -253,11 +268,13 @@ export function HeritageBranchSettings({
           ) : (
             <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
           )}
+
           <span>{notice.message}</span>
         </div>
       )}
 
       <div className="mx-auto max-w-5xl">
+        {/* HEADER */}
         <div className="mb-8">
           <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#9A7C5D]">
             <Settings2 className="h-4 w-4" />
@@ -280,11 +297,11 @@ export function HeritageBranchSettings({
               <div className={iconBoxClass}>
                 <Building2 className="h-5 w-5" strokeWidth={1.6} />
               </div>
+
               <div>
                 <h2 className="font-semibold text-[#49372A]">Informasi Cabang</h2>
-                <p className="mt-1 text-xs text-[#88745F]">
-                  Identitas utama cabang Kopilogi.
-                </p>
+
+                <p className="mt-1 text-xs text-[#88745F]">Identitas utama cabang Kopilogi.</p>
               </div>
             </div>
 
@@ -299,12 +316,7 @@ export function HeritageBranchSettings({
 
               <label className="block text-sm text-[#5E4A38]">
                 Alamat Cabang
-                <textarea
-                  className={readOnlyClass}
-                  value={form.address}
-                  readOnly
-                  rows={3}
-                />
+                <textarea className={readOnlyClass} value={form.address} readOnly rows={3} />
                 <span className="mt-1 block text-xs text-[#A18A72]">
                   Alamat cabang tidak dapat diubah melalui halaman ini.
                 </span>
@@ -315,6 +327,7 @@ export function HeritageBranchSettings({
                   <Phone className="h-4 w-4" strokeWidth={1.7} />
                   Nomor Telepon
                 </span>
+
                 <input
                   className={inputClass}
                   value={form.phone}
@@ -332,10 +345,12 @@ export function HeritageBranchSettings({
               <div className={iconBoxClass}>
                 <MapPin className="h-5 w-5" strokeWidth={1.6} />
               </div>
+
               <div>
                 <h2 className="font-semibold text-[#49372A]">Lokasi Cabang</h2>
+
                 <p className="mt-1 text-xs text-[#88745F]">
-                  Tautan lokasi cabang pada Google Maps.
+                  Kelola tautan lokasi dan akses rute menuju Waroeng Kopilogi.
                 </p>
               </div>
             </div>
@@ -347,9 +362,53 @@ export function HeritageBranchSettings({
                 type="url"
                 value={form.googleMapsUrl}
                 onChange={(e) => handleChange("googleMapsUrl", e.target.value)}
-                placeholder="https://maps.google.com/..."
+                placeholder="https://maps.app.goo.gl/..."
               />
+              <span className="mt-2 block text-xs leading-5 text-[#A18A72]">
+                Masukkan tautan Google Maps yang mengarah ke lokasi resmi Waroeng Kopilogi. Tautan
+                ini disimpan sebagai informasi lokasi cabang.
+              </span>
             </label>
+
+            <div className="mt-5 rounded-xl border border-[#E3D7C6] bg-[#F8F2E9] p-4">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8DDD0] text-[#755339]">
+                  <Navigation className="h-5 w-5" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-semibold text-[#49372A]">Rute ke Waroeng Kopilogi</h3>
+
+                  <p className="mt-1 text-xs leading-5 text-[#88745F]">
+                    Buka Google Maps untuk mendapatkan rute dari lokasi Anda menuju alamat cabang
+                    ini. Pastikan alamat cabang sudah benar agar tujuan rute sesuai.
+                  </p>
+
+                  {directionsUrl ? (
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buka rute menuju ${form.name} di Google Maps`}
+                      className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#49372A] px-4 py-3 text-sm font-semibold text-[#FFF8EE] transition hover:bg-[#604836]"
+                    >
+                      <Navigation className="h-4 w-4" />
+                      Rute ke Cabang
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      className="mt-4 inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-[#E3D7C6] px-4 py-3 text-sm font-semibold text-[#88745F] opacity-70"
+                    >
+                      <Navigation className="h-4 w-4" />
+                      Alamat cabang belum tersedia
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
           </section>
 
           {/* JAM OPERASIONAL */}
@@ -358,8 +417,10 @@ export function HeritageBranchSettings({
               <div className={iconBoxClass}>
                 <Clock3 className="h-5 w-5" strokeWidth={1.6} />
               </div>
+
               <div>
                 <h2 className="font-semibold text-[#49372A]">Jam Operasional</h2>
+
                 <p className="mt-1 text-xs text-[#88745F]">
                   Atur jadwal buka dan tutup untuk setiap hari.
                 </p>
@@ -376,9 +437,7 @@ export function HeritageBranchSettings({
                     className="rounded-xl border border-[#E1D6C5] bg-[#F8F2E9] p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-sm font-semibold text-[#49372A]">
-                        {day.label}
-                      </span>
+                      <span className="text-sm font-semibold text-[#49372A]">{day.label}</span>
 
                       <label className="flex cursor-pointer items-center gap-2 text-sm text-[#5E4A38]">
                         <input
@@ -402,9 +461,7 @@ export function HeritageBranchSettings({
                             type="time"
                             value={schedule.open}
                             required
-                            onChange={(e) =>
-                              handleScheduleChange(day.key, "open", e.target.value)
-                            }
+                            onChange={(e) => handleScheduleChange(day.key, "open", e.target.value)}
                           />
                         </label>
 
@@ -415,16 +472,12 @@ export function HeritageBranchSettings({
                             type="time"
                             value={schedule.close}
                             required
-                            onChange={(e) =>
-                              handleScheduleChange(day.key, "close", e.target.value)
-                            }
+                            onChange={(e) => handleScheduleChange(day.key, "close", e.target.value)}
                           />
                         </label>
                       </div>
                     ) : (
-                      <p className="mt-3 text-sm text-[#A18A72]">
-                        Tutup sepanjang hari
-                      </p>
+                      <p className="mt-3 text-sm text-[#A18A72]">Tutup sepanjang hari</p>
                     )}
                   </div>
                 );
@@ -432,8 +485,8 @@ export function HeritageBranchSettings({
             </div>
 
             <p className="mt-4 text-xs leading-5 text-[#A18A72]">
-              Jadwal ini akan digunakan untuk menentukan status buka atau tutup
-              cabang berdasarkan hari dan waktu saat ini.
+              Jadwal ini akan digunakan untuk menentukan status buka atau tutup cabang berdasarkan
+              hari dan waktu saat ini.
             </p>
           </section>
 
@@ -444,8 +497,10 @@ export function HeritageBranchSettings({
                 <div className={iconBoxClass}>
                   <Handshake className="h-5 w-5" strokeWidth={1.6} />
                 </div>
+
                 <div>
                   <h2 className="font-semibold text-[#49372A]">Media Kerja Sama</h2>
+
                   <p className="mt-1 text-xs text-[#88745F]">
                     Kelola platform partner seperti Gojek dan Grab.
                   </p>
@@ -471,10 +526,7 @@ export function HeritageBranchSettings({
               )}
 
               {form.partnerships.map((partner, index) => (
-                <div
-                  key={index}
-                  className="rounded-xl border border-[#E1D6C5] bg-[#F8F2E9] p-4"
-                >
+                <div key={index} className="rounded-xl border border-[#E1D6C5] bg-[#F8F2E9] p-4">
                   <div className="mb-4 flex items-center justify-between">
                     <span className="text-sm font-semibold text-[#5E4A38]">
                       Partner {index + 1}
@@ -495,9 +547,7 @@ export function HeritageBranchSettings({
                     <input
                       className={inputClass}
                       value={partner.name}
-                      onChange={(e) =>
-                        handlePartnershipChange(index, "name", e.target.value)
-                      }
+                      onChange={(e) => handlePartnershipChange(index, "name", e.target.value)}
                       placeholder="Contoh: Gojek"
                       maxLength={60}
                       required
@@ -510,9 +560,7 @@ export function HeritageBranchSettings({
                       className={inputClass}
                       type="url"
                       value={partner.url}
-                      onChange={(e) =>
-                        handlePartnershipChange(index, "url", e.target.value)
-                      }
+                      onChange={(e) => handlePartnershipChange(index, "url", e.target.value)}
                       placeholder="https://..."
                       maxLength={500}
                     />
@@ -524,9 +572,7 @@ export function HeritageBranchSettings({
 
           {/* TOMBOL SIMPAN */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[#A18A72]">
-              Perubahan akan disimpan setelah tombol diklik.
-            </p>
+            <p className="text-xs text-[#A18A72]">Perubahan akan disimpan setelah tombol diklik.</p>
 
             <button
               type="submit"
