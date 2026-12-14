@@ -29,7 +29,7 @@ const branches = [
 ];
 
 const navigation = [
-  { label: "Beranda", href: "/#home" },
+  { label: "Beranda", href: "/" },
   { label: "Best Sellers", href: "/#best-sellers" },
   { label: "FAQ", href: "/faq" },
 ];

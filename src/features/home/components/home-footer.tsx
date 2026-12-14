@@ -10,15 +10,7 @@ import { Container } from "@/components/layout/container";
 const navigation = [
   {
     label: "Beranda",
-    href: "#home",
-  },
-  {
-    label: "Cerita Kami",
-    href: "#about",
-  },
-  {
-    label: "Menu",
-    href: "#menu",
+    href: "/",
   },
   {
     label: "Lokasi",
