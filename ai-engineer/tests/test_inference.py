@@ -1,7 +1,12 @@
 """Basic tests for preprocessing utilities and artifact loading."""
 
+import sys
 import unittest
 from pathlib import Path
+
+AE_ROOT = Path(__file__).resolve().parents[1]
+if str(AE_ROOT) not in sys.path:
+    sys.path.insert(0, str(AE_ROOT))
 
 from src.preprocessing.text_cleaner import clean_menu_text, format_menu_input
 
@@ -18,10 +23,10 @@ class TestTextCleaner(unittest.TestCase):
 class TestModelArtifacts(unittest.TestCase):
     def test_classification_artifacts_exist(self):
         self.assertTrue(
-            Path("artifacts/models/classification/menu_category_classifier.joblib").exists()
+            (AE_ROOT / "artifacts/models/classification/menu_category_classifier.joblib").exists()
         )
         self.assertTrue(
-            Path("artifacts/models/classification/model_metadata.json").exists()
+            (AE_ROOT / "artifacts/models/classification/model_metadata.json").exists()
         )
 
 

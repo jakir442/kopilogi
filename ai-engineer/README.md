@@ -43,7 +43,7 @@ Solusi AI yang dikembangkan saat ini mencakup:
 ## 5. Repository Structure
 
 ```text
-kopilogi/
+ai-engineer/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
@@ -170,6 +170,9 @@ Seluruh hasil ekspor notebook tersimpan di `artifacts/`:
 ## 12. Installation & Environment Setup
 
 ```powershell
+# 0. Masuk ke direktori AI Engineer
+cd ai-engineer
+
 # 1. Buat virtual environment (opsional, direkomendasikan)
 python -m venv .venv
 .venv\Scripts\Activate.ps1

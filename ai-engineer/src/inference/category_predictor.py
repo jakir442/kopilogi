@@ -8,8 +8,9 @@ import joblib
 
 from src.preprocessing.text_cleaner import format_menu_input
 
-DEFAULT_MODEL_PATH = Path("artifacts/models/classification/menu_category_classifier.joblib")
-DEFAULT_METADATA_PATH = Path("artifacts/models/classification/model_metadata.json")
+AE_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_MODEL_PATH = AE_ROOT / "artifacts/models/classification/menu_category_classifier.joblib"
+DEFAULT_METADATA_PATH = AE_ROOT / "artifacts/models/classification/model_metadata.json"
 
 
 class MenuCategoryPredictor:
