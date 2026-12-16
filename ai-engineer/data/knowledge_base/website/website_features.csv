@@ -1,0 +1,7 @@
+﻿feature_id,feature_name,route,user_role,description,source_reference,verification_status
+WEB001,Beranda,/,public,"Menampilkan informasi utama Kopilogi, menu unggulan, dan lokasi cabang.",src/app/page.tsx,code_reviewed
+WEB002,FAQ,/faq,public,Menampilkan pertanyaan dan jawaban dengan fitur pencarian dan filter kategori.,src/features/faq/components/faq-page-view.tsx,code_reviewed
+WEB003,Kopilogi Cikuray,/cabang-1,public,Menampilkan informasi cabang dan katalog menu Kopilogi Cikuray.,src/app/cabang-1/page.tsx,code_reviewed
+WEB004,Waroeng Kopilogi,/cabang-2,public,Menampilkan informasi cabang dan katalog menu Waroeng Kopilogi.,src/app/cabang-2/page.tsx,code_reviewed
+WEB005,Kopilogi Tasik,/cabang-4,public,Menampilkan informasi cabang dan katalog menu Kopilogi Tasik.,src/app/cabang-4/page.tsx,code_reviewed
+WEB006,Detail Menu,"/cabang-1/[slug], /cabang-2/[slug], /cabang-4/[slug]",public,"Menampilkan detail produk, harga, deskripsi, dan ulasan pelanggan.",src/features/menu/components/public-menu-detail.tsx,code_reviewed

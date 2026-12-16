@@ -1,0 +1,122 @@
+[
+  {
+    "faq_id":"WFAQ001",
+    "feature_id":"WEB001",
+    "question":"Bagaimana cara membuka website Kopilogi?",
+    "answer":"Kunjungi https:\/\/kopilogi-kita.vercel.app\/ melalui browser.",
+    "intent":"navigation",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ002",
+    "feature_id":"WEB001",
+    "question":"Apa saja informasi yang tersedia di beranda?",
+    "answer":"Beranda menampilkan informasi utama Kopilogi, menu unggulan, dan pilihan cabang.",
+    "intent":"homepage",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ003",
+    "feature_id":"WEB002",
+    "question":"Bagaimana cara membuka halaman FAQ?",
+    "answer":"Buka halaman FAQ melalui navigasi website atau akses \/faq.",
+    "intent":"faq_navigation",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ004",
+    "feature_id":"WEB002",
+    "question":"Bagaimana cara mencari pertanyaan di FAQ?",
+    "answer":"Masukkan kata kunci pada kolom pencarian FAQ untuk menemukan pertanyaan atau jawaban yang relevan.",
+    "intent":"faq_search",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ005",
+    "feature_id":"WEB002",
+    "question":"Apakah FAQ dapat difilter berdasarkan kategori?",
+    "answer":"Ya, pengunjung dapat memilih kategori untuk menampilkan FAQ yang sesuai.",
+    "intent":"faq_filter",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ006",
+    "feature_id":"WEB003",
+    "question":"Bagaimana cara melihat menu Kopilogi Cikuray?",
+    "answer":"Buka halaman Kopilogi Cikuray di \/cabang-1 untuk melihat katalog menu.",
+    "intent":"menu_navigation",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ007",
+    "feature_id":"WEB004",
+    "question":"Bagaimana cara melihat menu Waroeng Kopilogi?",
+    "answer":"Buka halaman Waroeng Kopilogi di \/cabang-2 untuk melihat katalog menu.",
+    "intent":"menu_navigation",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ008",
+    "feature_id":"WEB005",
+    "question":"Bagaimana cara melihat menu Kopilogi Tasik?",
+    "answer":"Buka halaman Kopilogi Tasik di \/cabang-4 untuk melihat katalog menu.",
+    "intent":"menu_navigation",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ009",
+    "feature_id":"WEB006",
+    "question":"Bagaimana cara melihat detail menu?",
+    "answer":"Pilih salah satu menu pada katalog cabang untuk membuka halaman detail produk.",
+    "intent":"menu_detail",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ010",
+    "feature_id":"WEB006",
+    "question":"Informasi apa yang tersedia pada detail menu?",
+    "answer":"Halaman detail menu menampilkan nama produk, harga, deskripsi, dan informasi terkait produk.",
+    "intent":"menu_detail",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ011",
+    "feature_id":"WEB003",
+    "question":"Apakah menu dapat dicari berdasarkan nama?",
+    "answer":"Halaman katalog cabang menyediakan fitur pencarian menu untuk membantu pengunjung menemukan produk.",
+    "intent":"menu_search",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  },
+  {
+    "faq_id":"WFAQ012",
+    "feature_id":"WEB003",
+    "question":"Apakah menu dapat difilter berdasarkan kategori?",
+    "answer":"Halaman katalog cabang menyediakan filter kategori untuk mempermudah pencarian menu.",
+    "intent":"menu_filter",
+    "question_origin":"team_authored",
+    "verification_status":"code_reviewed",
+    "publication_status":"draft"
+  }
+]

@@ -33,10 +33,10 @@ Solusi AI yang dikembangkan saat ini mencakup:
 
 | Komponen | Pendekatan | Status |
 |---|---|---|
-| **Klasifikasi Kategori Menu** *(Main Quest)* | Pipeline `TfidfVectorizer` + `LinearSVC` (`clf__C=0.1`) menggunakan teks `menu_name` dan `description` untuk memberikan **saran kategori** (`manual_review_required: true`). | Model baseline terlatih & diekspor (`70` produk, `8` kategori) |
+| **Klasifikasi Kategori Menu** *(Main Quest)* | Pipeline `TfidfVectorizer` + `LinearSVC` (`clf__C=0.1`) menggunakan teks `menu_name` dan `description` untuk memberikan **saran kategori** (`manual_review_required: true`). | Baseline tervalidasi (`70` produk, `8` kategori); siap untuk Phase 1 |
 | **Rekomendasi Menu Serupa** *(Side Quest)* | Content-based similarity dengan Word TF-IDF dan Character TF-IDF (`cosine_similarity`) pada nama, kategori, dan deskripsi menu. | Eksperimen awal terekspor (belum divalidasi transaksi) |
-| **Generative AI / RAG** | Asisten informasi menu/cabang berbasis LLM. | **TODO** (belum diimplementasikan) |
-| **Layanan API (FastAPI)** | REST API untuk menghubungkan model `.joblib` ke Backend website. | **TODO** (modul inferensi `src/inference/` sudah disiapkan) |
+| **Generative AI / Hybrid RAG** | Asisten informasi menu, cabang, FAQ, dan website berbasis *structured lookup* + *semantic retrieval*. | **Siap eksperimen (Phase 4)** — 14 aset DS & KB tersinkronisasi |
+| **Layanan API (FastAPI)** | REST API untuk menghubungkan model `.joblib` dan layanan RAG ke Backend website. | **TODO (Phase 5)** — kontrak di `docs/api_contract.md` |
 
 ---
 
@@ -52,7 +52,9 @@ ai-engineer/
 ├── data/
 │   ├── README.md
 │   ├── raw/                                  # Lokasi workbook mentah (tidak di-commit ke Git)
-│   └── processed/                            # Dataset bersih & daftar review ambigu
+│   ├── source/                               # Dataset bersih resmi dari DS (d8280cd)
+│   ├── processed/                            # Dataset bersih & daftar review ambigu AE
+│   └── knowledge_base/                       # KB JSON, FAQ bisnis, & Website KB untuk RAG
 │
 ├── notebooks/
 │   ├── README.md
@@ -87,10 +89,13 @@ ai-engineer/
 │   └── README.md                             # Ringkasan & rujukan hasil evaluasi
 │
 ├── docs/
-│   ├── architecture.md
-│   ├── model_documentation.md
+│   ├── AE_IMPLEMENTATION_PLAN.md
+│   ├── DATA_SYNC_REPORT.md
+│   ├── DS_HANDOFF_REPORT.md
 │   ├── api_contract.md
-│   └── integration_guide.md
+│   ├── architecture.md
+│   ├── integration_guide.md
+│   └── model_documentation.md
 │
 └── tests/
     └── test_inference.py                     # Unit test text_cleaner & keberadaan artefak
@@ -100,15 +105,16 @@ ai-engineer/
 
 ## 6. Dataset & Data Sources
 
-Sumber data berasal dari workbook Excel tim Data Science (`Dataset Capstone.csv.xlsx`, tidak di-commit ke repository; lihat [data/README.md](data/README.md)). Ringkasan dari [sheet_profile.csv](artifacts/reports/eda/sheet_profile.csv):
+Dataset operasional resmi telah disinkronkan secara selektif dari branch `Data-Science-Specialist` (commit `d8280cd`) ke [data/source/](data/README.md) dan [data/knowledge_base/](data/README.md). Detail lengkap provenance, SHA-256, dan validasi tersedia di [docs/DATA_SYNC_REPORT.md](docs/DATA_SYNC_REPORT.md) serta [docs/DS_HANDOFF_REPORT.md](docs/DS_HANDOFF_REPORT.md).
 
-| Sheet | Baris | Kolom | Keterangan Penggunaan |
+| Sumber | Baris / Item | Status Verifikasi | Penggunaan Utama |
 |---|---|---|---|
-| `menu` | 183 | 15 | Data utama preprocessing, klasifikasi, dan rekomendasi (`is_best_seller` & `is_available` 100% kosong). |
-| `branches` | 3 | 16 | Pemeriksaan jumlah menu per cabang (`BR001`: 56, `BR002`: 71, `BR003`: 56). |
-| `customer_survey` | 100 | 11 | Analisis deskriptif kebutuhan informasi pelanggan. |
-| `general_information` | 9 | 9 | Dicatat pada audit workbook; belum digunakan untuk pelatihan model. |
-| `usability_results` | 0 | 0 | Kosong pada workbook yang diperiksa. |
+| `data/source/menus_clean.csv` | 183 baris (16 kolom) | `source_checked` | Sumber preprocessing ML & structured lookup menu/harga (`is_best_seller` & `is_available` 100% kosong) |
+| `data/source/branches_clean.csv` | 3 cabang (`BR001`–`BR003`) | `verified_pic` | Structured lookup alamat, kontak, & jam operasional (`BR001`: 56, `BR002`: 71, `BR003`: 56 menu) |
+| `data/source/general_information_clean.csv` | 9 topik | `verified_pic` | Semantic retrieval profil, sejarah, & layanan umum |
+| `data/knowledge_base/` (`json/`, `faq/`, `website/`) | 26 FAQ bisnis, 12 FAQ website, 6 fitur, 6 panduan | `verified_pic` / `code_reviewed` (`draft`) | Sumber pengetahuan eksperimen Hybrid RAG (Phase 4) |
+
+*(Catatan historis: Notebook awal menggunakan workbook Excel melalui Colab; hasil audit Phase 0.4.3D membuktikan `menus_clean.csv` menghasilkan `model_text` dan label yang identik 100% dengan baseline AE.)*
 
 ---
 
@@ -218,27 +224,29 @@ Panduan kolaborasi untuk tim Backend, Frontend, Data Science, dan Kopilogi terse
 
 ## 16. Project Progress
 
-**Selesai (dari notebook progres & restrukturisasi):**
-- [x] Audit workbook Excel & kualitas data (`sheet_profile`, missing values, distribusi cabang)
-- [x] Analisis deskriptif survei pelanggan (`100` responden)
-- [x] Preprocessing menu lintas cabang & isolasi `12` produk ambigu + `11` kategori langka
-- [x] Training, tuning, dan perbandingan `Linear SVM` vs `Multinomial Naive Bayes`
-- [x] Ekspor artefak model `.joblib`, metadata, visualisasi, dan laporan evaluasi
+**Selesai (Phase 0 & Baseline Awal):**
+- [x] Audit workbook Excel, kualitas data, & analisis survei pelanggan (`100` responden)
+- [x] Preprocessing menu lintas cabang & isolasi `12` produk ambigu + `11` kategori langka (`70` produk bersih, `8` kategori)
+- [x] Training, tuning, dan perbandingan `Linear SVM` vs `Multinomial Naive Bayes` serta ekspor artefak `.joblib`
 - [x] Eksperimen awal rekomendasi menu berbasis TF-IDF
 - [x] Restrukturisasi repository & ekstraksi modul inferensi dasar (`src/`)
+- [x] **Phase 0 selesai:** Audit handoff DS, reproduksibilitas dataset (`0` diff), sinkronisasi 14 aset DS (`d8280cd`), & validasi integritas ([DATA_SYNC_REPORT.md](docs/DATA_SYNC_REPORT.md))
 
-**Belum Selesai (TODO):**
-- [ ] Konfirmasi `12` menu ambigu & kategori langka bersama tim Data Science dan Kopilogi
-- [ ] Retraining & finalisasi model setelah dataset diperbarui
-- [ ] Implementasi endpoint FastAPI di `api/`
-- [ ] Integrasi end-to-end dengan Backend & Dashboard Admin Frontend
-- [ ] Evaluasi kelayakan & pengembangan fitur Generative AI / RAG (`04_generative_ai/`)
+**Milestone Berikutnya (lihat [AE_IMPLEMENTATION_PLAN.md](docs/AE_IMPLEMENTATION_PLAN.md)):**
+- [ ] **Phase 1–3:** Validasi artefak ML & penambahan dukungan pembacaan `data/source/menus_clean.csv` (retraining hanya jika `12` menu ambigu / `11` kategori langka dikonfirmasi DS/PIC)
+- [ ] **Phase 4:** Implementasi eksperimen Hybrid RAG berbasis API proprietary (`notebooks/04_generative_ai/`)
+- [ ] **Phase 5:** Implementasi endpoint FastAPI di `api/` & integrasi dengan Backend/Frontend
+- [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging
 
 ---
 
 ## 17. References
 
 - Notebook utama: [notebooks/03_machine_learning/Kopilogi_AI_Engineer_Progress.ipynb](notebooks/03_machine_learning/Kopilogi_AI_Engineer_Progress.ipynb)
+- Panduan Dataset & Sinkronisasi: [data/README.md](data/README.md)
+- Laporan Sinkronisasi Phase 0: [docs/DATA_SYNC_REPORT.md](docs/DATA_SYNC_REPORT.md)
+- Laporan Handoff DS: [docs/DS_HANDOFF_REPORT.md](docs/DS_HANDOFF_REPORT.md)
+- Rencana Implementasi AE: [docs/AE_IMPLEMENTATION_PLAN.md](docs/AE_IMPLEMENTATION_PLAN.md)
 - Dokumentasi Arsitektur: [docs/architecture.md](docs/architecture.md)
 - Dokumentasi Model: [docs/model_documentation.md](docs/model_documentation.md)
 - Kontrak API: [docs/api_contract.md](docs/api_contract.md)

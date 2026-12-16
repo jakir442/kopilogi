@@ -95,48 +95,50 @@ Pertanyaan Pengguna (+ branch_id opsional)
 
 ## F. Roadmap Fase demi Fase (Phase 0 – Phase 6)
 
-### Phase 0: Repository & Data Synchronization
+### Phase 0: Repository & Data Synchronization — **`COMPLETED`**
 - **Tujuan:** Mengamankan perubahan lokal AE dan menyinkronkan aset DS terbaru secara selektif tanpa mengubah branch DS.
-- **Pekerjaan:**
-  1. Amankan/commit perubahan restrukturisasi AE di `Next-Gen-AI-Engineer`.
-  2. Salin secara selektif dari `Data-Science-Specialist` ke `Next-Gen-AI-Engineer`: `menus_clean.csv`, `branches_clean.csv`, `general_information_clean.csv`, dan `knowledge_base/{json,faq,website}/` (jangan menyalin `survey_dummy.csv` atau `Coffee Shop Sales.xlsx` sebagai data operasional).
-  3. Konfirmasikan bersama DS/PIC: (a) `12` menu ambigu & `11` kategori langka, (b) `11` FAQ bisnis yang masih berstatus review, dan (c) sinkronisasi status `verified_pic` cabang.
-- **Dependency:** Akses ke branch `Data-Science-Specialist` & `docs/DS_HANDOFF_REPORT.md`.
-- **Deliverables:** Dataset DS & KB JSON tersedia di `data/` pada branch AE + catatan konfirmasi DS/PIC.
-- **Kriteria Validasi:** Seluruh CSV terbaca bersih dengan `encoding="utf-8-sig"`, tidak ada data dummy/publik tercampur.
+- **Aktivitas Selesai:**
+  - [x] **Repository inspection** (`Phase 0.1–0.2`)
+  - [x] **DS asset inventory** (`Phase 0.3`)
+  - [x] **Dataset comparison & ML reproducibility validation** (`Phase 0.4.3D`: `0` perbedaan `model_text` & label)
+  - [x] **Selective asset synchronization** (`Phase 0.5`: 14 aset DS dari `d8280cd` ke `data/source/` & `data/knowledge_base/`)
+  - [x] **Integrity verification & cross-file data validation** (`Phase 0.6`: 43 checks — 36 PASS, 6 WARNING, 0 FAIL, 1 NOT TESTED; 14/14 SHA-256 cocok)
+  - [x] **Documentation & GitHub synchronization** (`Phase 0.7`: `DATA_SYNC_REPORT.md` & pembaruan dokumentasi AE)
+- **Deliverables:** `data/source/*.csv`, `data/knowledge_base/{json,faq,website}/*`, `docs/DS_HANDOFF_REPORT.md`, `docs/DATA_SYNC_REPORT.md`, `data/README.md`.
+- **Kriteria Validasi:** Seluruh CSV terbaca bersih dengan `encoding="utf-8-sig"`, `14/14` SHA-256 cocok, tidak ada data dummy/publik tercampur.
 
-### Phase 1: Dataset & Preprocessing Validation
-- **Status:** `PARTIAL` / `NEEDS VALIDATION`.
-- **Dependency:** Phase 0 selesai.
-- **Deliverables:** Validasi ulang `data/processed/*.csv` & `src/preprocessing/text_cleaner.py` (update preprocessing hanya jika data baru dari DS disetujui).
+### Phase 1: Dataset & Preprocessing Validation — **`IN PROGRESS` / `PENDING CONFIRMATION`**
+- **Status:** `PARTIAL` / `NEEDS VALIDATION` (`PLANNED` untuk penyesuaian path notebook).
+- **Dependency:** Phase 0 selesai (`COMPLETED`).
+- **Deliverables:** Validasi ulang `data/processed/*.csv`, `src/preprocessing/text_cleaner.py`, serta penambahan dukungan pembacaan `data/source/menus_clean.csv` (`utf-8-sig`) untuk mengatasi temuan legacy path Colab (`ISS-07`).
 - **Kriteria Validasi:** 0 *data leakage* lintas cabang, unit test `text_cleaner` lulus.
 
-### Phase 2: Machine Learning (Baseline & Retraining Bersyarat)
-- **Status:** `PARTIAL` / `NEEDS VALIDATION`.
+### Phase 2: Machine Learning (Baseline & Retraining Bersyarat) — **`PENDING CONFIRMATION`**
+- **Status:** `PARTIAL` / `NEEDS VALIDATION` (baseline dipertahankan tanpa retraining).
 - **Dependency:** Phase 1 selesai.
-- **Deliverables:** Pertahankan `Kopilogi_AI_Engineer_Progress.ipynb` dan artefak baseline; lakukan retraining hanya jika DS/PIC mengonfirmasi perubahan label/kategori.
+- **Deliverables:** Pertahankan `Kopilogi_AI_Engineer_Progress.ipynb` dan artefak baseline; lakukan retraining hanya jika DS/PIC mengonfirmasi `12` menu ambigu & `11` kategori langka (`ISS-05`).
 - **Kriteria Validasi:** Minimal 2 model terlatih (`LinearSVC`, `MultinomialNB` / `LogisticRegression`) dengan `scikit-learn==1.6.1`.
 
-### Phase 3: Model Evaluation & Selection
+### Phase 3: Model Evaluation & Selection — **`PLANNED`**
 - **Status:** `NEEDS VALIDATION`.
 - **Dependency:** Phase 2 selesai.
-- **Deliverables:** Checklist validasi model (Bagian C) terisi lengkap; metrik CV, held-out test, dan confusion matrix terverifikasi.
+- **Deliverables:** Checklist validasi model (Bagian C, termasuk validasi ML inference) terisi lengkap; metrik CV, held-out test, dan confusion matrix terverifikasi.
 - **Kriteria Validasi:** Seluruh 7 poin checklist validasi model lulus.
 
-### Phase 4: Generative AI (Hybrid RAG)
-- **Status:** `TODO`.
-- **Dependency:** Phase 0 selesai (KB JSON & status verifikasi FAQ jelas) + API key proprietary di `.env`.
-- **Deliverables:** `notebooks/04_generative_ai/01_rag_chatbot_experiment.ipynb`, `src/generative_ai/` (structured lookup + semantic retriever + LLM wrapper), dan log uji skenario `RAG-W01`–`RAG-W05` serta pertanyaan lintas cabang (`BR001`–`BR003`).
-- **Kriteria Validasi:** Jawaban cabang tidak tertukar, tidak mengarang harga/stok/best seller, dan tidak memakai FAQ unverified sebagai fakta final.
+### Phase 4: Generative AI (Hybrid RAG) — **`PLANNED`**
+- **Status:** `PLANNED`.
+- **Dependency:** Phase 0 selesai (canonical sources ditetapkan) + API key proprietary di `.env`.
+- **Deliverables:** `notebooks/04_generative_ai/01_rag_chatbot_experiment.ipynb`, `src/generative_ai/` (structured lookup + semantic retriever + LLM wrapper), penanganan isu ingestion JSON (`ISS-01`: `NaN` di `umum.json`, `ISS-02`: deduplikasi 26 FAQ), dan log uji skenario `RAG-W01`–`RAG-W05` serta pertanyaan lintas cabang (`BR001`–`BR003`).
+- **Kriteria Validasi:** Jawaban cabang tidak tertukar, tidak mengarang harga/stok/best seller (`ISS-06`), dan tidak memakai FAQ unverified (`ISS-03`) sebagai fakta final.
 
-### Phase 5: FastAPI & Integration
-- **Status:** `TODO`.
+### Phase 5: FastAPI & Integration — **`PLANNED`**
+- **Status:** `PLANNED`.
 - **Dependency:** Phase 3 (ML tervalidasi) & Phase 4 (Hybrid RAG teruji).
 - **Deliverables:** `api/main.py`, `api/routes/`, `api/schemas/`, `api/services/`, update `requirements.txt` & `docs/api_contract.md`.
 - **Kriteria Validasi:** Endpoint `/health`, `/api/v1/predict-category`, dan `/api/v1/chat` lulus uji `TestClient` dan sesuai kontrak Full-stack.
 
-### Phase 6: Documentation & Final Validation
-- **Status:** `TODO`.
+### Phase 6: Documentation & Final Validation — **`PLANNED`**
+- **Status:** `PLANNED`.
 - **Dependency:** Phase 5 selesai.
 - **Deliverables:** Pembaruan `README.md`, `notebooks/04_generative_ai/README.md`, hasil uji integrasi akhir, dan pemeriksaan keamanan (`.env` tidak ter-commit).
 - **Kriteria Validasi:** Seluruh test lulus, seluruh link valid, tidak ada klaim metrik tanpa bukti.
@@ -145,7 +147,7 @@ Pertanyaan Pengguna (+ branch_id opsional)
 
 ## G. Keputusan yang Masih Menunggu Konfirmasi
 
-1. **Sinkronisasi Phase 0:** Persetujuan untuk menyalin `menus_clean.csv`, `branches_clean.csv`, `general_information_clean.csv`, dan `knowledge_base/{json,faq,website}/` dari `Data-Science-Specialist` ke `Next-Gen-AI-Engineer`.
-2. **Provider LLM Proprietary:** Konfirmasi penggunaan **Google Gemini API** (atau provider lain) untuk modul semantic retrieval / generasi jawaban pada Phase 4.
-3. **Kebijakan Data Ambigu & Kategori Langka:** Apakah sementara menunggu konfirmasi PIC, baseline `8` kategori (`70` produk) tetap dipertahankan tanpa retraining?
-4. **Kebijakan FAQ Unverified:** Konfirmasi bahwa `11` FAQ bisnis yang masih berstatus review pada `faq_implementation_report.md` dikecualikan dari indeks RAG hingga disetujui.
+1. ~~**Sinkronisasi Phase 0:**~~ **`COMPLETED`** — 14 aset DS telah disinkronkan dan tervalidasi di `DATA_SYNC_REPORT.md`.
+2. **Provider LLM Proprietary:** **`PENDING CONFIRMATION`** — Konfirmasi penggunaan **Google Gemini API** (atau provider lain) untuk modul semantic retrieval / generasi jawaban pada Phase 4.
+3. **Kebijakan Data Ambigu & Kategori Langka (`ISS-05`):** **`PENDING CONFIRMATION`** — Konfirmasi DS/PIC; sementara ini baseline `8` kategori (`70` produk) tetap dipertahankan tanpa retraining.
+4. **Kebijakan FAQ Unverified (`ISS-03`):** **`PENDING CONFIRMATION`** — Konfirmasi DS & Full-Stack terkait `11` FAQ berstatus `REVIEW` dan `26/26` FAQ berstatus `draft` sebelum masuk produksi.

@@ -1,0 +1,13 @@
+﻿faq_id,feature_id,question,answer,intent,question_origin,verification_status,publication_status
+WFAQ001,WEB001,Bagaimana cara membuka website Kopilogi?,Kunjungi https://kopilogi-kita.vercel.app/ melalui browser.,navigation,team_authored,code_reviewed,draft
+WFAQ002,WEB001,Apa saja informasi yang tersedia di beranda?,"Beranda menampilkan informasi utama Kopilogi, menu unggulan, dan pilihan cabang.",homepage,team_authored,code_reviewed,draft
+WFAQ003,WEB002,Bagaimana cara membuka halaman FAQ?,Buka halaman FAQ melalui navigasi website atau akses /faq.,faq_navigation,team_authored,code_reviewed,draft
+WFAQ004,WEB002,Bagaimana cara mencari pertanyaan di FAQ?,Masukkan kata kunci pada kolom pencarian FAQ untuk menemukan pertanyaan atau jawaban yang relevan.,faq_search,team_authored,code_reviewed,draft
+WFAQ005,WEB002,Apakah FAQ dapat difilter berdasarkan kategori?,"Ya, pengunjung dapat memilih kategori untuk menampilkan FAQ yang sesuai.",faq_filter,team_authored,code_reviewed,draft
+WFAQ006,WEB003,Bagaimana cara melihat menu Kopilogi Cikuray?,Buka halaman Kopilogi Cikuray di /cabang-1 untuk melihat katalog menu.,menu_navigation,team_authored,code_reviewed,draft
+WFAQ007,WEB004,Bagaimana cara melihat menu Waroeng Kopilogi?,Buka halaman Waroeng Kopilogi di /cabang-2 untuk melihat katalog menu.,menu_navigation,team_authored,code_reviewed,draft
+WFAQ008,WEB005,Bagaimana cara melihat menu Kopilogi Tasik?,Buka halaman Kopilogi Tasik di /cabang-4 untuk melihat katalog menu.,menu_navigation,team_authored,code_reviewed,draft
+WFAQ009,WEB006,Bagaimana cara melihat detail menu?,Pilih salah satu menu pada katalog cabang untuk membuka halaman detail produk.,menu_detail,team_authored,code_reviewed,draft
+WFAQ010,WEB006,Informasi apa yang tersedia pada detail menu?,"Halaman detail menu menampilkan nama produk, harga, deskripsi, dan informasi terkait produk.",menu_detail,team_authored,code_reviewed,draft
+WFAQ011,WEB003,Apakah menu dapat dicari berdasarkan nama?,Halaman katalog cabang menyediakan fitur pencarian menu untuk membantu pengunjung menemukan produk.,menu_search,team_authored,code_reviewed,draft
+WFAQ012,WEB003,Apakah menu dapat difilter berdasarkan kategori?,Halaman katalog cabang menyediakan filter kategori untuk mempermudah pencarian menu.,menu_filter,team_authored,code_reviewed,draft
