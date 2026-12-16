@@ -1,0 +1,15 @@
+# Core data processing & ML dependencies (used in Kopilogi_AI_Engineer_Progress.ipynb)
+pandas
+numpy
+openpyxl
+scikit-learn==1.6.1
+joblib
+
+# Visualization
+matplotlib
+seaborn
+
+# TODO (API phase): Uncomment when implementing FastAPI service in api/
+# fastapi
+# uvicorn
+# pydantic
