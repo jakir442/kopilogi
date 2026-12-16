@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Armchair,
   Bell,
   BookOpen,
@@ -17,9 +18,12 @@ import {
   LayoutDashboard,
   LogOut,
   Menu as MenuIcon,
+  MessageSquare,
   MonitorCog,
   Settings2,
   ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
   Store,
   Users,
   UtensilsCrossed,
@@ -69,6 +73,13 @@ type NavigationItem = {
   href: string;
   tab: ActiveTab;
 };
+
+/**
+ * Viora AI — platform pengelolaan chatbot Kopilogi.
+ * Simpan logo di: /public/logo/viora-ai.png
+ */
+const VIORA_URL = "https://viora-ai-web.vercel.app/";
+const VIORA_LOGO = "/logo/viora-ai.png";
 
 const navigationItems: NavigationItem[] = [
   {
@@ -200,6 +211,212 @@ function DecorativeArch() {
       <div className="absolute right-[88px] top-[18%] h-3 w-3 rounded-full bg-[#667451]/40" />
       <div className="absolute bottom-[21%] right-[195px] h-2 w-2 rounded-full bg-[#765239]/30" />
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Viora AI                                                           */
+/* ------------------------------------------------------------------ */
+
+/** Logo Viora AI dalam bingkai krem dengan cincin olive tipis. */
+function VioraLogo({ size = 40 }: { size?: number }) {
+  return (
+    <span
+      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#C9D1B5] bg-[#FBF8F2] shadow-[0_4px_14px_rgba(102,116,81,0.14)]"
+      style={{ width: size, height: size }}
+    >
+      <Image
+        src={VIORA_LOGO}
+        alt="Logo Viora AI"
+        fill
+        sizes={`${size}px`}
+        className="object-contain p-[14%]"
+      />
+    </span>
+  );
+}
+
+/** Kartu ringkas Viora AI untuk sidebar desktop dan navigasi mobile. */
+function VioraSidebarCard({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <a
+      href={VIORA_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onNavigate}
+      className="group relative block overflow-hidden rounded-2xl border border-[#C9D1B5] bg-gradient-to-br from-[#EEF0E2] to-[#F6F2E8] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A9B58F] hover:shadow-[0_14px_30px_rgba(102,116,81,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#667451]/50"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-t-[56px] border border-[#667451]/20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-5 -top-8 h-20 w-16 rounded-t-[40px] border border-[#667451]/20"
+      />
+
+      <div className="relative flex items-center gap-3">
+        <VioraLogo size={46} />
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-2 font-serif text-base font-semibold text-[#49372A]">
+            Viora AI
+            <span className="rounded-full border border-[#B9C4A0] bg-[#E5E8DA] px-2 py-0.5 font-sans text-[9px] font-semibold leading-none text-[#51603F]">
+              Chatbot
+            </span>
+          </p>
+          <p className="mt-1 text-[11px] leading-4 text-[#7B8566]">
+            Kelola chatbot dan basis pengetahuan Kopilogi.
+          </p>
+        </div>
+      </div>
+
+      <div className="relative mt-3.5 flex items-center justify-between border-t border-[#C9D1B5]/70 pt-3 text-xs font-semibold text-[#51603F]">
+        <span>Buka Viora AI</span>
+        <ArrowUpRight
+          size={16}
+          className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        />
+      </div>
+    </a>
+  );
+}
+
+const VIORA_FEATURES = [
+  {
+    icon: MessageSquare,
+    title: "Jawab pertanyaan pelanggan",
+    description: "Chatbot membalas soal menu, jam buka, dan lokasi kapan saja.",
+  },
+  {
+    icon: BookOpen,
+    title: "Atur basis pengetahuan",
+    description: "Tambah dan perbarui informasi yang menjadi rujukan jawaban.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "Sesuaikan perilaku chatbot",
+    description: "Tentukan gaya bahasa dan batasan topik sesuai karakter Waroeng Kopilogi.",
+  },
+] as const;
+
+/** Banner utama Viora AI di halaman dashboard. */
+function VioraShowcase() {
+  return (
+    <motion.section
+      variants={fadeUp}
+      aria-labelledby="viora-heading"
+      className="relative isolate overflow-hidden rounded-[28px] border border-[#C9D1B5] bg-[#EEF0E2] shadow-[0_16px_40px_rgba(76,90,50,0.08)]"
+    >
+      {/* Latar: lengkung khas heritage dalam nuansa olive */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-br from-[#E6EBD4] via-[#EEF0E2] to-[#F3EBDD]"
+      />
+      <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[46%] overflow-hidden lg:block">
+        <div className="absolute right-[-40px] top-1/2 h-[430px] w-[330px] -translate-y-1/2 rounded-t-[165px] border border-[#667451]/20" />
+        <div className="absolute right-[20px] top-1/2 h-[350px] w-[270px] -translate-y-1/2 rounded-t-[135px] border border-[#667451]/20" />
+        <div className="absolute right-[80px] top-1/2 h-[270px] w-[210px] -translate-y-1/2 rounded-t-[105px] bg-[#667451]/[0.07]" />
+      </div>
+      <div className="absolute bottom-0 left-0 h-1 w-28 bg-[#667451]" />
+
+      <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
+        {/* Kiri: penjelasan dan tautan */}
+        <div className="relative z-10 p-6 sm:p-9 lg:p-11">
+          <div className="flex items-center gap-3.5">
+            <VioraLogo size={56} />
+            <div>
+              <SectionLabel>Asisten AI Kopilogi</SectionLabel>
+              <h2
+                id="viora-heading"
+                className="mt-1 font-serif text-[28px] font-semibold leading-tight tracking-tight text-[#49372A] sm:text-[34px]"
+              >
+                Viora AI
+              </h2>
+            </div>
+          </div>
+
+          <p className="mt-5 max-w-xl text-sm leading-7 text-[#6F7A5A] sm:text-base sm:leading-8">
+            Platform untuk mengelola chatbot Waroeng Kopilogi. Atur cara chatbot menjawab pelanggan
+            dan jaga informasinya tetap akurat, semuanya dari satu tempat.
+          </p>
+
+          <ul className="mt-6 space-y-3.5">
+            {VIORA_FEATURES.map(({ icon: Icon, title, description }) => (
+              <li key={title} className="flex items-start gap-3.5">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C9D1B5] bg-[#FBF8F2] text-[#667451]">
+                  <Icon size={18} strokeWidth={1.7} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#49372A]">{title}</p>
+                  <p className="mt-0.5 text-sm leading-5 text-[#7F8A69]">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a
+              href={VIORA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/cta inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#667451] px-5 py-3 text-sm font-semibold text-[#FBF8F2] shadow-[0_10px_24px_rgba(102,116,81,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#566244] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#667451]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#EEF0E2]"
+            >
+              <Sparkles size={17} />
+              Buka Viora AI
+              <ArrowUpRight
+                size={16}
+                className="transition-transform group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
+              />
+            </a>
+            <span className="inline-flex items-center gap-2 text-xs text-[#8A9474]">
+              <ExternalLink size={14} strokeWidth={1.7} />
+              Terbuka di tab baru
+            </span>
+          </div>
+        </div>
+
+        {/* Kanan: contoh percakapan chatbot */}
+        <div className="relative hidden items-center justify-center p-9 lg:flex">
+          <div className="relative w-full max-w-[350px] rounded-2xl border border-[#DCCAB3] bg-[#FBF8F2] p-4 shadow-[0_18px_44px_rgba(76,53,32,0.12)]">
+            <div className="flex items-center gap-3 border-b border-[#E7DCCB] pb-3">
+              <VioraLogo size={34} />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-[#49372A]">Viora AI</p>
+                <p className="flex items-center gap-1.5 text-[11px] text-[#667451]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#667451]" />
+                  Siap menjawab
+                </p>
+              </div>
+              <span className="text-[10px] text-[#A18A72]">Contoh percakapan</span>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-[#49372A] px-3.5 py-2.5 text-sm text-[#FBF5EB]">
+                Hari ini buka sampai jam berapa?
+              </div>
+              <div className="w-fit max-w-[88%] rounded-2xl rounded-bl-md border border-[#C9D1B5] bg-[#EEF0E2] px-3.5 py-2.5 text-sm leading-5 text-[#4D5A3C]">
+                Waroeng Kopilogi buka sampai pukul 22.00 malam ini. Mau saya bantu pilihkan menu?
+              </div>
+              <div className="flex w-fit items-center gap-1.5 rounded-2xl rounded-bl-md border border-[#E1D6C5] bg-[#F8F2E9] px-3.5 py-3">
+                {[0, 1, 2].map((dot) => (
+                  <motion.span
+                    key={dot}
+                    className="h-1.5 w-1.5 rounded-full bg-[#667451]"
+                    animate={{ opacity: [0.25, 1, 0.25], y: [0, -2, 0] }}
+                    transition={{
+                      duration: 1.2,
+                      repeat: Infinity,
+                      delay: dot * 0.18,
+                      ease: "easeInOut",
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.section>
   );
 }
 
@@ -398,7 +615,7 @@ export function HeritageDashboard({
               onClick={closeMobileMenu}
               className="flex items-center gap-3"
             >
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#49372A]">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f5d7be]">
                 <Image
                   src="/logo/kopilogi-no-bg.png"
                   alt="Logo Kopilogi"
@@ -449,6 +666,14 @@ export function HeritageDashboard({
             {sidebarNavigation}
           </div>
 
+          {/* Viora AI — mobile */}
+          <div className="mt-8">
+            <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#AA9278]">
+              Asisten AI
+            </p>
+            <VioraSidebarCard onNavigate={closeMobileMenu} />
+          </div>
+
           <div className="mt-auto pt-8">
             <div className="rounded-2xl border border-[#DDD0BE] bg-[#F7F1E8] p-4">
               <div className="flex items-center gap-2 text-[#667451]">
@@ -468,7 +693,7 @@ export function HeritageDashboard({
         {/* Sidebar desktop */}
         <aside className="kopilogi-heritage-scroll fixed inset-y-0 left-0 z-40 hidden h-screen w-[280px] flex-col overflow-y-auto border-r border-[#DED3C3] bg-[#FBF8F2] px-5 py-7 lg:flex">
           <Link href="/admin/cabang-2" className="group flex items-center gap-3 px-2">
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#49372A]">
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f5d7be]">
               <Image
                 src="/logo/kopilogi-no-bg.png"
                 alt="Logo Kopilogi"
@@ -513,6 +738,14 @@ export function HeritageDashboard({
                 <NavigationLink key={item.label} item={item} activeTab={activeTab} />
               ))}
             </nav>
+          </div>
+
+          {/* Viora AI — desktop */}
+          <div className="mt-8">
+            <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#AA9278]">
+              Asisten AI
+            </p>
+            <VioraSidebarCard />
           </div>
 
           <div className="mt-auto pt-8">
@@ -581,6 +814,24 @@ export function HeritageDashboard({
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
+              {/* Pintasan Viora AI */}
+              <a
+                href={VIORA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Buka Viora AI di tab baru"
+                className="group/viora flex items-center gap-2.5 rounded-xl border border-[#C9D1B5] bg-[#EEF0E2] py-1.5 pl-1.5 pr-3.5 text-xs font-semibold text-[#51603F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A9B58F] hover:bg-[#E5E8DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#667451]/50"
+              >
+                <VioraLogo size={30} />
+                <span>Viora AI</span>
+                <ArrowUpRight
+                  size={14}
+                  className="text-[#7B8566] transition-transform group-hover/viora:-translate-y-0.5 group-hover/viora:translate-x-0.5"
+                />
+              </a>
+
+              <div className="mx-1 h-8 w-px bg-[#DED3C3]" />
+
               <div className="text-right">
                 <p className="text-sm font-semibold text-[#49372A]">{name}</p>
                 <p className="mt-0.5 max-w-[190px] truncate text-xs text-[#927D67]">{email}</p>
@@ -719,6 +970,16 @@ export function HeritageDashboard({
                       <Users size={16} />
                       Lihat Pelanggan
                     </Link>
+                    <a
+                      href={VIORA_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#A9B58F] bg-[#E5E8DA]/80 px-4 py-3 text-sm font-semibold text-[#51603F] transition-all hover:-translate-y-0.5 hover:bg-[#E5E8DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#667451]/50"
+                    >
+                      <Sparkles size={16} />
+                      Buka Viora AI
+                      <ArrowUpRight size={15} />
+                    </a>
                   </div>
                 </div>
               </motion.section>
@@ -820,6 +1081,9 @@ export function HeritageDashboard({
                   );
                 })}
               </motion.section>
+
+              {/* Viora AI showcase */}
+              <VioraShowcase />
 
               <motion.section variants={fadeUp} className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
                 <div className="relative overflow-hidden rounded-2xl border border-[#DCCAB3] bg-[#EFE3D2] p-6 sm:p-8">
