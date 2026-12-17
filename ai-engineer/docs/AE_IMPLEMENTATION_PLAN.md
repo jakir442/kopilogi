@@ -107,11 +107,11 @@ Pertanyaan Pengguna (+ branch_id opsional)
 - **Deliverables:** `data/source/*.csv`, `data/knowledge_base/{json,faq,website}/*`, `docs/DS_HANDOFF_REPORT.md`, `docs/DATA_SYNC_REPORT.md`, `data/README.md`.
 - **Kriteria Validasi:** Seluruh CSV terbaca bersih dengan `encoding="utf-8-sig"`, `14/14` SHA-256 cocok, tidak ada data dummy/publik tercampur.
 
-### Phase 1: Dataset & Preprocessing Validation — **`IN PROGRESS` / `PENDING CONFIRMATION`**
-- **Status:** `PARTIAL` / `NEEDS VALIDATION` (`PLANNED` untuk penyesuaian path notebook).
+### Phase 1: Dataset & Preprocessing Validation — **`IN PROGRESS (Awaiting Colab Execution)`**
+- **Status:** Implementasi kode, modul `src/preprocessing/menu_pipeline.py`, unit test (`tests/test_preprocessing.py`), serta `01_data_understanding.ipynb` dan `02_data_preprocessing.ipynb` telah selesai dan lolos validasi statis & unit test lokal (`7/7` lulus). Menunggu eksekusi manual di Google Colab.
 - **Dependency:** Phase 0 selesai (`COMPLETED`).
-- **Deliverables:** Validasi ulang `data/processed/*.csv`, `src/preprocessing/text_cleaner.py`, serta penambahan dukungan pembacaan `data/source/menus_clean.csv` (`utf-8-sig`) untuk mengatasi temuan legacy path Colab (`ISS-07`).
-- **Kriteria Validasi:** 0 *data leakage* lintas cabang, unit test `text_cleaner` lulus.
+- **Deliverables:** `notebooks/01_data_understanding/01_data_understanding.ipynb`, `notebooks/02_preprocessing/02_data_preprocessing.ipynb`, `src/preprocessing/menu_pipeline.py`, `tests/test_preprocessing.py`.
+- **Kriteria Validasi:** 0 *data leakage* lintas cabang, `7/7` unit test lulus, eksekusi `Run All` di Google Colab berhasil tanpa error.
 
 ### Phase 2: Machine Learning (Baseline & Retraining Bersyarat) — **`PENDING CONFIRMATION`**
 - **Status:** `PARTIAL` / `NEEDS VALIDATION` (baseline dipertahankan tanpa retraining).

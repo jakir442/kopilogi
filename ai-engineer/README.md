@@ -58,8 +58,12 @@ ai-engineer/
 │
 ├── notebooks/
 │   ├── README.md
-│   ├── 01_data_understanding/README.md       # Panduan tahap audit data & survei
-│   ├── 02_preprocessing/README.md            # Panduan tahap pembersihan & split data
+│   ├── 01_data_understanding/
+│   │   ├── README.md
+│   │   └── 01_data_understanding.ipynb       # EDA & audit kualitas data (Phase 1)
+│   ├── 02_preprocessing/
+│   │   ├── README.md
+│   │   └── 02_data_preprocessing.ipynb       # Preprocessing & reproduksibilitas (Phase 1)
 │   ├── 03_machine_learning/
 │   │   ├── README.md
 │   │   └── Kopilogi_AI_Engineer_Progress.ipynb
@@ -79,7 +83,9 @@ ai-engineer/
 │       └── evaluation/                       # Perbandingan model, classification report, & prediksi (CSV)
 │
 ├── src/
-│   ├── preprocessing/text_cleaner.py         # Normalisasi teks menu yang diekstrak dari notebook
+│   ├── preprocessing/
+│   │   ├── text_cleaner.py                   # Normalisasi key & teks menu (training/inference)
+│   │   └── menu_pipeline.py                  # Pipeline deduplikasi, isolasi ambigu, & filter kelas
 │   └── inference/category_predictor.py       # Wrapper pemuatan model & prediksi saran kategori
 │
 ├── api/
@@ -98,7 +104,8 @@ ai-engineer/
 │   └── model_documentation.md
 │
 └── tests/
-    └── test_inference.py                     # Unit test text_cleaner & keberadaan artefak
+    ├── test_inference.py                     # Unit test text_cleaner & keberadaan artefak
+    └── test_preprocessing.py                 # Unit test normalisasi & reproduksibilitas Phase 1
 ```
 
 ---
