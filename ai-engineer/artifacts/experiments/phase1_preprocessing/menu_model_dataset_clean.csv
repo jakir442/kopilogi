@@ -1,0 +1,71 @@
+menu_name,menu_name_norm,category,description,price_median,branch_ids,branch_count,source_row_count
+Bala bala,bala bala,Opieun,Gorengan berbahan sayuran yang disajikan sebagai camilan.,13500.0,BR002,1,1
+Beef Cheese Fries,beef cheese fries,Bites & Fries,Kentang goreng dengan perpaduan cita rasa daging sapi dan keju. Kentang goreng dengan topping daging sapi dan keju.,25500.0,"BR001, BR003",2,2
+Better Bear,better bear,Mocktail Shaken,Minuman mocktail shaken dengan varian Better Bear. Minuman mocktail dengan racikan rasa khas.,25500.0,"BR001, BR003",2,2
+Bikini Better,bikini better,Mocktail Shaken,Minuman mocktail shaken dengan varian Bikini Better. Minuman mocktail dengan racikan rasa khas.,25500.0,"BR001, BR003",2,2
+Buldak Chicken Fries,buldak chicken fries,Bites & Fries,Kentang goreng dengan perpaduan ayam dan cita rasa pedas khas buldak. Kentang goreng dengan topping ayam dan saus pedas buldak.,26500.0,"BR001, BR003",2,2
+Burger Kopilogi,burger kopilogi,Bites & Fries,Burger khas Kopilogi sebagai pilihan makanan utama atau camilan mengenyangkan. Burger dengan isian dan pelengkap khas Kopilogi.,40500.0,"BR001, BR003",2,2
+Creamy Pasta,creamy pasta,Pasta,Hidangan pasta dengan saus bercita rasa creamy dan tekstur lembut. Pasta dengan saus krim yang lembut.,27500.0,"BR001, BR003",2,2
+Donat waroeng,donat waroeng,Opieun,Donat khas Waroeng Kopilogi sebagai pilihan camilan.,12500.0,BR002,1,1
+Es Kopilogi Butterscotch,es kopilogi butterscotch,Es Kopilogi,Minuman Es Kopilogi dengan cita rasa butterscotch. Minuman Es Kopilogi dengan varian rasa butterscotch.,26500.0,"BR001, BR003",2,2
+Es Kopilogi Choco Brons,es kopilogi choco brons,Es Kopilogi,Minuman Es Kopilogi dengan varian rasa Choco Brons.,24500.0,"BR001, BR003",2,2
+Es Kopilogi Jelly Cafe,es kopilogi jelly cafe,Es Kopilogi,Minuman Es Kopilogi dengan varian Jelly Cafe. Minuman Es Kopilogi dengan tambahan jelly.,24500.0,"BR001, BR003",2,2
+Es Kopilogi Original,es kopilogi original,Es Kopilogi,Minuman es khas Kopilogi dengan varian rasa original. Minuman dingin khas Kopilogi dengan varian original.,22500.0,"BR001, BR003",2,2
+Es Kopilogi Pure 290ml,es kopilogi pure 290ml,Es Kopilogi,Minuman Es Kopilogi varian Pure dalam kemasan berukuran 290 ml. Minuman Es Kopilogi varian Pure dalam kemasan 290 ml.,35500.0,"BR001, BR003",2,2
+Es Kopilogi Tiramisu,es kopilogi tiramisu,Es Kopilogi,Minuman Es Kopilogi dengan cita rasa tiramisu. Minuman Es Kopilogi dengan varian rasa tiramisu.,26500.0,"BR001, BR003",2,2
+Fish N Chips,fish n chips,Bites & Fries,Hidangan ikan dan kentang goreng yang disajikan dalam satu menu. Hidangan ikan goreng dengan kentang goreng.,33500.0,"BR001, BR003",2,2
+Freefrapp Berry Cheese Cake,freefrapp berry cheese cake,Freefrapp,Minuman Freefrapp dengan perpaduan cita rasa berry dan cheesecake. Minuman frappé dengan varian rasa berry cheesecake.,29500.0,"BR001, BR003",2,2
+Freefrapp Black Brons,freefrapp black brons,Freefrapp,Minuman Freefrapp dengan varian rasa Black Brons. Minuman frappé dengan varian Black Brons.,29500.0,"BR001, BR003",2,2
+Freefrapp Candy Gum,freefrapp candy gum,Freefrapp,Minuman Freefrapp dengan varian rasa Candy Gum. Minuman frappé dengan varian rasa Candy Gum.,29500.0,"BR001, BR003",2,2
+Freefrapp Green Tea,freefrapp green tea,Freefrapp,Minuman Freefrapp dengan cita rasa green tea. Minuman frappé dengan rasa green tea.,29500.0,"BR001, BR003",2,2
+Freefrapp Java Chip,freefrapp java chip,Freefrapp,Minuman Freefrapp dengan varian rasa Java Chip. Minuman frappé dengan perpaduan rasa kopi dan cokelat chip.,29500.0,"BR001, BR003",2,2
+Freefrapp Salted Caramel,freefrapp salted caramel,Freefrapp,Minuman Freefrapp dengan perpaduan cita rasa salted caramel. Minuman frappé dengan rasa salted caramel.,29500.0,"BR001, BR003",2,2
+Freefrapp Yugo Berry,freefrapp yugo berry,Freefrapp,Minuman Freefrapp dengan varian rasa Yugo Berry. Minuman frappé dengan varian rasa Yugo Berry.,29500.0,"BR001, BR003",2,2
+Freefrapp Yugo Mango,freefrapp yugo mango,Freefrapp,Minuman Freefrapp dengan varian rasa Yugo Mango. Minuman frappé dengan varian rasa Yugo Mango.,29500.0,"BR001, BR003",2,2
+French Fries,french fries,Bites & Fries,Kentang goreng yang disajikan sebagai camilan atau makanan pendamping. Kentang goreng sebagai camilan pendamping.,19500.0,"BR001, BR003",2,2
+Hot Peanut,hot peanut,Pasta,Hidangan pasta dengan perpaduan cita rasa kacang dan sensasi pedas. Pasta dengan saus kacang bercita rasa pedas.,23500.0,"BR001, BR003",2,2
+Indomie goreng caksu,indomie goreng caksu,Indomie Series,Indomie goreng dengan varian Caksu.,15500.0,BR002,1,1
+Indomie goreng jumbo matah,indomie goreng jumbo matah,Indomie Series,Indomie goreng porsi jumbo dengan cita rasa sambal matah.,18500.0,BR002,1,1
+Indomie goreng jumbo salted egg,indomie goreng jumbo salted egg,Indomie Series,Indomie goreng porsi jumbo dengan cita rasa telur asin.,22500.0,BR002,1,1
+Indomie kuah susu,indomie kuah susu,Indomie Series,Indomie berkuah dengan perpaduan cita rasa susu.,16500.0,BR002,1,1
+Indomie ori,indomie ori,Indomie Series,Mi instan Indomie dengan penyajian original.,12500.0,BR002,1,1
+Indomie Wijen,indomie wijen,Indomie Series,Indomie dengan varian cita rasa wijen.,19500.0,BR002,1,1
+Kentang Bumbu,kentang bumbu,Opieun,Kentang olahan dengan tambahan bumbu sebagai camilan.,16500.0,BR002,1,1
+Kopilogi Hotdog,kopilogi hotdog,Bites & Fries,Menu hotdog khas Kopilogi sebagai pilihan makanan ringan. Roti hotdog dengan isian sosis dan pelengkap.,24500.0,"BR001, BR003",2,2
+Korean Buttery Pasta,korean buttery pasta,Pasta,Hidangan pasta dengan perpaduan cita rasa khas Korea dan buttery. Pasta dengan perpaduan rasa butter dan bumbu Korea.,26500.0,"BR001, BR003",2,2
+Love Berry Much,love berry much,Mocktail Shaken,Minuman mocktail shaken dengan varian rasa Love Berry Much. Minuman mocktail dengan varian rasa berry.,28500.0,"BR001, BR003",2,2
+Mala Chicken Pasta,mala chicken pasta,Pasta,Hidangan pasta dengan perpaduan cita rasa mala dan ayam. Pasta dengan ayam dan bumbu mala bercita rasa pedas.,26500.0,"BR001, BR003",2,2
+Matah Pasta,matah pasta,Pasta,Hidangan pasta dengan cita rasa khas sambal matah. Pasta dengan perpaduan bumbu sambal matah.,26500.0,"BR001, BR003",2,2
+Mie tek-tek,mie tek tek,Indomie Series,Hidangan mi dengan gaya penyajian khas mie tek-tek.,19500.0,BR002,1,1
+Nasi ayam goreng mentega,nasi ayam goreng mentega,Nasi,Hidangan nasi dengan lauk ayam goreng bercita rasa mentega.,20500.0,BR002,1,1
+Nasi ayam mini krispi,nasi ayam mini krispi,Nasi,Hidangan nasi dengan lauk ayam mini bertekstur renyah.,20500.0,BR002,1,1
+Nasi ayam serundeng,nasi ayam serundeng,Nasi,Hidangan nasi yang disajikan dengan ayam dan serundeng.,25500.0,BR002,1,1
+Nasi cumi pedas,nasi cumi pedas,Nasi,Hidangan nasi dengan lauk cumi bercita rasa pedas.,25500.0,BR002,1,1
+Nasi goreng cikur,nasi goreng cikur,Nasi,Nasi goreng dengan cita rasa khas cikur.,20500.0,BR002,1,1
+Nasi goreng ijo,nasi goreng ijo,Nasi,Nasi goreng dengan varian cita rasa khas ijo.,20500.0,BR002,1,1
+Nasi goreng jadool,nasi goreng jadool,Nasi,Nasi goreng dengan varian khas Jadool.,22500.0,BR002,1,1
+Nasi kremes ayam Paha,nasi kremes ayam paha,Nasi,Nasi kremes yang disajikan dengan lauk ayam bagian paha.,24500.0,BR002,1,1
+Nasi kremes sambal cumi,nasi kremes sambal cumi,Nasi,Hidangan nasi kremes dengan tambahan sambal cumi.,25500.0,BR002,1,1
+Nasi kremes telur brekele,nasi kremes telur brekele,Nasi,Hidangan nasi kremes yang disajikan dengan telur brekele.,13500.0,BR002,1,1
+Nasi Kremes telur brekele Ayam Mini,nasi kremes telur brekele ayam mini,Nasi,Nasi kremes dengan telur brekele dan tambahan ayam mini.,18500.0,BR002,1,1
+Nasi Kremes telur brekele Tempe Orek,nasi kremes telur brekele tempe orek,Nasi,Nasi kremes dengan telur brekele dan tambahan tempe orek.,15500.0,BR002,1,1
+Nasi Kremes telur brekele Tongkol,nasi kremes telur brekele tongkol,Nasi,Nasi kremes dengan telur brekele dan tambahan ikan tongkol.,16500.0,BR002,1,1
+Nasi kuning abon,nasi kuning abon,Nasi,Nasi kuning yang disajikan dengan tambahan abon.,14500.0,BR002,1,1
+Nasi kuning tongkol,nasi kuning tongkol,Nasi,Nasi kuning yang disajikan dengan lauk ikan tongkol.,13500.0,BR002,1,1
+Nasi telur,nasi telur,Nasi,Hidangan nasi dengan tambahan telur sebagai lauk utama.,13500.0,BR002,1,1
+Nasi tutug oncom Ayam,nasi tutug oncom ayam,Nasi,Nasi tutug oncom yang disajikan dengan lauk ayam.,23500.0,BR002,1,1
+Nasi tutug oncom Telur,nasi tutug oncom telur,Nasi,Nasi tutug oncom yang disajikan dengan tambahan telur.,15500.0,BR002,1,1
+Oriental Pasta,oriental pasta,Pasta,Hidangan pasta dengan perpaduan cita rasa oriental. Pasta dengan bumbu bercita rasa oriental.,26500.0,"BR001, BR003",2,2
+Risoles,risoles,Bites & Fries,Camilan gurih berupa risoles yang cocok disajikan sebagai makanan pendamping. Camilan risoles dalam ukuran sajian bites.,19500.0,"BR001, BR003",2,2
+"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",roti kukus 1 rasa coklat blueberry keju sarikaya,Opieun,"Roti kukus dengan satu pilihan rasa, yaitu cokelat, blueberry, keju, atau sarikaya.",11500.0,BR002,1,1
+"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",roti kukus 2 rasa coklat blueberry keju sarikaya,Opieun,"Roti kukus dengan kombinasi dua pilihan rasa, yaitu cokelat, blueberry, keju, atau sarikaya.",13500.0,BR002,1,1
+Roti selimut (egg-beef),roti selimut egg beef,Opieun,Roti dengan perpaduan telur dan daging sapi.,18500.0,BR002,1,1
+Shaken Lemonade Black Tea,shaken lemonade black tea,Mocktail Shaken,Minuman lemonade dengan perpaduan black tea. Minuman teh hitam dengan lemonade yang dikocok.,18500.0,"BR001, BR003",2,2
+Shaken Lemonade Peach Tea,shaken lemonade peach tea,Mocktail Shaken,Minuman lemonade dengan perpaduan cita rasa peach dan teh. Minuman teh persik dengan lemonade yang dikocok.,19500.0,"BR001, BR003",2,2
+Shaken Mango Dragon,shaken mango dragon,Mocktail Shaken,Minuman shaken dengan varian rasa Mango Dragon. Minuman shaken dengan varian rasa mangga dan dragon.,26500.0,"BR001, BR003",2,2
+Siomay bumbu kacang,siomay bumbu kacang,Opieun,Siomay yang disajikan dengan bumbu kacang.,12500.0,BR002,1,1
+Siomay dimsum,siomay dimsum,Opieun,Camilan siomay dengan gaya penyajian dimsum.,11500.0,BR002,1,1
+Sosis solo,sosis solo,Opieun,Camilan khas berupa sosis solo dengan isian dan kulit pembungkus.,18500.0,BR002,1,1
+Tape aroma,tape aroma,Opieun,Camilan berbahan tape dengan penyajian khas tape aroma.,12500.0,BR002,1,1
+Toast kaya,toast kaya,Opieun,Roti panggang dengan selai kaya sebagai pelengkap.,12500.0,BR002,1,1
+Truffle Mushroom Fries,truffle mushroom fries,Bites & Fries,Kentang goreng dengan perpaduan cita rasa truffle dan jamur. Kentang goreng dengan perpaduan rasa truffle dan jamur.,23500.0,"BR001, BR003",2,2

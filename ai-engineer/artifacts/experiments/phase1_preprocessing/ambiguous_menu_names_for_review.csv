@@ -1,0 +1,13 @@
+menu_name_norm,menu_names,reason,categories,branches,row_count
+koplog greentea,KOPLOG GREENTEA,Nama menu memiliki lebih dari satu kategori,Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR002,2
+koplog hitam,KOPLOG HITAM,Nama menu memiliki lebih dari satu kategori,Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR002,2
+koplog lemon,KOPLOG LEMON,Nama menu memiliki lebih dari satu kategori,Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR002,2
+koplog susu,KOPLOG SUSU,Nama menu memiliki lebih dari satu kategori,Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR002,2
+koplog susu butter,KOPLOG SUSU BUTTER,Nama menu memiliki lebih dari satu kategori,Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR002,2
+koplog susu jelly,KOPLOG SUSU JELLY,Nama menu memiliki lebih dari satu kategori,Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR002,2
+koplog susu telor,KOPLOG SUSU TELOR,Nama menu memiliki lebih dari satu kategori,Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR002,2
+manual brew,MANUAL BREW | Manual Brew,Nama menu memiliki lebih dari satu kategori,Base Espresso | Minuman (Koplog) | Ngopay (Ngopi bari mayan),BR001 | BR002 | BR003,4
+pangsit seblak,Pangsit Seblak | Pangsit seblak,Nama menu memiliki lebih dari satu kategori,Bites & Fries | Opieun,BR001 | BR002 | BR003,3
+pisang goreng,Pisang Goreng | Pisang goreng,Nama menu memiliki lebih dari satu kategori,Opieun | Sweet Treats,BR001 | BR002 | BR003,3
+tahu cabe garam,Tahu Cabe Garam,Nama menu memiliki lebih dari satu kategori,Bites & Fries | Opieun,BR001 | BR002 | BR003,3
+ubi goreng,Ubi Goreng | Ubi goreng,Nama menu memiliki lebih dari satu kategori,Opieun | Sweet Treats,BR001 | BR002 | BR003,3

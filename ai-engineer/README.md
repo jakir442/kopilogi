@@ -66,6 +66,8 @@ ai-engineer/
 │   │   └── 02_data_preprocessing.ipynb       # Preprocessing & reproduksibilitas (Phase 1)
 │   ├── 03_machine_learning/
 │   │   ├── README.md
+│   │   ├── 03_menu_classification.ipynb      # Validasi klasifikasi & artefak (Phase 2)
+│   │   ├── 04_menu_recommendation.ipynb      # Rekomendasi branch-aware (Phase 2)
 │   │   └── Kopilogi_AI_Engineer_Progress.ipynb
 │   └── 04_generative_ai/README.md          # Placeholder & rencana GenAI/RAG (TODO)
 │
@@ -86,7 +88,9 @@ ai-engineer/
 │   ├── preprocessing/
 │   │   ├── text_cleaner.py                   # Normalisasi key & teks menu (training/inference)
 │   │   └── menu_pipeline.py                  # Pipeline deduplikasi, isolasi ambigu, & filter kelas
-│   └── inference/category_predictor.py       # Wrapper pemuatan model & prediksi saran kategori
+│   └── inference/
+│       ├── category_predictor.py             # Wrapper prediksi saran kategori
+│       └── menu_recommender.py               # Rekomendasi menu branch-aware (Phase 2)
 │
 ├── api/
 │   └── README.md                             # Rencana struktur FastAPI (TODO)
@@ -104,8 +108,9 @@ ai-engineer/
 │   └── model_documentation.md
 │
 └── tests/
-    ├── test_inference.py                     # Unit test text_cleaner & keberadaan artefak
-    └── test_preprocessing.py                 # Unit test normalisasi & reproduksibilitas Phase 1
+    ├── test_inference.py                     # Unit test text_cleaner, artefak, & predictor
+    ├── test_preprocessing.py                 # Unit test normalisasi & reproduksibilitas Phase 1
+    └── test_recommendation.py                # Unit test menu recommender branch-aware Phase 2
 ```
 
 ---

@@ -113,11 +113,11 @@ Pertanyaan Pengguna (+ branch_id opsional)
 - **Deliverables:** `notebooks/01_data_understanding/01_data_understanding.ipynb`, `notebooks/02_preprocessing/02_data_preprocessing.ipynb`, `src/preprocessing/menu_pipeline.py`, `tests/test_preprocessing.py`.
 - **Kriteria Validasi:** 0 *data leakage* lintas cabang, `7/7` unit test lulus, eksekusi `Run All` di Google Colab berhasil tanpa error.
 
-### Phase 2: Machine Learning (Baseline & Retraining Bersyarat) — **`PENDING CONFIRMATION`**
-- **Status:** `PARTIAL` / `NEEDS VALIDATION` (baseline dipertahankan tanpa retraining).
+### Phase 2: Machine Learning (Baseline & Validasi Teknis) — **`IN PROGRESS (Awaiting Colab Execution)`**
+- **Status:** `03_menu_classification.ipynb`, `04_menu_recommendation.ipynb`, penyempurnaan `src/inference/category_predictor.py`, modul `src/inference/menu_recommender.py`, dan unit test (`13/13` lulus) telah selesai. Menunggu eksekusi manual di Google Colab; retraining tidak dilakukan sebelum ada konfirmasi DS/PIC (`ISS-05`).
 - **Dependency:** Phase 1 selesai.
-- **Deliverables:** Pertahankan `Kopilogi_AI_Engineer_Progress.ipynb` dan artefak baseline; lakukan retraining hanya jika DS/PIC mengonfirmasi `12` menu ambigu & `11` kategori langka (`ISS-05`).
-- **Kriteria Validasi:** Minimal 2 model terlatih (`LinearSVC`, `MultinomialNB` / `LogisticRegression`) dengan `scikit-learn==1.6.1`.
+- **Deliverables:** `notebooks/03_machine_learning/03_menu_classification.ipynb`, `notebooks/03_machine_learning/04_menu_recommendation.ipynb`, `src/inference/menu_recommender.py`, `tests/test_recommendation.py`.
+- **Kriteria Validasi:** Minimal 2 model terlatih (`LinearSVC`, `MultinomialNB`) dengan `scikit-learn==1.6.1`, `13/13` unit test lulus, dan `Run All` Colab berhasil.
 
 ### Phase 3: Model Evaluation & Selection — **`PLANNED`**
 - **Status:** `NEEDS VALIDATION`.
