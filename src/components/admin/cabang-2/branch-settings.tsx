@@ -18,6 +18,7 @@ import {
   Navigation,
   ExternalLink,
 } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 export type BranchPartnership = {
   name: string;
@@ -577,9 +578,9 @@ export function HeritageBranchSettings({ initialData, onSave }: HeritageBranchSe
             <button
               type="submit"
               disabled={saving || !onSave}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#49372A] px-5 py-3 text-sm font-semibold text-[#FFF8EE] shadow-[0_8px_18px_rgba(73,55,42,0.14)] transition hover:bg-[#604836] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-w-[12.5rem] items-center justify-center gap-2 rounded-xl bg-[#49372A] px-5 py-3 text-sm font-semibold text-[#FFF8EE] shadow-[0_8px_18px_rgba(73,55,42,0.14)] transition hover:bg-[#604836] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Save className="h-4 w-4" />
+              {saving ? <Spinner className="h-4 w-4" /> : <Save className="h-4 w-4" />}
               {saving ? "Menyimpan..." : "Simpan Perubahan"}
             </button>
           </div>

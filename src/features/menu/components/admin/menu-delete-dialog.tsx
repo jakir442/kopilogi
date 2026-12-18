@@ -1,7 +1,7 @@
-
 "use client";
 
 import { Loader2, Trash2, X } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -20,13 +20,7 @@ type Props = {
   onSuccess: () => void;
 };
 
-export function MenuDeleteDialog({
-  open,
-  onOpenChange,
-  menu,
-  branchId,
-  onSuccess,
-}: Props) {
+export function MenuDeleteDialog({ open, onOpenChange, menu, branchId, onSuccess }: Props) {
   const [loading, setLoading] = useState(false);
 
   if (!open || !menu) return null;
@@ -36,6 +30,8 @@ export function MenuDeleteDialog({
       toast.error("Menu tidak ditemukan.");
       return;
     }
+
+    if (loading) return;
 
     setLoading(true);
 
@@ -88,8 +84,8 @@ export function MenuDeleteDialog({
 
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Apakah kamu yakin ingin menghapus menu{" "}
-          <span className="font-medium text-foreground">{menu.name}</span>?
-          Tindakan ini tidak dapat dibatalkan.
+          <span className="font-medium text-foreground">{menu.name}</span>? Tindakan ini tidak dapat
+          dibatalkan.
         </p>
 
         <div className="mt-6 flex justify-end gap-2">
@@ -105,11 +101,12 @@ export function MenuDeleteDialog({
           <button
             type="button"
             disabled={loading}
+            aria-busy={loading || undefined}
             onClick={handleDelete}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-destructive px-4 text-sm font-medium text-destructive-foreground hover:opacity-90 disabled:opacity-50"
+            className="inline-flex h-10 min-w-36 items-center justify-center gap-2 rounded-lg bg-destructive px-4 text-sm font-medium text-destructive-foreground hover:opacity-90 disabled:opacity-50"
           >
             {loading && <Loader2 className="size-4 animate-spin" />}
-            Hapus Menu
+            {loading ? "Menghapus..." : "Hapus Menu"}
           </button>
         </div>
       </div>

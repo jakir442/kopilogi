@@ -18,6 +18,7 @@ import {
   Navigation,
   ExternalLink,
 } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 export type BranchPartnership = {
   name: string;
@@ -579,9 +580,9 @@ export function CozyBranchSettings({ initialData, onSave }: CozyBranchSettingsPr
             <button
               type="submit"
               disabled={saving || !onSave}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-w-[12.5rem] items-center justify-center gap-2 rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Save className="h-4 w-4" />
+              {saving ? <Spinner className="h-4 w-4" /> : <Save className="h-4 w-4" />}
               {saving ? "Menyimpan..." : "Simpan Perubahan"}
             </button>
           </div>
