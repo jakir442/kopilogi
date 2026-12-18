@@ -119,11 +119,11 @@ Pertanyaan Pengguna (+ branch_id opsional)
 - **Deliverables:** `notebooks/03_machine_learning/03_menu_classification.ipynb`, `notebooks/03_machine_learning/04_menu_recommendation.ipynb`, `src/inference/menu_recommender.py`, `tests/test_recommendation.py`.
 - **Kriteria Validasi:** Minimal 2 model terlatih (`LinearSVC`, `MultinomialNB`) dengan `scikit-learn==1.6.1`, `13/13` unit test lulus, dan `Run All` Colab berhasil.
 
-### Phase 3: Model Evaluation & Selection — **`PLANNED`**
-- **Status:** `NEEDS VALIDATION`.
+### Phase 3: Model Evaluation & Selection (incl. Phase 3.8 Refinement) — **`COMPLETED (Manual Relevance Review Pending)`**
+- **Status:** `05_model_evaluation_selection.ipynb` & `04_menu_recommendation.ipynb` telah dieksekusi *end-to-end* pada `.venv` (`scikit-learn==1.6.1`). Klasifikasi `LinearSVC` tervalidasi (`CV Macro F1 = 0.9579`, `Test Accuracy = 0.8571`). Pada Phase 3.8, `MenuRecommender` diperbaiki dengan pemetaan turunan `Opieun` → `snack` (`M103`–`M117`) dan diuji pada seluruh `183` menu di `3` cabang (`Refined Word TF-IDF top_k=3`, `cross_food_drink_rate = 0.0000`). Artefak tersimpan di `artifacts/experiments/phase_3/` dan `artifacts/experiments/phase_3_8/`.
 - **Dependency:** Phase 2 selesai.
-- **Deliverables:** Checklist validasi model (Bagian C, termasuk validasi ML inference) terisi lengkap; metrik CV, held-out test, dan confusion matrix terverifikasi.
-- **Kriteria Validasi:** Seluruh 7 poin checklist validasi model lulus.
+- **Deliverables:** `05_model_evaluation_selection.ipynb`, `04_menu_recommendation.ipynb`, `docs/phase_3_model_evaluation.md`, `artifacts/experiments/phase_3/`, `artifacts/experiments/phase_3_8/`.
+- **Kriteria Validasi:** `17/17` unit test lulus; `manual_relevance_review.csv` & `1,004` pasangan di `new_pairs_for_review.csv` menunggu review manusia.
 
 ### Phase 4: Generative AI (Hybrid RAG) — **`PLANNED`**
 - **Status:** `PLANNED`.

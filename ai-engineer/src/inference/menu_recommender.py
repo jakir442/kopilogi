@@ -1,10 +1,9 @@
-"""Content-based menu recommendation service with branch-aware filtering."""
+"""Content-based menu recommendation service with branch-aware and product-type filtering."""
 
 from __future__ import annotations
 
 import csv
 import math
-import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -13,6 +12,48 @@ from src.preprocessing.text_cleaner import clean_menu_text, normalize_key
 
 AE_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE_MENU_PATH = AE_ROOT / "data/source/menus_clean.csv"
+
+# Derived product-type mapping for recommendation filtering without modifying source CSVs.
+# Fixes M103-M117 (Opieun) mislabeled as 'beverage' in raw category_group.
+CATEGORY_TO_PRODUCT_TYPE: dict[str, str] = {
+    "Base Espresso": "beverage",
+    "Bottled Coffee": "beverage",
+    "Es Kopilogi": "beverage",
+    "Freefrapp": "beverage",
+    "Kopipora": "beverage",
+    "Minuman (Koplog)": "beverage",
+    "Minuman (Limun)": "beverage",
+    "Minuman (Non Kopi)": "beverage",
+    "Minuman (Teh)": "beverage",
+    "Mocktail Shaken": "beverage",
+    "Ngopay (Ngopi bari mayan)": "beverage",
+    "Non/Coffee & Tonic": "beverage",
+    "Indomie Series": "food",
+    "Nasi": "food",
+    "Pasta": "food",
+    "Wings Platter": "food",
+    "Bites & Fries": "snack",
+    "Opieun": "snack",
+    "Sweet Treats": "dessert",
+    "Ngopay (Paket)": "package",
+}
+
+COMPATIBLE_PRODUCT_TYPES: dict[str, set[str]] = {
+    "beverage": {"beverage"},
+    "food": {"food", "snack"},
+    "snack": {"snack", "dessert", "food"},
+    "dessert": {"dessert", "snack"},
+    "package": {"package"},
+}
+
+
+def derive_product_type(category: str, raw_category_group: str = "") -> str:
+    """Derive canonical product_type from menu category without altering source data."""
+    cat_clean = (category or "").strip()
+    if cat_clean in CATEGORY_TO_PRODUCT_TYPE:
+        return CATEGORY_TO_PRODUCT_TYPE[cat_clean]
+    grp = (raw_category_group or "").strip().lower()
+    return grp if grp in COMPATIBLE_PRODUCT_TYPES else "unknown"
 
 
 def _tokenize_word_ngrams(text: str) -> list[str]:
@@ -90,6 +131,8 @@ class MenuRecommender:
             if not name_norm:
                 continue
             category = (row.get("category") or "").strip()
+            raw_group = (row.get("category_group") or "").strip()
+            product_type = derive_product_type(category, raw_group)
             description = (row.get("description") or "").strip()
             raw_price = (row.get("price") or "").strip()
             price = float(raw_price) if raw_price else None
@@ -104,6 +147,8 @@ class MenuRecommender:
                     "menu_name": name,
                     "menu_name_norm": name_norm,
                     "category": category,
+                    "raw_category_group": raw_group,
+                    "product_type": product_type,
                     "description": description,
                     "price": price,
                     "currency": (row.get("currency") or "IDR").strip(),
@@ -143,8 +188,9 @@ class MenuRecommender:
         branch_id: str | None = None,
         method: str = "word",
         top_k: int = 5,
+        refined: bool = False,
     ) -> list[dict[str, Any]]:
-        """Return Top-K similar menus with disambiguation, branch filtering, and deterministic ordering."""
+        """Return Top-K similar menus with disambiguation, branch filtering, and optional product-type compatibility."""
         if not isinstance(top_k, int) or top_k < 1:
             raise ValueError("top_k harus berupa bilangan bulat >= 1.")
         if method not in self._vectors:
@@ -170,6 +216,7 @@ class MenuRecommender:
         query_idx = self.catalog.index(query_item)
         vectors = self._vectors[method]
         query_vec = vectors[query_idx]
+        allowed_types = COMPATIBLE_PRODUCT_TYPES.get(query_item["product_type"])
 
         scored: list[tuple[float, str, str, dict[str, Any]]] = []
         seen_names: set[str] = set()
@@ -180,6 +227,9 @@ class MenuRecommender:
                 continue
             if branch_id and cand["branch_id"] != branch_id:
                 continue
+            if refined and allowed_types is not None and cand["product_type"] not in allowed_types:
+                continue
+
             dedup_key = f"{cand['branch_id']}::{cand['menu_name_norm']}" if not branch_id else cand["menu_name_norm"]
             if dedup_key in seen_names:
                 continue
@@ -200,11 +250,14 @@ class MenuRecommender:
                     "branch_id": cand["branch_id"],
                     "menu_name": cand["menu_name"],
                     "category": cand["category"],
+                    "raw_category_group": cand["raw_category_group"],
+                    "product_type": cand["product_type"],
                     "price": cand["price"],
                     "currency": cand["currency"],
                     "availability_status": cand["availability_status"],
                     "similarity_score": sim_score,
                     "method": method,
+                    "mode": "refined" if refined else "baseline",
                     "fallback_note": (
                         "Kemiripan leksikal nol; hasil bersifat fallback urutan katalog."
                         if sim_score == 0.0

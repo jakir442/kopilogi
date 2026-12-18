@@ -3,6 +3,8 @@
 [![Open In Colab (Classification)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jakir442/kopilogi/blob/Next-Gen-AI-Engineer/ai-engineer/notebooks/03_machine_learning/03_menu_classification.ipynb)
 [![Open In Colab (Recommendation)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jakir442/kopilogi/blob/Next-Gen-AI-Engineer/ai-engineer/notebooks/03_machine_learning/04_menu_recommendation.ipynb)
 
+[![Open In Colab (Evaluation)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jakir442/kopilogi/blob/Next-Gen-AI-Engineer/ai-engineer/notebooks/03_machine_learning/05_model_evaluation_selection.ipynb)
+
 ## 1. Tujuan Notebook
 Memvalidasi secara teknis dan *reproducible* model klasifikasi kategori menu (Main Quest: `LinearSVC` vs `MultinomialNB` + `DummyClassifier`) serta menyempurnakan sistem rekomendasi menu berbasis konten (*branch-aware*) menggunakan modul produksi `src/inference/`.
 
@@ -11,7 +13,8 @@ Memvalidasi secara teknis dan *reproducible* model klasifikasi kategori menu (Ma
 | Notebook | Status | Tujuan | Output |
 |---|---|---|---|
 | [03_menu_classification.ipynb](03_menu_classification.ipynb) | **Phase 2 (Awaiting Colab)** | Reproduksi `LinearSVC` vs `MultinomialNB`, *leakage check*, validasi `.joblib`, & simulasi `MenuCategoryPredictor` | Laporan validasi di notebook & grafik distribusi/confusion matrix |
-| [04_menu_recommendation.ipynb](04_menu_recommendation.ipynb) | **Phase 2 (Awaiting Colab)** | Content-based recommendation (*branch-aware*, Word vs Char TF-IDF) & validasi `MenuRecommender` | Top-K rekomendasi per cabang & perbandingan skor kemiripan |
+| [04_menu_recommendation.ipynb](04_menu_recommendation.ipynb) | **Phase 2 & 3.8 (Executed)** | Content-based recommendation (*branch-aware* & *product-type refined*) + validasi `MenuRecommender` | Top-K rekomendasi per cabang & perbandingan Baseline vs Refined |
+| [05_model_evaluation_selection.ipynb](05_model_evaluation_selection.ipynb) | **Phase 3 & 3.8 (Executed)** | Evaluasi formal, *error analysis*, *robustness*, evaluasi 3 cabang (`183` menu), & pemilihan model | Artefak di `artifacts/experiments/phase_3/` & `phase_3_8/` |
 | [Kopilogi_AI_Engineer_Progress.ipynb](Kopilogi_AI_Engineer_Progress.ipynb) | **Baseline Historis** | Notebook end-to-end awal yang menghasilkan artefak `.joblib` & laporan evaluasi historis | Tersimpan di `artifacts/` (tetap dipertahankan) |
 
 ## 3. Input yang Dibutuhkan

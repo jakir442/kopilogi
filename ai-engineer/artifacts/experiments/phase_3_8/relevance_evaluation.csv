@@ -1,0 +1,9 @@
+mode,method,k,label_coverage_183,labeled_positions_183,total_positions_183,complete_queries_of_20,excluded_queries_of_20,precision_at_3,strict_precision_at_3,mean_relevance_score,pooled_ndcg_at_3,status,precision_at_5,strict_precision_at_5,pooled_ndcg_at_5
+baseline,word,3,0.102,56,549,18,2,0.9444,0.4074,1.3519,0.9481,EVALUATED_ON_20_QUERY_SUBSET,,,
+baseline,word,5,0.0995,91,915,15,5,,,1.0933,,EVALUATED_ON_20_QUERY_SUBSET,0.8,0.2933,0.9541
+baseline,char,3,0.0984,54,549,16,4,0.8958,0.375,1.2708,0.8768,EVALUATED_ON_20_QUERY_SUBSET,,,
+baseline,char,5,0.0984,90,915,15,5,,,1.04,,EVALUATED_ON_20_QUERY_SUBSET,0.76,0.28,0.925
+refined,word,3,0.0954,52,545,18,2,0.9444,0.4259,1.3704,0.9303,EVALUATED_ON_20_QUERY_SUBSET,,,
+refined,word,5,0.0849,77,907,11,9,,,1.2,,EVALUATED_ON_20_QUERY_SUBSET,0.8545,0.3455,0.961
+refined,char,3,0.0917,50,545,16,4,0.9167,0.3958,1.3125,0.8695,EVALUATED_ON_20_QUERY_SUBSET,,,
+refined,char,5,0.086,78,907,12,8,,,1.1167,,EVALUATED_ON_20_QUERY_SUBSET,0.8,0.3167,0.9135

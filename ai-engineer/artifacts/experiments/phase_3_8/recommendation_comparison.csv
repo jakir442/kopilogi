@@ -1,0 +1,9 @@
+mode,method,top_k,total_query,total_recommendation,valid_result_rate,empty_result_rate,catalog_coverage,duplicate_rate,self_recommendation_rate,branch_violation_rate,cross_food_drink_rate,zero_similarity_rate,insufficient_candidate_rate,sim_min,sim_median,sim_max
+baseline,word,3,183,549,1.0,0.0,0.9016,0.0,0.0,0.0,0.0146,0.0,0.0,0.0343,0.3315,0.8181
+baseline,word,5,183,915,1.0,0.0,0.9508,0.0,0.0,0.0,0.0273,0.0,0.0,0.0208,0.2711,0.8181
+baseline,char,3,183,549,1.0,0.0,0.8798,0.0,0.0,0.0,0.0237,0.0,0.0,0.1203,0.4582,0.9296
+baseline,char,5,183,915,1.0,0.0,0.9399,0.0,0.0,0.0,0.0448,0.0,0.0,0.0933,0.4091,0.9296
+refined,word,3,183,545,1.0,0.0,0.8907,0.0,0.0,0.0,0.0,0.0,0.0109,0.018,0.3328,0.8181
+refined,word,5,183,907,1.0,0.0,0.9508,0.0,0.0,0.0,0.0,0.0,0.0109,0.0161,0.2712,0.8181
+refined,char,3,183,545,1.0,0.0,0.8743,0.0,0.0,0.0,0.0,0.0,0.0109,0.094,0.4582,0.9296
+refined,char,5,183,907,1.0,0.0,0.9454,0.0,0.0,0.0,0.0,0.0,0.0109,0.0852,0.4086,0.9296

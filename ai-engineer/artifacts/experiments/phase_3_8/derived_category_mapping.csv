@@ -1,0 +1,21 @@
+category,raw_category_group,derived_product_type,compatible_types,is_corrected,record_count
+Base Espresso,beverage,beverage,beverage,False,10
+Bites & Fries,food,snack,"dessert, food, snack",True,20
+Bottled Coffee,beverage,beverage,beverage,False,4
+Es Kopilogi,beverage,beverage,beverage,False,12
+Freefrapp,beverage,beverage,beverage,False,16
+Indomie Series,food,food,"food, snack",False,7
+Kopipora,beverage,beverage,beverage,False,4
+Minuman (Koplog),beverage,beverage,beverage,False,10
+Minuman (Limun),beverage,beverage,beverage,False,4
+Minuman (Non Kopi),beverage,beverage,beverage,False,3
+Minuman (Teh),beverage,beverage,beverage,False,4
+Mocktail Shaken,beverage,beverage,beverage,False,12
+Nasi,food,food,"food, snack",False,18
+Ngopay (Ngopi bari mayan),beverage,beverage,beverage,False,8
+Ngopay (Paket),package,package,package,False,2
+Non/Coffee & Tonic,beverage,beverage,beverage,False,8
+Opieun,beverage,snack,"dessert, food, snack",True,15
+Pasta,food,food,"food, snack",False,12
+Sweet Treats,dessert,dessert,"dessert, snack",False,6
+Wings Platter,food,food,"food, snack",False,8

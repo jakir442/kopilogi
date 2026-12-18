@@ -68,6 +68,7 @@ ai-engineer/
 │   │   ├── README.md
 │   │   ├── 03_menu_classification.ipynb      # Validasi klasifikasi & artefak (Phase 2)
 │   │   ├── 04_menu_recommendation.ipynb      # Rekomendasi branch-aware (Phase 2)
+│   │   ├── 05_model_evaluation_selection.ipynb # Evaluasi formal & pemilihan model (Phase 3)
 │   │   └── Kopilogi_AI_Engineer_Progress.ipynb
 │   └── 04_generative_ai/README.md          # Placeholder & rencana GenAI/RAG (TODO)
 │
@@ -245,7 +246,8 @@ Panduan kolaborasi untuk tim Backend, Frontend, Data Science, dan Kopilogi terse
 - [x] **Phase 0 selesai:** Audit handoff DS, reproduksibilitas dataset (`0` diff), sinkronisasi 14 aset DS (`d8280cd`), & validasi integritas ([DATA_SYNC_REPORT.md](docs/DATA_SYNC_REPORT.md))
 
 **Milestone Berikutnya (lihat [AE_IMPLEMENTATION_PLAN.md](docs/AE_IMPLEMENTATION_PLAN.md)):**
-- [ ] **Phase 1–3:** Validasi artefak ML & penambahan dukungan pembacaan `data/source/menus_clean.csv` (retraining hanya jika `12` menu ambigu / `11` kategori langka dikonfirmasi DS/PIC)
+- [x] **Phase 1–3.8 selesai secara teknis:** Notebook EDA, Preprocessing, Klasifikasi, Rekomendasi (*product-type refined*), & Evaluasi 3 cabang (`183` menu), laporan di [docs/phase_3_model_evaluation.md](docs/phase_3_model_evaluation.md), serta `17/17` unit test lulus
+- [ ] **Manual Relevance Review:** Pengisian label relevansi manusia pada `manual_relevance_review.csv` dan `1,004` pasangan baru di `artifacts/experiments/phase_3_8/new_pairs_for_review.csv`
 - [ ] **Phase 4:** Implementasi eksperimen Hybrid RAG berbasis API proprietary (`notebooks/04_generative_ai/`)
 - [ ] **Phase 5:** Implementasi endpoint FastAPI di `api/` & integrasi dengan Backend/Frontend
 - [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging

@@ -1,0 +1,13 @@
+{
+  "phase": "Phase 3.8 - Recommendation Refinement & Final Audit",
+  "source_records": 183,
+  "opieun_corrected_records": 35,
+  "branches_evaluated": [
+    "BR001",
+    "BR002",
+    "BR003"
+  ],
+  "primary_candidate": "Refined Word TF-IDF (top_k=3)",
+  "new_unlabeled_pairs_count": 1004,
+  "human_review_status": "pending_human_review"
+}

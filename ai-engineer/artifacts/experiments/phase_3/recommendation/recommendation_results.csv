@@ -1,0 +1,321 @@
+query_category,query_menu_id,query_menu,branch,method,top_k,rank,recommended_menu_id,recommended_menu,recommended_category,similarity_score,availability_status
+Base Espresso,M050,Americano,BR001,word,3,1,M052,Cafe Latte,Base Espresso,0.537016,unknown
+Base Espresso,M050,Americano,BR001,word,3,2,M054,Cappuccino,Base Espresso,0.503426,unknown
+Base Espresso,M050,Americano,BR001,word,3,3,M051,Manual Brew,Base Espresso,0.291708,unknown
+Base Espresso,M050,Americano,BR001,word,5,1,M052,Cafe Latte,Base Espresso,0.537016,unknown
+Base Espresso,M050,Americano,BR001,word,5,2,M054,Cappuccino,Base Espresso,0.503426,unknown
+Base Espresso,M050,Americano,BR001,word,5,3,M051,Manual Brew,Base Espresso,0.291708,unknown
+Base Espresso,M050,Americano,BR001,word,5,4,M053,Cafe Salted Caramel,Base Espresso,0.245001,unknown
+Base Espresso,M050,Americano,BR001,word,5,5,M014,Pangsit Seblak,Bites & Fries,0.023079,unknown
+Base Espresso,M050,Americano,BR001,char,3,1,M052,Cafe Latte,Base Espresso,0.649225,unknown
+Base Espresso,M050,Americano,BR001,char,3,2,M054,Cappuccino,Base Espresso,0.581003,unknown
+Base Espresso,M050,Americano,BR001,char,3,3,M053,Cafe Salted Caramel,Base Espresso,0.362226,unknown
+Base Espresso,M050,Americano,BR001,char,5,1,M052,Cafe Latte,Base Espresso,0.649225,unknown
+Base Espresso,M050,Americano,BR001,char,5,2,M054,Cappuccino,Base Espresso,0.581003,unknown
+Base Espresso,M050,Americano,BR001,char,5,3,M053,Cafe Salted Caramel,Base Espresso,0.362226,unknown
+Base Espresso,M050,Americano,BR001,char,5,4,M051,Manual Brew,Base Espresso,0.327902,unknown
+Base Espresso,M050,Americano,BR001,char,5,5,M034,Es Kopilogi Original,Es Kopilogi,0.135027,unknown
+Bites & Fries,M011,Risoles,BR001,word,3,1,M013,French Fries,Bites & Fries,0.332761,unknown
+Bites & Fries,M011,Risoles,BR001,word,3,2,M020,Burger Kopilogi,Bites & Fries,0.123796,unknown
+Bites & Fries,M011,Risoles,BR001,word,3,3,M015,Kopilogi Hotdog,Bites & Fries,0.114988,unknown
+Bites & Fries,M011,Risoles,BR001,word,5,1,M013,French Fries,Bites & Fries,0.332761,unknown
+Bites & Fries,M011,Risoles,BR001,word,5,2,M020,Burger Kopilogi,Bites & Fries,0.123796,unknown
+Bites & Fries,M011,Risoles,BR001,word,5,3,M015,Kopilogi Hotdog,Bites & Fries,0.114988,unknown
+Bites & Fries,M011,Risoles,BR001,word,5,4,M021,Pisang Goreng,Sweet Treats,0.112991,unknown
+Bites & Fries,M011,Risoles,BR001,word,5,5,M014,Pangsit Seblak,Bites & Fries,0.101328,unknown
+Bites & Fries,M011,Risoles,BR001,char,3,1,M013,French Fries,Bites & Fries,0.577767,unknown
+Bites & Fries,M011,Risoles,BR001,char,3,2,M020,Burger Kopilogi,Bites & Fries,0.264673,unknown
+Bites & Fries,M011,Risoles,BR001,char,3,3,M021,Pisang Goreng,Sweet Treats,0.259352,unknown
+Bites & Fries,M011,Risoles,BR001,char,5,1,M013,French Fries,Bites & Fries,0.577767,unknown
+Bites & Fries,M011,Risoles,BR001,char,5,2,M020,Burger Kopilogi,Bites & Fries,0.264673,unknown
+Bites & Fries,M011,Risoles,BR001,char,5,3,M021,Pisang Goreng,Sweet Treats,0.259352,unknown
+Bites & Fries,M011,Risoles,BR001,char,5,4,M015,Kopilogi Hotdog,Bites & Fries,0.251538,unknown
+Bites & Fries,M011,Risoles,BR001,char,5,5,M019,Fish N Chips,Bites & Fries,0.240456,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,3,1,M056,Gemon 1L,Bottled Coffee,0.605895,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,3,2,M035,Es Kopilogi Pure 290ml,Es Kopilogi,0.214351,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,3,3,M041,Choco Latte,Non/Coffee & Tonic,0.040757,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,5,1,M056,Gemon 1L,Bottled Coffee,0.605895,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,5,2,M035,Es Kopilogi Pure 290ml,Es Kopilogi,0.214351,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,5,3,M041,Choco Latte,Non/Coffee & Tonic,0.040757,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,5,4,M043,Mazagran Brew,Non/Coffee & Tonic,0.039371,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,word,5,5,M040,Green Tea Latte,Non/Coffee & Tonic,0.033618,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,3,1,M056,Gemon 1L,Bottled Coffee,0.777761,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,3,2,M035,Es Kopilogi Pure 290ml,Es Kopilogi,0.350336,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,3,3,M041,Choco Latte,Non/Coffee & Tonic,0.15909,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,5,1,M056,Gemon 1L,Bottled Coffee,0.777761,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,5,2,M035,Es Kopilogi Pure 290ml,Es Kopilogi,0.350336,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,5,3,M041,Choco Latte,Non/Coffee & Tonic,0.15909,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,5,4,M042,Orange-Ji Brew,Non/Coffee & Tonic,0.151936,unknown
+Bottled Coffee,M055,Gemon 500ml,BR001,char,5,5,M040,Green Tea Latte,Non/Coffee & Tonic,0.145063,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,3,1,M039,Es Kopilogi Butterscotch,Es Kopilogi,0.510842,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,3,2,M038,Es Kopilogi Tiramisu,Es Kopilogi,0.510842,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,3,3,M037,Es Kopilogi Choco Brons,Es Kopilogi,0.494613,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,5,1,M039,Es Kopilogi Butterscotch,Es Kopilogi,0.510842,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,5,2,M038,Es Kopilogi Tiramisu,Es Kopilogi,0.510842,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,5,3,M037,Es Kopilogi Choco Brons,Es Kopilogi,0.494613,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,5,4,M036,Es Kopilogi Jelly Cafe,Es Kopilogi,0.476508,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,word,5,5,M035,Es Kopilogi Pure 290ml,Es Kopilogi,0.369248,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,3,1,M033,Kopipora Original,Kopipora,0.552138,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,3,2,M036,Es Kopilogi Jelly Cafe,Es Kopilogi,0.507385,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,3,3,M037,Es Kopilogi Choco Brons,Es Kopilogi,0.503146,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,5,1,M033,Kopipora Original,Kopipora,0.552138,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,5,2,M036,Es Kopilogi Jelly Cafe,Es Kopilogi,0.507385,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,5,3,M037,Es Kopilogi Choco Brons,Es Kopilogi,0.503146,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,5,4,M038,Es Kopilogi Tiramisu,Es Kopilogi,0.473424,unknown
+Es Kopilogi,M034,Es Kopilogi Original,BR001,char,5,5,M035,Es Kopilogi Pure 290ml,Es Kopilogi,0.439487,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,3,1,M053,Cafe Salted Caramel,Base Espresso,0.592725,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,3,2,M027,Freefrapp Berry Cheese Cake,Freefrapp,0.3314,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,3,3,M026,Freefrapp Green Tea,Freefrapp,0.314544,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,5,1,M053,Cafe Salted Caramel,Base Espresso,0.592725,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,5,2,M027,Freefrapp Berry Cheese Cake,Freefrapp,0.3314,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,5,3,M026,Freefrapp Green Tea,Freefrapp,0.314544,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,5,4,M025,Freefrapp Yugo Berry,Freefrapp,0.266831,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,word,5,5,M029,Freefrapp Yugo Mango,Freefrapp,0.262736,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,3,1,M053,Cafe Salted Caramel,Base Espresso,0.68199,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,3,2,M026,Freefrapp Green Tea,Freefrapp,0.54387,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,3,3,M029,Freefrapp Yugo Mango,Freefrapp,0.480187,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,5,1,M053,Cafe Salted Caramel,Base Espresso,0.68199,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,5,2,M026,Freefrapp Green Tea,Freefrapp,0.54387,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,5,3,M029,Freefrapp Yugo Mango,Freefrapp,0.480187,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,5,4,M025,Freefrapp Yugo Berry,Freefrapp,0.479052,unknown
+Freefrapp,M024,Freefrapp Salted Caramel,BR001,char,5,5,M030,Freefrapp Candy Gum,Freefrapp,0.478557,unknown
+Indomie Series,M075,Indomie ori,BR002,word,3,1,M079,Indomie Wijen,Indomie Series,0.324014,unknown
+Indomie Series,M075,Indomie ori,BR002,word,3,2,M076,Indomie goreng caksu,Indomie Series,0.248508,unknown
+Indomie Series,M075,Indomie ori,BR002,word,3,3,M077,Indomie kuah susu,Indomie Series,0.244188,unknown
+Indomie Series,M075,Indomie ori,BR002,word,5,1,M079,Indomie Wijen,Indomie Series,0.324014,unknown
+Indomie Series,M075,Indomie ori,BR002,word,5,2,M076,Indomie goreng caksu,Indomie Series,0.248508,unknown
+Indomie Series,M075,Indomie ori,BR002,word,5,3,M077,Indomie kuah susu,Indomie Series,0.244188,unknown
+Indomie Series,M075,Indomie ori,BR002,word,5,4,M078,Indomie goreng jumbo matah,Indomie Series,0.199963,unknown
+Indomie Series,M075,Indomie ori,BR002,word,5,5,M080,Indomie goreng jumbo salted egg,Indomie Series,0.199639,unknown
+Indomie Series,M075,Indomie ori,BR002,char,3,1,M079,Indomie Wijen,Indomie Series,0.582621,unknown
+Indomie Series,M075,Indomie ori,BR002,char,3,2,M076,Indomie goreng caksu,Indomie Series,0.569035,unknown
+Indomie Series,M075,Indomie ori,BR002,char,3,3,M077,Indomie kuah susu,Indomie Series,0.56209,unknown
+Indomie Series,M075,Indomie ori,BR002,char,5,1,M079,Indomie Wijen,Indomie Series,0.582621,unknown
+Indomie Series,M075,Indomie ori,BR002,char,5,2,M076,Indomie goreng caksu,Indomie Series,0.569035,unknown
+Indomie Series,M075,Indomie ori,BR002,char,5,3,M077,Indomie kuah susu,Indomie Series,0.56209,unknown
+Indomie Series,M075,Indomie ori,BR002,char,5,4,M081,Mie tek-tek,Indomie Series,0.538529,unknown
+Indomie Series,M075,Indomie ori,BR002,char,5,5,M080,Indomie goreng jumbo salted egg,Indomie Series,0.488306,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,3,1,M033,Kopipora Original,Kopipora,0.346295,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,3,2,M023,Croffle,Sweet Treats,0.09282,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,3,3,M006,Creamy Pasta,Pasta,0.046956,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,5,1,M033,Kopipora Original,Kopipora,0.346295,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,5,2,M023,Croffle,Sweet Treats,0.09282,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,5,3,M006,Creamy Pasta,Pasta,0.046956,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,5,4,M014,Pangsit Seblak,Bites & Fries,0.021857,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,word,5,5,M021,Pisang Goreng,Sweet Treats,0.020839,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,3,1,M033,Kopipora Original,Kopipora,0.471609,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,3,2,M006,Creamy Pasta,Pasta,0.128703,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,3,3,M023,Croffle,Sweet Treats,0.120292,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,5,1,M033,Kopipora Original,Kopipora,0.471609,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,5,2,M006,Creamy Pasta,Pasta,0.128703,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,5,3,M023,Croffle,Sweet Treats,0.120292,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,5,4,M019,Fish N Chips,Bites & Fries,0.11306,unknown
+Kopipora,M032,Kopipora Slush Ice,BR001,char,5,5,M034,Es Kopilogi Original,Es Kopilogi,0.10211,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,3,1,M085,KOPLOG COKLAT,Minuman (Koplog),0.361914,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,3,2,M084,KOPLOG LEMON,Minuman (Koplog),0.331232,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,3,3,M083,KOPLOG SUSU,Minuman (Koplog),0.327347,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,5,1,M085,KOPLOG COKLAT,Minuman (Koplog),0.361914,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,5,2,M084,KOPLOG LEMON,Minuman (Koplog),0.331232,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,5,3,M083,KOPLOG SUSU,Minuman (Koplog),0.327347,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,5,4,M086,KOPLOG GREENTEA,Minuman (Koplog),0.305192,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,word,5,5,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.288856,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,3,1,M084,KOPLOG LEMON,Minuman (Koplog),0.562228,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,3,2,M083,KOPLOG SUSU,Minuman (Koplog),0.543994,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,3,3,M086,KOPLOG GREENTEA,Minuman (Koplog),0.511663,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,5,1,M084,KOPLOG LEMON,Minuman (Koplog),0.562228,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,5,2,M083,KOPLOG SUSU,Minuman (Koplog),0.543994,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,5,3,M086,KOPLOG GREENTEA,Minuman (Koplog),0.511663,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,5,4,M085,KOPLOG COKLAT,Minuman (Koplog),0.500836,unknown
+Minuman (Koplog),M082,KOPLOG HITAM,BR002,char,5,5,M087,KOPLOG SUSU BUTTER,Minuman (Koplog),0.473815,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,3,1,M100,LIMUN MARKISA,Minuman (Limun),0.410735,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,3,2,M102,LIMUN BERRY CHIE,Minuman (Limun),0.410093,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,3,3,M101,LIMUN SUSU LEMON,Minuman (Limun),0.398558,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,5,1,M100,LIMUN MARKISA,Minuman (Limun),0.410735,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,5,2,M102,LIMUN BERRY CHIE,Minuman (Limun),0.410093,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,5,3,M101,LIMUN SUSU LEMON,Minuman (Limun),0.398558,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,5,4,M084,KOPLOG LEMON,Minuman (Koplog),0.081768,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,word,5,5,M092,NYOKLAT ORI,Minuman (Non Kopi),0.072763,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,3,1,M102,LIMUN BERRY CHIE,Minuman (Limun),0.487716,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,3,2,M101,LIMUN SUSU LEMON,Minuman (Limun),0.472143,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,3,3,M100,LIMUN MARKISA,Minuman (Limun),0.443512,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,5,1,M102,LIMUN BERRY CHIE,Minuman (Limun),0.487716,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,5,2,M101,LIMUN SUSU LEMON,Minuman (Limun),0.472143,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,5,3,M100,LIMUN MARKISA,Minuman (Limun),0.443512,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,5,4,M084,KOPLOG LEMON,Minuman (Koplog),0.154266,unknown
+Minuman (Limun),M099,LIMUN NIPIS HAMOY,BR002,char,5,5,M092,NYOKLAT ORI,Minuman (Non Kopi),0.133231,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,3,1,M093,NYOKLAT OVALTINE,Minuman (Non Kopi),0.576501,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,3,2,M094,SUSU PISANG ORI,Minuman (Non Kopi),0.429239,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,3,3,M085,KOPLOG COKLAT,Minuman (Koplog),0.111618,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,5,1,M093,NYOKLAT OVALTINE,Minuman (Non Kopi),0.576501,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,5,2,M094,SUSU PISANG ORI,Minuman (Non Kopi),0.429239,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,5,3,M085,KOPLOG COKLAT,Minuman (Koplog),0.111618,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,5,4,M084,KOPLOG LEMON,Minuman (Koplog),0.107256,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,word,5,5,M075,Indomie ori,Indomie Series,0.105265,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,3,1,M093,NYOKLAT OVALTINE,Minuman (Non Kopi),0.538697,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,3,2,M085,KOPLOG COKLAT,Minuman (Koplog),0.485096,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,3,3,M094,SUSU PISANG ORI,Minuman (Non Kopi),0.475217,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,5,1,M093,NYOKLAT OVALTINE,Minuman (Non Kopi),0.538697,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,5,2,M085,KOPLOG COKLAT,Minuman (Koplog),0.485096,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,5,3,M094,SUSU PISANG ORI,Minuman (Non Kopi),0.475217,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,5,4,M075,Indomie ori,Indomie Series,0.259563,unknown
+Minuman (Non Kopi),M092,NYOKLAT ORI,BR002,char,5,5,M084,KOPLOG LEMON,Minuman (Koplog),0.232471,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,3,1,M098,TEH MARKISA,Minuman (Teh),0.500113,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,3,2,M096,TEH SEREH,Minuman (Teh),0.453155,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,3,3,M097,TEH HEJO SUSU,Minuman (Teh),0.432248,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,5,1,M098,TEH MARKISA,Minuman (Teh),0.500113,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,5,2,M096,TEH SEREH,Minuman (Teh),0.453155,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,5,3,M097,TEH HEJO SUSU,Minuman (Teh),0.432248,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,5,4,M084,KOPLOG LEMON,Minuman (Koplog),0.388958,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,word,5,5,M101,LIMUN SUSU LEMON,Minuman (Limun),0.262939,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,3,1,M084,KOPLOG LEMON,Minuman (Koplog),0.522316,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,3,2,M097,TEH HEJO SUSU,Minuman (Teh),0.500509,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,3,3,M101,LIMUN SUSU LEMON,Minuman (Limun),0.487423,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,5,1,M084,KOPLOG LEMON,Minuman (Koplog),0.522316,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,5,2,M097,TEH HEJO SUSU,Minuman (Teh),0.500509,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,5,3,M101,LIMUN SUSU LEMON,Minuman (Limun),0.487423,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,5,4,M096,TEH SEREH,Minuman (Teh),0.44257,unknown
+Minuman (Teh),M095,TEH LEMON,BR002,char,5,5,M098,TEH MARKISA,Minuman (Teh),0.428041,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,3,1,M045,Better Bear,Mocktail Shaken,0.539714,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,3,2,M046,Love Berry Much,Mocktail Shaken,0.350171,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,3,3,M049,Shaken Mango Dragon,Mocktail Shaken,0.308961,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,5,1,M045,Better Bear,Mocktail Shaken,0.539714,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,5,2,M046,Love Berry Much,Mocktail Shaken,0.350171,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,5,3,M049,Shaken Mango Dragon,Mocktail Shaken,0.308961,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,5,4,M048,Shaken Lemonade Black Tea,Mocktail Shaken,0.215746,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,word,5,5,M047,Shaken Lemonade Peach Tea,Mocktail Shaken,0.20596,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,3,1,M045,Better Bear,Mocktail Shaken,0.746035,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,3,2,M046,Love Berry Much,Mocktail Shaken,0.474651,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,3,3,M049,Shaken Mango Dragon,Mocktail Shaken,0.439172,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,5,1,M045,Better Bear,Mocktail Shaken,0.746035,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,5,2,M046,Love Berry Much,Mocktail Shaken,0.474651,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,5,3,M049,Shaken Mango Dragon,Mocktail Shaken,0.439172,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,5,4,M048,Shaken Lemonade Black Tea,Mocktail Shaken,0.368379,unknown
+Mocktail Shaken,M044,Bikini Better,BR001,char,5,5,M047,Shaken Lemonade Peach Tea,Mocktail Shaken,0.355062,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,3,1,M058,Nasi kuning abon,Nasi,0.557162,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,3,2,M062,Nasi Kremes telur brekele Tongkol,Nasi,0.354661,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,3,3,M067,Nasi tutug oncom Ayam,Nasi,0.259661,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,5,1,M058,Nasi kuning abon,Nasi,0.557162,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,5,2,M062,Nasi Kremes telur brekele Tongkol,Nasi,0.354661,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,5,3,M067,Nasi tutug oncom Ayam,Nasi,0.259661,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,5,4,M064,Nasi kremes ayam Paha,Nasi,0.256695,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,word,5,5,M066,Nasi tutug oncom Telur,Nasi,0.196509,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,3,1,M058,Nasi kuning abon,Nasi,0.599219,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,3,2,M062,Nasi Kremes telur brekele Tongkol,Nasi,0.491816,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,3,3,M064,Nasi kremes ayam Paha,Nasi,0.323972,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,5,1,M058,Nasi kuning abon,Nasi,0.599219,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,5,2,M062,Nasi Kremes telur brekele Tongkol,Nasi,0.491816,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,5,3,M064,Nasi kremes ayam Paha,Nasi,0.323972,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,5,4,M067,Nasi tutug oncom Ayam,Nasi,0.323416,unknown
+Nasi,M057,Nasi kuning tongkol,BR002,char,5,5,M071,Nasi ayam serundeng,Nasi,0.298105,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,3,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.279915,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,3,2,M085,KOPLOG COKLAT,Minuman (Koplog),0.204697,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,3,3,M084,KOPLOG LEMON,Minuman (Koplog),0.170259,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,5,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.279915,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,5,2,M085,KOPLOG COKLAT,Minuman (Koplog),0.204697,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,5,3,M084,KOPLOG LEMON,Minuman (Koplog),0.170259,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,5,4,M083,KOPLOG SUSU,Minuman (Koplog),0.169035,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,word,5,5,M086,KOPLOG GREENTEA,Minuman (Koplog),0.156874,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,3,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.55339,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,3,2,M084,KOPLOG LEMON,Minuman (Koplog),0.363461,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,3,3,M083,KOPLOG SUSU,Minuman (Koplog),0.360832,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,5,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.55339,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,5,2,M084,KOPLOG LEMON,Minuman (Koplog),0.363461,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,5,3,M083,KOPLOG SUSU,Minuman (Koplog),0.360832,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,5,4,M085,KOPLOG COKLAT,Minuman (Koplog),0.343137,unknown
+Ngopay (Ngopi bari mayan),M118,KOPLOG HITAM,BR002,char,5,5,M086,KOPLOG GREENTEA,Minuman (Koplog),0.332455,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,3,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.318729,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,3,2,M083,KOPLOG SUSU,Minuman (Koplog),0.217268,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,3,3,M090,KOPLOG SUSU TELOR,Minuman (Koplog),0.201788,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,5,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.318729,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,5,2,M083,KOPLOG SUSU,Minuman (Koplog),0.217268,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,5,3,M090,KOPLOG SUSU TELOR,Minuman (Koplog),0.201788,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,5,4,M089,KOPLOG SUSU PISANG,Minuman (Koplog),0.19557,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,word,5,5,M088,KOPLOG SUSU JELLY,Minuman (Koplog),0.195455,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,3,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.496032,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,3,2,M083,KOPLOG SUSU,Minuman (Koplog),0.39493,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,3,3,M090,KOPLOG SUSU TELOR,Minuman (Koplog),0.3498,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,5,1,M127,KOPLOG HITAM SAJODO BALA-BALA,Ngopay (Paket),0.496032,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,5,2,M083,KOPLOG SUSU,Minuman (Koplog),0.39493,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,5,3,M090,KOPLOG SUSU TELOR,Minuman (Koplog),0.3498,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,5,4,M089,KOPLOG SUSU PISANG,Minuman (Koplog),0.34507,unknown
+Ngopay (Paket),M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,char,5,5,M087,KOPLOG SUSU BUTTER,Minuman (Koplog),0.339967,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,3,1,M041,Choco Latte,Non/Coffee & Tonic,0.569141,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,3,2,M026,Freefrapp Green Tea,Freefrapp,0.260107,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,3,3,M043,Mazagran Brew,Non/Coffee & Tonic,0.230843,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,5,1,M041,Choco Latte,Non/Coffee & Tonic,0.569141,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,5,2,M026,Freefrapp Green Tea,Freefrapp,0.260107,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,5,3,M043,Mazagran Brew,Non/Coffee & Tonic,0.230843,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,5,4,M042,Orange-Ji Brew,Non/Coffee & Tonic,0.196265,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,word,5,5,M047,Shaken Lemonade Peach Tea,Mocktail Shaken,0.154827,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,3,1,M041,Choco Latte,Non/Coffee & Tonic,0.636554,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,3,2,M026,Freefrapp Green Tea,Freefrapp,0.321262,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,3,3,M052,Cafe Latte,Base Espresso,0.312395,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,5,1,M041,Choco Latte,Non/Coffee & Tonic,0.636554,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,5,2,M026,Freefrapp Green Tea,Freefrapp,0.321262,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,5,3,M052,Cafe Latte,Base Espresso,0.312395,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,5,4,M042,Orange-Ji Brew,Non/Coffee & Tonic,0.293416,unknown
+Non/Coffee & Tonic,M040,Green Tea Latte,BR001,char,5,5,M043,Mazagran Brew,Non/Coffee & Tonic,0.279393,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,3,1,M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",Opieun,0.818077,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,3,2,M117,Roti selimut (egg-beef),Opieun,0.121689,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,3,3,M106,Toast kaya,Opieun,0.090705,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,5,1,M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",Opieun,0.818077,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,5,2,M117,Roti selimut (egg-beef),Opieun,0.121689,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,5,3,M106,Toast kaya,Opieun,0.090705,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,5,4,M085,KOPLOG COKLAT,Minuman (Koplog),0.076088,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,word,5,5,M108,Ubi goreng,Opieun,0.037077,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,3,1,M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",Opieun,0.929559,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,3,2,M085,KOPLOG COKLAT,Minuman (Koplog),0.235356,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,3,3,M106,Toast kaya,Opieun,0.233895,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,5,1,M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",Opieun,0.929559,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,5,2,M085,KOPLOG COKLAT,Minuman (Koplog),0.235356,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,5,3,M106,Toast kaya,Opieun,0.233895,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,5,4,M117,Roti selimut (egg-beef),Opieun,0.217768,unknown
+Opieun,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,char,5,5,M092,NYOKLAT ORI,Minuman (Non Kopi),0.21053,unknown
+Pasta,M005,Hot Peanut,BR001,word,3,1,M008,Oriental Pasta,Pasta,0.406838,unknown
+Pasta,M005,Hot Peanut,BR001,word,3,2,M010,Mala Chicken Pasta,Pasta,0.351645,unknown
+Pasta,M005,Hot Peanut,BR001,word,3,3,M009,Korean Buttery Pasta,Pasta,0.340125,unknown
+Pasta,M005,Hot Peanut,BR001,word,5,1,M008,Oriental Pasta,Pasta,0.406838,unknown
+Pasta,M005,Hot Peanut,BR001,word,5,2,M010,Mala Chicken Pasta,Pasta,0.351645,unknown
+Pasta,M005,Hot Peanut,BR001,word,5,3,M009,Korean Buttery Pasta,Pasta,0.340125,unknown
+Pasta,M005,Hot Peanut,BR001,word,5,4,M007,Matah Pasta,Pasta,0.315199,unknown
+Pasta,M005,Hot Peanut,BR001,word,5,5,M006,Creamy Pasta,Pasta,0.24971,unknown
+Pasta,M005,Hot Peanut,BR001,char,3,1,M010,Mala Chicken Pasta,Pasta,0.470971,unknown
+Pasta,M005,Hot Peanut,BR001,char,3,2,M008,Oriental Pasta,Pasta,0.433385,unknown
+Pasta,M005,Hot Peanut,BR001,char,3,3,M009,Korean Buttery Pasta,Pasta,0.430946,unknown
+Pasta,M005,Hot Peanut,BR001,char,5,1,M010,Mala Chicken Pasta,Pasta,0.470971,unknown
+Pasta,M005,Hot Peanut,BR001,char,5,2,M008,Oriental Pasta,Pasta,0.433385,unknown
+Pasta,M005,Hot Peanut,BR001,char,5,3,M009,Korean Buttery Pasta,Pasta,0.430946,unknown
+Pasta,M005,Hot Peanut,BR001,char,5,4,M007,Matah Pasta,Pasta,0.401742,unknown
+Pasta,M005,Hot Peanut,BR001,char,5,5,M006,Creamy Pasta,Pasta,0.345255,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,3,1,M022,Ubi Goreng,Sweet Treats,0.430607,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,3,2,M013,French Fries,Bites & Fries,0.184372,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,3,3,M023,Croffle,Sweet Treats,0.153721,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,5,1,M022,Ubi Goreng,Sweet Treats,0.430607,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,5,2,M013,French Fries,Bites & Fries,0.184372,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,5,3,M023,Croffle,Sweet Treats,0.153721,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,5,4,M011,Risoles,Bites & Fries,0.112991,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,word,5,5,M019,Fish N Chips,Bites & Fries,0.062207,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,3,1,M022,Ubi Goreng,Sweet Treats,0.667979,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,3,2,M013,French Fries,Bites & Fries,0.368998,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,3,3,M019,Fish N Chips,Bites & Fries,0.278732,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,5,1,M022,Ubi Goreng,Sweet Treats,0.667979,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,5,2,M013,French Fries,Bites & Fries,0.368998,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,5,3,M019,Fish N Chips,Bites & Fries,0.278732,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,5,4,M023,Croffle,Sweet Treats,0.275825,unknown
+Sweet Treats,M021,Pisang Goreng,BR001,char,5,5,M011,Risoles,Bites & Fries,0.259352,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,3,1,M002,Garlic Parmesan,Wings Platter,0.345661,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,3,2,M003,Salted Egg,Wings Platter,0.344291,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,3,3,M004,Korean Sauce,Wings Platter,0.342187,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,5,1,M002,Garlic Parmesan,Wings Platter,0.345661,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,5,2,M003,Salted Egg,Wings Platter,0.344291,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,5,3,M004,Korean Sauce,Wings Platter,0.342187,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,5,4,M042,Orange-Ji Brew,Non/Coffee & Tonic,0.114166,unknown
+Wings Platter,M001,Orange BBQ,BR001,word,5,5,M008,Oriental Pasta,Pasta,0.087606,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,3,1,M003,Salted Egg,Wings Platter,0.487565,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,3,2,M004,Korean Sauce,Wings Platter,0.475416,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,3,3,M002,Garlic Parmesan,Wings Platter,0.410096,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,5,1,M003,Salted Egg,Wings Platter,0.487565,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,5,2,M004,Korean Sauce,Wings Platter,0.475416,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,5,3,M002,Garlic Parmesan,Wings Platter,0.410096,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,5,4,M042,Orange-Ji Brew,Non/Coffee & Tonic,0.303447,unknown
+Wings Platter,M001,Orange BBQ,BR001,char,5,5,M040,Green Tea Latte,Non/Coffee & Tonic,0.193845,unknown
