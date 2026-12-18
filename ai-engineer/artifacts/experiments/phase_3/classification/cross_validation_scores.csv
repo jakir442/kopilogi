@@ -1,0 +1,10 @@
+model,fold,f1_macro
+DummyClassifier (most_frequent),1,0.052083333333333336
+DummyClassifier (most_frequent),2,0.052083333333333336
+DummyClassifier (most_frequent),3,0.045454545454545456
+Linear SVM,1,0.9333333333333333
+Linear SVM,2,0.9404761904761905
+Linear SVM,3,1.0
+Multinomial Naive Bayes,1,0.8833333333333333
+Multinomial Naive Bayes,2,0.95
+Multinomial Naive Bayes,3,0.95

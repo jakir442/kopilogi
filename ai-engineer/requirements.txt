@@ -1,15 +1,22 @@
-# Core data processing & ML dependencies (used in Kopilogi_AI_Engineer_Progress.ipynb)
+# Core data processing & ML dependencies
 pandas
 numpy
 openpyxl
 scikit-learn==1.6.1
 joblib
+requests
 
 # Visualization
 matplotlib
 seaborn
 
-# TODO (API phase): Uncomment when implementing FastAPI service in api/
-# fastapi
-# uvicorn
-# pydantic
+# FastAPI service dependencies (Phase 5)
+fastapi
+uvicorn
+pydantic
+httpx
+python-dotenv
+
+# Optional Generative AI / Dense Embedding dependencies
+# sentence-transformers>=3.0.0
+# google-genai>=1.0.0

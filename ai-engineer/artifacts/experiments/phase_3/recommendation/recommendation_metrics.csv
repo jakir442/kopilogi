@@ -1,0 +1,2 @@
+catalog_records,categories_evaluated,total_query_runs,total_recommendations_returned,valid_result_rate,empty_result_rate,duplicate_rate,self_recommendation_rate,branch_violation_rate,zero_score_rate,sim_min,sim_median,sim_max
+183,20,80,320,1.0,0.0,0.0,0.0,0.0,0.0,0.020839,0.3502535,0.929559

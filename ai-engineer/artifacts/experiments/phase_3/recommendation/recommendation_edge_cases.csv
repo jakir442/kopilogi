@@ -1,0 +1,11 @@
+case,outcome,detail
+1_existing_menu_query,SUCCESS,5
+2_free_text_query_unsupported,RAISED_ValueError,"Menu tidak ditemukan pada katalog (menu_name='minuman kopi dingin manis', menu_id=None, branch_id='BR001')."
+3_branch_specific_query_BR002,SUCCESS,3
+4_unknown_menu,RAISED_ValueError,"Menu tidak ditemukan pada katalog (menu_name='Menu Tidak Ada XYZ', menu_id=None, branch_id='BR001')."
+5_empty_input,RAISED_ValueError,Harap berikan menu_name atau menu_id yang valid.
+6_invalid_top_k_zero,RAISED_ValueError,top_k harus berupa bilangan bulat >= 1.
+7_top_k_exceeds_candidates,SUCCESS,55
+8_ambiguous_menu_without_branch,RAISED_ValueError,Nama menu ambigu / ditemukan di beberapa cabang atau kategori. Tentukan menu_id atau branch_id secara spesifik: ['M051 (BR001 - Base Espress
+9_deterministic_repeat,SUCCESS,True
+10_availability_unknown,SUCCESS,{'unknown'}

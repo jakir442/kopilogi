@@ -1,0 +1,3 @@
+menu_name,menu_name_norm,category,description,branch_ids,predicted_svm,predicted_nb,is_correct_svm
+Risoles,risoles,Bites & Fries,Camilan gurih berupa risoles yang cocok disajikan sebagai makanan pendamping. Camilan risoles dalam ukuran sajian bites.,"BR001, BR003",Opieun,Opieun,False
+Sosis solo,sosis solo,Opieun,Camilan khas berupa sosis solo dengan isian dan kulit pembungkus.,BR002,Bites & Fries,Bites & Fries,False

@@ -1,0 +1,1005 @@
+query_menu_id,query_menu,recommended_menu_id,recommended_menu,branch,modes_seen,methods_seen,min_rank,max_similarity,ai_relevance_label,relevance_label,reviewer_notes
+M001,Orange BBQ,M009,Korean Buttery Pasta,BR001,refined,char,4,0.182318,,,pending evaluation
+M001,Orange BBQ,M010,Mala Chicken Pasta,BR001,refined,word|char,5,0.173689,,,pending evaluation
+M002,Garlic Parmesan,M004,Korean Sauce,BR001,baseline|refined,word|char,1,0.441841,,,pending evaluation
+M002,Garlic Parmesan,M003,Salted Egg,BR001,baseline|refined,word|char,1,0.461315,,,pending evaluation
+M002,Garlic Parmesan,M001,Orange BBQ,BR001,baseline|refined,word|char,3,0.410096,,,pending evaluation
+M002,Garlic Parmesan,M017,Beef Cheese Fries,BR001,baseline|refined,word|char,4,0.198335,,,pending evaluation
+M002,Garlic Parmesan,M040,Green Tea Latte,BR001,baseline,char,4,0.20919,,,pending evaluation
+M002,Garlic Parmesan,M009,Korean Buttery Pasta,BR001,baseline|refined,char,4,0.199143,,,pending evaluation
+M002,Garlic Parmesan,M008,Oriental Pasta,BR001,baseline|refined,word,5,0.118473,,,pending evaluation
+M003,Salted Egg,M004,Korean Sauce,BR001,baseline|refined,word|char,1,0.637904,,,pending evaluation
+M003,Salted Egg,M002,Garlic Parmesan,BR001,baseline|refined,word|char,2,0.461315,,,pending evaluation
+M003,Salted Egg,M001,Orange BBQ,BR001,baseline|refined,word|char,2,0.487565,,,pending evaluation
+M003,Salted Egg,M006,Creamy Pasta,BR001,baseline|refined,word|char,4,0.21584,,,pending evaluation
+M003,Salted Egg,M012,Tahu Cabe Garam,BR001,baseline|refined,char,4,0.220935,,,pending evaluation
+M003,Salted Egg,M014,Pangsit Seblak,BR001,baseline|refined,word,5,0.104418,,,pending evaluation
+M003,Salted Egg,M053,Cafe Salted Caramel,BR001,baseline,char,5,0.217399,,,pending evaluation
+M004,Korean Sauce,M003,Salted Egg,BR001,baseline|refined,word|char,1,0.637904,,,pending evaluation
+M004,Korean Sauce,M002,Garlic Parmesan,BR001,baseline|refined,word|char,2,0.441841,,,pending evaluation
+M004,Korean Sauce,M001,Orange BBQ,BR001,baseline|refined,word|char,2,0.475416,,,pending evaluation
+M004,Korean Sauce,M009,Korean Buttery Pasta,BR001,baseline|refined,word|char,4,0.383754,,,pending evaluation
+M004,Korean Sauce,M006,Creamy Pasta,BR001,baseline|refined,word|char,5,0.22972,,,pending evaluation
+M006,Creamy Pasta,M008,Oriental Pasta,BR001,baseline|refined,word|char,1,0.355094,,,pending evaluation
+M006,Creamy Pasta,M007,Matah Pasta,BR001,baseline|refined,word|char,1,0.390746,,,pending evaluation
+M006,Creamy Pasta,M010,Mala Chicken Pasta,BR001,baseline|refined,word|char,2,0.388622,,,pending evaluation
+M006,Creamy Pasta,M009,Korean Buttery Pasta,BR001,baseline|refined,word|char,3,0.384754,,,pending evaluation
+M006,Creamy Pasta,M005,Hot Peanut,BR001,baseline|refined,word|char,5,0.345255,,,pending evaluation
+M007,Matah Pasta,M008,Oriental Pasta,BR001,baseline|refined,word|char,1,0.458825,,,pending evaluation
+M007,Matah Pasta,M010,Mala Chicken Pasta,BR001,baseline|refined,word|char,1,0.491906,,,pending evaluation
+M007,Matah Pasta,M009,Korean Buttery Pasta,BR001,baseline|refined,word|char,2,0.446995,,,pending evaluation
+M007,Matah Pasta,M006,Creamy Pasta,BR001,baseline|refined,word|char,4,0.390746,,,pending evaluation
+M007,Matah Pasta,M005,Hot Peanut,BR001,baseline|refined,word|char,4,0.401742,,,pending evaluation
+M008,Oriental Pasta,M010,Mala Chicken Pasta,BR001,baseline|refined,word|char,1,0.510391,,,pending evaluation
+M008,Oriental Pasta,M009,Korean Buttery Pasta,BR001,baseline|refined,word|char,2,0.465493,,,pending evaluation
+M008,Oriental Pasta,M007,Matah Pasta,BR001,baseline|refined,word|char,2,0.458825,,,pending evaluation
+M008,Oriental Pasta,M005,Hot Peanut,BR001,baseline|refined,word|char,4,0.433385,,,pending evaluation
+M008,Oriental Pasta,M006,Creamy Pasta,BR001,baseline|refined,word|char,5,0.355094,,,pending evaluation
+M009,Korean Buttery Pasta,M008,Oriental Pasta,BR001,baseline|refined,word|char,1,0.465493,,,pending evaluation
+M009,Korean Buttery Pasta,M010,Mala Chicken Pasta,BR001,baseline|refined,word|char,1,0.471866,,,pending evaluation
+M009,Korean Buttery Pasta,M007,Matah Pasta,BR001,baseline|refined,word|char,2,0.446995,,,pending evaluation
+M009,Korean Buttery Pasta,M005,Hot Peanut,BR001,baseline|refined,word|char,4,0.430946,,,pending evaluation
+M009,Korean Buttery Pasta,M006,Creamy Pasta,BR001,baseline|refined,word|char,5,0.384754,,,pending evaluation
+M010,Mala Chicken Pasta,M008,Oriental Pasta,BR001,baseline|refined,word|char,1,0.510391,,,pending evaluation
+M010,Mala Chicken Pasta,M009,Korean Buttery Pasta,BR001,baseline|refined,word|char,2,0.471866,,,pending evaluation
+M010,Mala Chicken Pasta,M007,Matah Pasta,BR001,baseline|refined,word|char,2,0.491906,,,pending evaluation
+M010,Mala Chicken Pasta,M005,Hot Peanut,BR001,baseline|refined,word|char,4,0.470971,,,pending evaluation
+M010,Mala Chicken Pasta,M006,Creamy Pasta,BR001,baseline|refined,word|char,5,0.388622,,,pending evaluation
+M012,Tahu Cabe Garam,M014,Pangsit Seblak,BR001,baseline|refined,word|char,1,0.382935,,,pending evaluation
+M012,Tahu Cabe Garam,M018,Buldak Chicken Fries,BR001,baseline|refined,word|char,2,0.314793,,,pending evaluation
+M012,Tahu Cabe Garam,M016,Truffle Mushroom Fries,BR001,baseline|refined,word|char,3,0.233359,,,pending evaluation
+M012,Tahu Cabe Garam,M017,Beef Cheese Fries,BR001,baseline|refined,word|char,3,0.282992,,,pending evaluation
+M012,Tahu Cabe Garam,M011,Risoles,BR001,baseline|refined,word,5,0.091923,,,pending evaluation
+M012,Tahu Cabe Garam,M003,Salted Egg,BR001,baseline|refined,char,5,0.220935,,,pending evaluation
+M013,French Fries,M011,Risoles,BR001,baseline|refined,word|char,1,0.577767,,,pending evaluation
+M013,French Fries,M016,Truffle Mushroom Fries,BR001,baseline|refined,word,2,0.27119,,,pending evaluation
+M013,French Fries,M019,Fish N Chips,BR001,baseline|refined,word|char,2,0.439227,,,pending evaluation
+M013,French Fries,M017,Beef Cheese Fries,BR001,baseline|refined,word|char,3,0.37624,,,pending evaluation
+M013,French Fries,M020,Burger Kopilogi,BR001,baseline|refined,char,3,0.379069,,,pending evaluation
+M013,French Fries,M018,Buldak Chicken Fries,BR001,baseline|refined,word,5,0.250135,,,pending evaluation
+M013,French Fries,M021,Pisang Goreng,BR001,baseline|refined,char,5,0.368998,,,pending evaluation
+M014,Pangsit Seblak,M012,Tahu Cabe Garam,BR001,baseline|refined,word|char,1,0.382935,,,pending evaluation
+M014,Pangsit Seblak,M018,Buldak Chicken Fries,BR001,baseline|refined,word|char,2,0.305656,,,pending evaluation
+M014,Pangsit Seblak,M007,Matah Pasta,BR001,baseline|refined,word,3,0.126521,,,pending evaluation
+M014,Pangsit Seblak,M017,Beef Cheese Fries,BR001,baseline|refined,word|char,3,0.222858,,,pending evaluation
+M014,Pangsit Seblak,M016,Truffle Mushroom Fries,BR001,baseline|refined,word,4,0.123144,,,pending evaluation
+M014,Pangsit Seblak,M011,Risoles,BR001,baseline|refined,char,4,0.219411,,,pending evaluation
+M014,Pangsit Seblak,M003,Salted Egg,BR001,baseline|refined,char,5,0.199237,,,pending evaluation
+M015,Kopilogi Hotdog,M020,Burger Kopilogi,BR001,baseline|refined,word|char,1,0.47498,,,pending evaluation
+M015,Kopilogi Hotdog,M034,Es Kopilogi Original,BR001,baseline,word|char,2,0.343436,,,pending evaluation
+M015,Kopilogi Hotdog,M013,French Fries,BR001,baseline|refined,word|char,2,0.30465,,,pending evaluation
+M015,Kopilogi Hotdog,M011,Risoles,BR001,baseline|refined,word|char,3,0.251538,,,pending evaluation
+M015,Kopilogi Hotdog,M019,Fish N Chips,BR001,baseline|refined,word|char,4,0.192654,,,pending evaluation
+M015,Kopilogi Hotdog,M037,Es Kopilogi Choco Brons,BR001,baseline,char,4,0.294078,,,pending evaluation
+M015,Kopilogi Hotdog,M036,Es Kopilogi Jelly Cafe,BR001,baseline,char,5,0.287439,,,pending evaluation
+M015,Kopilogi Hotdog,M022,Ubi Goreng,BR001,refined,word|char,5,0.178102,,,pending evaluation
+M016,Truffle Mushroom Fries,M017,Beef Cheese Fries,BR001,baseline|refined,word|char,1,0.416842,,,pending evaluation
+M016,Truffle Mushroom Fries,M018,Buldak Chicken Fries,BR001,baseline|refined,word|char,2,0.365476,,,pending evaluation
+M016,Truffle Mushroom Fries,M013,French Fries,BR001,baseline|refined,word|char,3,0.286491,,,pending evaluation
+M016,Truffle Mushroom Fries,M019,Fish N Chips,BR001,baseline|refined,word|char,4,0.275874,,,pending evaluation
+M016,Truffle Mushroom Fries,M012,Tahu Cabe Garam,BR001,baseline|refined,word,5,0.124639,,,pending evaluation
+M016,Truffle Mushroom Fries,M023,Croffle,BR001,baseline|refined,char,5,0.240289,,,pending evaluation
+M017,Beef Cheese Fries,M016,Truffle Mushroom Fries,BR001,baseline|refined,word|char,1,0.416842,,,pending evaluation
+M017,Beef Cheese Fries,M018,Buldak Chicken Fries,BR001,baseline|refined,word|char,1,0.460265,,,pending evaluation
+M017,Beef Cheese Fries,M013,French Fries,BR001,baseline|refined,word|char,3,0.37624,,,pending evaluation
+M017,Beef Cheese Fries,M002,Garlic Parmesan,BR001,baseline|refined,word,4,0.164672,,,pending evaluation
+M017,Beef Cheese Fries,M019,Fish N Chips,BR001,baseline|refined,word|char,4,0.355321,,,pending evaluation
+M017,Beef Cheese Fries,M027,Freefrapp Berry Cheese Cake,BR001,baseline,char,5,0.349683,,,pending evaluation
+M017,Beef Cheese Fries,M012,Tahu Cabe Garam,BR001,refined,char,5,0.282992,,,pending evaluation
+M018,Buldak Chicken Fries,M016,Truffle Mushroom Fries,BR001,baseline|refined,word|char,1,0.365476,,,pending evaluation
+M018,Buldak Chicken Fries,M017,Beef Cheese Fries,BR001,baseline|refined,word|char,1,0.460265,,,pending evaluation
+M018,Buldak Chicken Fries,M013,French Fries,BR001,baseline|refined,word|char,3,0.321856,,,pending evaluation
+M018,Buldak Chicken Fries,M010,Mala Chicken Pasta,BR001,baseline|refined,word|char,3,0.331606,,,pending evaluation
+M018,Buldak Chicken Fries,M014,Pangsit Seblak,BR001,baseline|refined,word,4,0.161002,,,pending evaluation
+M018,Buldak Chicken Fries,M019,Fish N Chips,BR001,baseline|refined,char,5,0.321438,,,pending evaluation
+M019,Fish N Chips,M013,French Fries,BR001,baseline|refined,word|char,1,0.439227,,,pending evaluation
+M019,Fish N Chips,M016,Truffle Mushroom Fries,BR001,baseline|refined,word|char,2,0.275874,,,pending evaluation
+M019,Fish N Chips,M017,Beef Cheese Fries,BR001,baseline|refined,word|char,2,0.355321,,,pending evaluation
+M019,Fish N Chips,M018,Buldak Chicken Fries,BR001,baseline|refined,word|char,3,0.321438,,,pending evaluation
+M019,Fish N Chips,M021,Pisang Goreng,BR001,baseline|refined,char,4,0.278732,,,pending evaluation
+M019,Fish N Chips,M015,Kopilogi Hotdog,BR001,baseline|refined,word,5,0.10287,,,pending evaluation
+M020,Burger Kopilogi,M015,Kopilogi Hotdog,BR001,baseline|refined,word|char,1,0.47498,,,pending evaluation
+M020,Burger Kopilogi,M013,French Fries,BR001,baseline|refined,word|char,2,0.379069,,,pending evaluation
+M020,Burger Kopilogi,M034,Es Kopilogi Original,BR001,baseline,word|char,3,0.296647,,,pending evaluation
+M020,Burger Kopilogi,M011,Risoles,BR001,baseline|refined,word|char,3,0.264673,,,pending evaluation
+M020,Burger Kopilogi,M022,Ubi Goreng,BR001,baseline|refined,word|char,4,0.226321,,,pending evaluation
+M020,Burger Kopilogi,M036,Es Kopilogi Jelly Cafe,BR001,baseline,char,5,0.255919,,,pending evaluation
+M020,Burger Kopilogi,M018,Buldak Chicken Fries,BR001,refined,word|char,5,0.163873,,,pending evaluation
+M022,Ubi Goreng,M021,Pisang Goreng,BR001,baseline|refined,word|char,1,0.667979,,,pending evaluation
+M022,Ubi Goreng,M023,Croffle,BR001,baseline|refined,word|char,2,0.280372,,,pending evaluation
+M022,Ubi Goreng,M013,French Fries,BR001,baseline|refined,word|char,2,0.286447,,,pending evaluation
+M022,Ubi Goreng,M020,Burger Kopilogi,BR001,baseline|refined,word|char,3,0.226321,,,pending evaluation
+M022,Ubi Goreng,M015,Kopilogi Hotdog,BR001,baseline|refined,word,4,0.092342,,,pending evaluation
+M022,Ubi Goreng,M011,Risoles,BR001,baseline|refined,char,5,0.183065,,,pending evaluation
+M023,Croffle,M022,Ubi Goreng,BR001,baseline|refined,word|char,1,0.280372,,,pending evaluation
+M023,Croffle,M021,Pisang Goreng,BR001,baseline|refined,word|char,2,0.275825,,,pending evaluation
+M023,Croffle,M032,Kopipora Slush Ice,BR001,baseline,word,3,0.09282,,,pending evaluation
+M023,Croffle,M016,Truffle Mushroom Fries,BR001,baseline|refined,char,3,0.240289,,,pending evaluation
+M023,Croffle,M018,Buldak Chicken Fries,BR001,refined,word|char,3,0.12022,,,pending evaluation
+M023,Croffle,M006,Creamy Pasta,BR001,baseline,word|char,4,0.214427,,,pending evaluation
+M023,Croffle,M020,Burger Kopilogi,BR001,refined,word,4,0.039756,,,pending evaluation
+M023,Croffle,M009,Korean Buttery Pasta,BR001,baseline,word|char,5,0.138212,,,pending evaluation
+M023,Croffle,M014,Pangsit Seblak,BR001,refined,word,5,0.033596,,,pending evaluation
+M023,Croffle,M012,Tahu Cabe Garam,BR001,refined,char,5,0.111,,,pending evaluation
+M025,Freefrapp Yugo Berry,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word|char,1,0.817431,,,pending evaluation
+M025,Freefrapp Yugo Berry,M027,Freefrapp Berry Cheese Cake,BR001,baseline|refined,word|char,2,0.626399,,,pending evaluation
+M025,Freefrapp Yugo Berry,M028,Freefrapp Black Brons,BR001,baseline|refined,word,3,0.313239,,,pending evaluation
+M025,Freefrapp Yugo Berry,M026,Freefrapp Green Tea,BR001,baseline|refined,char,3,0.580744,,,pending evaluation
+M025,Freefrapp Yugo Berry,M030,Freefrapp Candy Gum,BR001,baseline|refined,word|char,4,0.559102,,,pending evaluation
+M025,Freefrapp Yugo Berry,M031,Freefrapp Java Chip,BR001,baseline|refined,word|char,5,0.557288,,,pending evaluation
+M026,Freefrapp Green Tea,M024,Freefrapp Salted Caramel,BR001,baseline|refined,word,1,0.314544,,,pending evaluation
+M026,Freefrapp Green Tea,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word|char,1,0.583685,,,pending evaluation
+M026,Freefrapp Green Tea,M027,Freefrapp Berry Cheese Cake,BR001,baseline|refined,word,2,0.289029,,,pending evaluation
+M026,Freefrapp Green Tea,M025,Freefrapp Yugo Berry,BR001,baseline|refined,word|char,2,0.580744,,,pending evaluation
+M026,Freefrapp Green Tea,M030,Freefrapp Candy Gum,BR001,baseline|refined,char,3,0.572868,,,pending evaluation
+M026,Freefrapp Green Tea,M031,Freefrapp Java Chip,BR001,baseline|refined,char,4,0.572,,,pending evaluation
+M026,Freefrapp Green Tea,M028,Freefrapp Black Brons,BR001,baseline|refined,word|char,5,0.544037,,,pending evaluation
+M027,Freefrapp Berry Cheese Cake,M025,Freefrapp Yugo Berry,BR001,baseline|refined,word|char,1,0.626399,,,pending evaluation
+M027,Freefrapp Berry Cheese Cake,M024,Freefrapp Salted Caramel,BR001,baseline|refined,word|char,2,0.478209,,,pending evaluation
+M027,Freefrapp Berry Cheese Cake,M026,Freefrapp Green Tea,BR001,baseline|refined,word|char,2,0.520521,,,pending evaluation
+M027,Freefrapp Berry Cheese Cake,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word,4,0.241424,,,pending evaluation
+M027,Freefrapp Berry Cheese Cake,M031,Freefrapp Java Chip,BR001,baseline|refined,char,4,0.467329,,,pending evaluation
+M027,Freefrapp Berry Cheese Cake,M028,Freefrapp Black Brons,BR001,baseline|refined,word,5,0.237097,,,pending evaluation
+M027,Freefrapp Berry Cheese Cake,M030,Freefrapp Candy Gum,BR001,baseline|refined,char,5,0.462351,,,pending evaluation
+M028,Freefrapp Black Brons,M025,Freefrapp Yugo Berry,BR001,baseline|refined,word|char,1,0.533984,,,pending evaluation
+M028,Freefrapp Black Brons,M026,Freefrapp Green Tea,BR001,baseline|refined,word|char,1,0.544037,,,pending evaluation
+M028,Freefrapp Black Brons,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word|char,2,0.533486,,,pending evaluation
+M028,Freefrapp Black Brons,M030,Freefrapp Candy Gum,BR001,baseline|refined,word|char,3,0.517191,,,pending evaluation
+M028,Freefrapp Black Brons,M031,Freefrapp Java Chip,BR001,baseline|refined,word|char,4,0.522063,,,pending evaluation
+M029,Freefrapp Yugo Mango,M025,Freefrapp Yugo Berry,BR001,baseline|refined,word|char,1,0.817431,,,pending evaluation
+M029,Freefrapp Yugo Mango,M028,Freefrapp Black Brons,BR001,baseline|refined,word|char,2,0.533486,,,pending evaluation
+M029,Freefrapp Yugo Mango,M026,Freefrapp Green Tea,BR001,baseline|refined,word|char,2,0.583685,,,pending evaluation
+M029,Freefrapp Yugo Mango,M030,Freefrapp Candy Gum,BR001,baseline|refined,word|char,3,0.55488,,,pending evaluation
+M029,Freefrapp Yugo Mango,M031,Freefrapp Java Chip,BR001,baseline|refined,word|char,3,0.559994,,,pending evaluation
+M030,Freefrapp Candy Gum,M025,Freefrapp Yugo Berry,BR001,baseline|refined,word|char,1,0.559102,,,pending evaluation
+M030,Freefrapp Candy Gum,M026,Freefrapp Green Tea,BR001,baseline|refined,word|char,1,0.572868,,,pending evaluation
+M030,Freefrapp Candy Gum,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word|char,2,0.55488,,,pending evaluation
+M030,Freefrapp Candy Gum,M028,Freefrapp Black Brons,BR001,baseline|refined,word|char,3,0.517191,,,pending evaluation
+M030,Freefrapp Candy Gum,M031,Freefrapp Java Chip,BR001,baseline|refined,word|char,4,0.54528,,,pending evaluation
+M031,Freefrapp Java Chip,M025,Freefrapp Yugo Berry,BR001,baseline|refined,word|char,1,0.557288,,,pending evaluation
+M031,Freefrapp Java Chip,M026,Freefrapp Green Tea,BR001,baseline|refined,word|char,1,0.572,,,pending evaluation
+M031,Freefrapp Java Chip,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word|char,2,0.559994,,,pending evaluation
+M031,Freefrapp Java Chip,M028,Freefrapp Black Brons,BR001,baseline|refined,word|char,3,0.522063,,,pending evaluation
+M031,Freefrapp Java Chip,M030,Freefrapp Candy Gum,BR001,baseline|refined,word|char,4,0.54528,,,pending evaluation
+M032,Kopipora Slush Ice,M050,Americano,BR001,refined,word|char,2,0.094013,,,pending evaluation
+M032,Kopipora Slush Ice,M054,Cappuccino,BR001,refined,word,3,0.017967,,,pending evaluation
+M032,Kopipora Slush Ice,M051,Manual Brew,BR001,refined,word|char,4,0.093994,,,pending evaluation
+M032,Kopipora Slush Ice,M027,Freefrapp Berry Cheese Cake,BR001,refined,word,5,0.016137,,,pending evaluation
+M032,Kopipora Slush Ice,M038,Es Kopilogi Tiramisu,BR001,refined,char,5,0.085204,,,pending evaluation
+M033,Kopipora Original,M032,Kopipora Slush Ice,BR001,baseline|refined,word|char,1,0.471609,,,pending evaluation
+M033,Kopipora Original,M034,Es Kopilogi Original,BR001,baseline|refined,word|char,1,0.552138,,,pending evaluation
+M033,Kopipora Original,M025,Freefrapp Yugo Berry,BR001,baseline|refined,word,3,0.080648,,,pending evaluation
+M033,Kopipora Original,M037,Es Kopilogi Choco Brons,BR001,baseline|refined,char,3,0.149023,,,pending evaluation
+M033,Kopipora Original,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word,4,0.07941,,,pending evaluation
+M033,Kopipora Original,M036,Es Kopilogi Jelly Cafe,BR001,baseline|refined,char,4,0.140286,,,pending evaluation
+M033,Kopipora Original,M028,Freefrapp Black Brons,BR001,baseline|refined,word,5,0.077987,,,pending evaluation
+M033,Kopipora Original,M035,Es Kopilogi Pure 290ml,BR001,baseline|refined,char,5,0.126226,,,pending evaluation
+M035,Es Kopilogi Pure 290ml,M039,Es Kopilogi Butterscotch,BR001,baseline|refined,word,1,0.381531,,,pending evaluation
+M035,Es Kopilogi Pure 290ml,M034,Es Kopilogi Original,BR001,baseline|refined,word|char,1,0.439487,,,pending evaluation
+M035,Es Kopilogi Pure 290ml,M038,Es Kopilogi Tiramisu,BR001,baseline|refined,word|char,2,0.381531,,,pending evaluation
+M035,Es Kopilogi Pure 290ml,M036,Es Kopilogi Jelly Cafe,BR001,baseline|refined,word|char,2,0.409338,,,pending evaluation
+M035,Es Kopilogi Pure 290ml,M037,Es Kopilogi Choco Brons,BR001,baseline|refined,word|char,3,0.395581,,,pending evaluation
+M035,Es Kopilogi Pure 290ml,M055,Gemon 500ml,BR001,baseline|refined,char,5,0.350336,,,pending evaluation
+M036,Es Kopilogi Jelly Cafe,M039,Es Kopilogi Butterscotch,BR001,baseline|refined,word|char,1,0.476609,,,pending evaluation
+M036,Es Kopilogi Jelly Cafe,M034,Es Kopilogi Original,BR001,baseline|refined,word|char,1,0.507385,,,pending evaluation
+M036,Es Kopilogi Jelly Cafe,M038,Es Kopilogi Tiramisu,BR001,baseline|refined,word|char,2,0.476609,,,pending evaluation
+M036,Es Kopilogi Jelly Cafe,M037,Es Kopilogi Choco Brons,BR001,baseline|refined,word|char,2,0.467037,,,pending evaluation
+M036,Es Kopilogi Jelly Cafe,M035,Es Kopilogi Pure 290ml,BR001,baseline|refined,word|char,4,0.409338,,,pending evaluation
+M037,Es Kopilogi Choco Brons,M034,Es Kopilogi Original,BR001,baseline|refined,word|char,1,0.503146,,,pending evaluation
+M037,Es Kopilogi Choco Brons,M039,Es Kopilogi Butterscotch,BR001,baseline|refined,word|char,2,0.475705,,,pending evaluation
+M037,Es Kopilogi Choco Brons,M036,Es Kopilogi Jelly Cafe,BR001,baseline|refined,word|char,2,0.467037,,,pending evaluation
+M037,Es Kopilogi Choco Brons,M038,Es Kopilogi Tiramisu,BR001,baseline|refined,word|char,3,0.475705,,,pending evaluation
+M037,Es Kopilogi Choco Brons,M035,Es Kopilogi Pure 290ml,BR001,baseline|refined,word|char,5,0.395581,,,pending evaluation
+M038,Es Kopilogi Tiramisu,M039,Es Kopilogi Butterscotch,BR001,baseline|refined,word|char,1,0.608516,,,pending evaluation
+M038,Es Kopilogi Tiramisu,M034,Es Kopilogi Original,BR001,baseline|refined,word|char,1,0.510842,,,pending evaluation
+M038,Es Kopilogi Tiramisu,M036,Es Kopilogi Jelly Cafe,BR001,baseline|refined,word|char,2,0.476609,,,pending evaluation
+M038,Es Kopilogi Tiramisu,M037,Es Kopilogi Choco Brons,BR001,baseline|refined,word|char,3,0.475705,,,pending evaluation
+M038,Es Kopilogi Tiramisu,M035,Es Kopilogi Pure 290ml,BR001,baseline|refined,word|char,5,0.381531,,,pending evaluation
+M039,Es Kopilogi Butterscotch,M038,Es Kopilogi Tiramisu,BR001,baseline|refined,word|char,1,0.608516,,,pending evaluation
+M039,Es Kopilogi Butterscotch,M034,Es Kopilogi Original,BR001,baseline|refined,word|char,1,0.510842,,,pending evaluation
+M039,Es Kopilogi Butterscotch,M036,Es Kopilogi Jelly Cafe,BR001,baseline|refined,word|char,3,0.476609,,,pending evaluation
+M039,Es Kopilogi Butterscotch,M037,Es Kopilogi Choco Brons,BR001,baseline|refined,word|char,3,0.475705,,,pending evaluation
+M039,Es Kopilogi Butterscotch,M035,Es Kopilogi Pure 290ml,BR001,baseline|refined,word|char,5,0.381531,,,pending evaluation
+M041,Choco Latte,M040,Green Tea Latte,BR001,baseline|refined,word|char,1,0.636554,,,pending evaluation
+M041,Choco Latte,M043,Mazagran Brew,BR001,baseline|refined,word|char,2,0.297686,,,pending evaluation
+M041,Choco Latte,M042,Orange-Ji Brew,BR001,baseline|refined,word|char,2,0.324484,,,pending evaluation
+M041,Choco Latte,M052,Cafe Latte,BR001,baseline|refined,word|char,4,0.216577,,,pending evaluation
+M041,Choco Latte,M037,Es Kopilogi Choco Brons,BR001,baseline|refined,word|char,4,0.264808,,,pending evaluation
+M042,Orange-Ji Brew,M043,Mazagran Brew,BR001,baseline|refined,word|char,1,0.534168,,,pending evaluation
+M042,Orange-Ji Brew,M041,Choco Latte,BR001,baseline|refined,word|char,2,0.324484,,,pending evaluation
+M042,Orange-Ji Brew,M040,Green Tea Latte,BR001,baseline|refined,word|char,3,0.293416,,,pending evaluation
+M042,Orange-Ji Brew,M001,Orange BBQ,BR001,baseline,word|char,3,0.303447,,,pending evaluation
+M042,Orange-Ji Brew,M051,Manual Brew,BR001,baseline|refined,word|char,4,0.193957,,,pending evaluation
+M042,Orange-Ji Brew,M033,Kopipora Original,BR001,refined,word,5,0.04108,,,pending evaluation
+M042,Orange-Ji Brew,M056,Gemon 1L,BR001,refined,char,5,0.162889,,,pending evaluation
+M043,Mazagran Brew,M042,Orange-Ji Brew,BR001,baseline|refined,word|char,1,0.534168,,,pending evaluation
+M043,Mazagran Brew,M041,Choco Latte,BR001,baseline|refined,word|char,2,0.297686,,,pending evaluation
+M043,Mazagran Brew,M040,Green Tea Latte,BR001,baseline|refined,word|char,3,0.279393,,,pending evaluation
+M043,Mazagran Brew,M051,Manual Brew,BR001,baseline|refined,word|char,4,0.183267,,,pending evaluation
+M043,Mazagran Brew,M033,Kopipora Original,BR001,baseline|refined,word,5,0.048318,,,pending evaluation
+M043,Mazagran Brew,M056,Gemon 1L,BR001,baseline|refined,char,5,0.146784,,,pending evaluation
+M045,Better Bear,M044,Bikini Better,BR001,baseline|refined,word|char,1,0.746035,,,pending evaluation
+M045,Better Bear,M046,Love Berry Much,BR001,baseline|refined,word|char,2,0.513913,,,pending evaluation
+M045,Better Bear,M049,Shaken Mango Dragon,BR001,baseline|refined,word|char,3,0.471914,,,pending evaluation
+M045,Better Bear,M048,Shaken Lemonade Black Tea,BR001,baseline|refined,word|char,4,0.401795,,,pending evaluation
+M045,Better Bear,M047,Shaken Lemonade Peach Tea,BR001,baseline|refined,word|char,5,0.389044,,,pending evaluation
+M046,Love Berry Much,M045,Better Bear,BR001,baseline|refined,word|char,1,0.513913,,,pending evaluation
+M046,Love Berry Much,M044,Bikini Better,BR001,baseline|refined,word|char,2,0.474651,,,pending evaluation
+M046,Love Berry Much,M049,Shaken Mango Dragon,BR001,baseline|refined,word|char,3,0.432972,,,pending evaluation
+M046,Love Berry Much,M048,Shaken Lemonade Black Tea,BR001,baseline|refined,word|char,4,0.360732,,,pending evaluation
+M046,Love Berry Much,M047,Shaken Lemonade Peach Tea,BR001,baseline|refined,word|char,4,0.381707,,,pending evaluation
+M047,Shaken Lemonade Peach Tea,M048,Shaken Lemonade Black Tea,BR001,baseline|refined,word|char,1,0.744041,,,pending evaluation
+M047,Shaken Lemonade Peach Tea,M045,Better Bear,BR001,baseline|refined,word|char,2,0.389044,,,pending evaluation
+M047,Shaken Lemonade Peach Tea,M044,Bikini Better,BR001,baseline|refined,word|char,3,0.355062,,,pending evaluation
+M047,Shaken Lemonade Peach Tea,M046,Love Berry Much,BR001,baseline|refined,word|char,3,0.381707,,,pending evaluation
+M047,Shaken Lemonade Peach Tea,M049,Shaken Mango Dragon,BR001,baseline|refined,word|char,4,0.364672,,,pending evaluation
+M048,Shaken Lemonade Black Tea,M047,Shaken Lemonade Peach Tea,BR001,baseline|refined,word|char,1,0.744041,,,pending evaluation
+M048,Shaken Lemonade Black Tea,M045,Better Bear,BR001,baseline|refined,word|char,2,0.401795,,,pending evaluation
+M048,Shaken Lemonade Black Tea,M044,Bikini Better,BR001,baseline|refined,word|char,3,0.368379,,,pending evaluation
+M048,Shaken Lemonade Black Tea,M049,Shaken Mango Dragon,BR001,baseline|refined,word|char,4,0.362594,,,pending evaluation
+M048,Shaken Lemonade Black Tea,M046,Love Berry Much,BR001,baseline|refined,word|char,5,0.360732,,,pending evaluation
+M049,Shaken Mango Dragon,M045,Better Bear,BR001,baseline|refined,word|char,1,0.471914,,,pending evaluation
+M049,Shaken Mango Dragon,M044,Bikini Better,BR001,baseline|refined,word|char,2,0.439172,,,pending evaluation
+M049,Shaken Mango Dragon,M046,Love Berry Much,BR001,baseline|refined,word|char,3,0.432972,,,pending evaluation
+M049,Shaken Mango Dragon,M029,Freefrapp Yugo Mango,BR001,baseline|refined,word,4,0.207811,,,pending evaluation
+M049,Shaken Mango Dragon,M047,Shaken Lemonade Peach Tea,BR001,baseline|refined,char,4,0.364672,,,pending evaluation
+M049,Shaken Mango Dragon,M048,Shaken Lemonade Black Tea,BR001,baseline|refined,word|char,5,0.362594,,,pending evaluation
+M050,Americano,M032,Kopipora Slush Ice,BR001,refined,word,5,0.019833,,,pending evaluation
+M051,Manual Brew,M050,Americano,BR001,baseline|refined,word|char,1,0.327902,,,pending evaluation
+M051,Manual Brew,M052,Cafe Latte,BR001,baseline|refined,word|char,1,0.334619,,,pending evaluation
+M051,Manual Brew,M054,Cappuccino,BR001,baseline|refined,word|char,3,0.294615,,,pending evaluation
+M051,Manual Brew,M053,Cafe Salted Caramel,BR001,baseline|refined,word|char,4,0.236392,,,pending evaluation
+M051,Manual Brew,M043,Mazagran Brew,BR001,baseline|refined,word,5,0.076842,,,pending evaluation
+M051,Manual Brew,M042,Orange-Ji Brew,BR001,baseline|refined,char,5,0.193957,,,pending evaluation
+M052,Cafe Latte,M054,Cappuccino,BR001,baseline|refined,word|char,1,0.75063,,,pending evaluation
+M052,Cafe Latte,M050,Americano,BR001,baseline|refined,word|char,2,0.649225,,,pending evaluation
+M052,Cafe Latte,M053,Cafe Salted Caramel,BR001,baseline|refined,word|char,3,0.486998,,,pending evaluation
+M052,Cafe Latte,M051,Manual Brew,BR001,baseline|refined,word|char,4,0.334619,,,pending evaluation
+M052,Cafe Latte,M040,Green Tea Latte,BR001,baseline|refined,word|char,5,0.312395,,,pending evaluation
+M053,Cafe Salted Caramel,M024,Freefrapp Salted Caramel,BR001,baseline|refined,word|char,1,0.68199,,,pending evaluation
+M053,Cafe Salted Caramel,M052,Cafe Latte,BR001,baseline|refined,word|char,2,0.486998,,,pending evaluation
+M053,Cafe Salted Caramel,M054,Cappuccino,BR001,baseline|refined,word|char,3,0.376348,,,pending evaluation
+M053,Cafe Salted Caramel,M050,Americano,BR001,baseline|refined,word|char,4,0.362226,,,pending evaluation
+M053,Cafe Salted Caramel,M051,Manual Brew,BR001,baseline|refined,word|char,5,0.236392,,,pending evaluation
+M054,Cappuccino,M052,Cafe Latte,BR001,baseline|refined,word|char,1,0.75063,,,pending evaluation
+M054,Cappuccino,M050,Americano,BR001,baseline|refined,word|char,2,0.581003,,,pending evaluation
+M054,Cappuccino,M053,Cafe Salted Caramel,BR001,baseline|refined,word|char,3,0.376348,,,pending evaluation
+M054,Cappuccino,M051,Manual Brew,BR001,baseline|refined,word|char,4,0.294615,,,pending evaluation
+M054,Cappuccino,M040,Green Tea Latte,BR001,baseline|refined,word|char,5,0.165657,,,pending evaluation
+M056,Gemon 1L,M055,Gemon 500ml,BR001,baseline|refined,word|char,1,0.777761,,,pending evaluation
+M056,Gemon 1L,M035,Es Kopilogi Pure 290ml,BR001,baseline|refined,word|char,2,0.302037,,,pending evaluation
+M056,Gemon 1L,M041,Choco Latte,BR001,baseline|refined,word|char,3,0.179573,,,pending evaluation
+M056,Gemon 1L,M043,Mazagran Brew,BR001,baseline|refined,word,4,0.039282,,,pending evaluation
+M056,Gemon 1L,M040,Green Tea Latte,BR001,baseline|refined,word|char,4,0.16514,,,pending evaluation
+M056,Gemon 1L,M042,Orange-Ji Brew,BR001,baseline|refined,char,5,0.162889,,,pending evaluation
+M058,Nasi kuning abon,M057,Nasi kuning tongkol,BR002,baseline|refined,word|char,1,0.599219,,,pending evaluation
+M058,Nasi kuning abon,M066,Nasi tutug oncom Telur,BR002,baseline|refined,word|char,2,0.353409,,,pending evaluation
+M058,Nasi kuning abon,M067,Nasi tutug oncom Ayam,BR002,baseline|refined,word,3,0.203181,,,pending evaluation
+M058,Nasi kuning abon,M071,Nasi ayam serundeng,BR002,baseline|refined,word|char,3,0.320822,,,pending evaluation
+M058,Nasi kuning abon,M064,Nasi kremes ayam Paha,BR002,baseline|refined,word|char,4,0.305055,,,pending evaluation
+M058,Nasi kuning abon,M059,Nasi telur,BR002,baseline|refined,char,4,0.318214,,,pending evaluation
+M059,Nasi telur,M066,Nasi tutug oncom Telur,BR002,baseline|refined,word|char,1,0.473969,,,pending evaluation
+M059,Nasi telur,M070,Nasi cumi pedas,BR002,baseline|refined,word,2,0.29629,,,pending evaluation
+M059,Nasi telur,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,char,2,0.451473,,,pending evaluation
+M059,Nasi telur,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,3,0.440143,,,pending evaluation
+M059,Nasi telur,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word,4,0.266744,,,pending evaluation
+M059,Nasi telur,M062,Nasi Kremes telur brekele Tongkol,BR002,baseline|refined,char,4,0.420558,,,pending evaluation
+M059,Nasi telur,M068,Nasi ayam mini krispi,BR002,baseline|refined,word,5,0.26458,,,pending evaluation
+M059,Nasi telur,M061,Nasi Kremes telur brekele Tempe Orek,BR002,baseline|refined,char,5,0.414084,,,pending evaluation
+M060,Nasi kremes telur brekele,M062,Nasi Kremes telur brekele Tongkol,BR002,baseline|refined,word|char,1,0.751302,,,pending evaluation
+M060,Nasi kremes telur brekele,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,word|char,1,0.791788,,,pending evaluation
+M060,Nasi kremes telur brekele,M061,Nasi Kremes telur brekele Tempe Orek,BR002,baseline|refined,word|char,3,0.729728,,,pending evaluation
+M060,Nasi kremes telur brekele,M064,Nasi kremes ayam Paha,BR002,baseline|refined,word|char,4,0.510142,,,pending evaluation
+M060,Nasi kremes telur brekele,M065,Nasi kremes sambal cumi,BR002,baseline|refined,word|char,5,0.449571,,,pending evaluation
+M061,Nasi Kremes telur brekele Tempe Orek,M062,Nasi Kremes telur brekele Tongkol,BR002,baseline|refined,word|char,1,0.688398,,,pending evaluation
+M061,Nasi Kremes telur brekele Tempe Orek,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,word|char,1,0.738044,,,pending evaluation
+M061,Nasi Kremes telur brekele Tempe Orek,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,2,0.729728,,,pending evaluation
+M061,Nasi Kremes telur brekele Tempe Orek,M065,Nasi kremes sambal cumi,BR002,baseline|refined,word|char,4,0.418305,,,pending evaluation
+M061,Nasi Kremes telur brekele Tempe Orek,M064,Nasi kremes ayam Paha,BR002,baseline|refined,word,5,0.238739,,,pending evaluation
+M061,Nasi Kremes telur brekele Tempe Orek,M059,Nasi telur,BR002,baseline|refined,char,5,0.414084,,,pending evaluation
+M062,Nasi Kremes telur brekele Tongkol,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,word|char,1,0.747041,,,pending evaluation
+M062,Nasi Kremes telur brekele Tongkol,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,1,0.751302,,,pending evaluation
+M062,Nasi Kremes telur brekele Tongkol,M061,Nasi Kremes telur brekele Tempe Orek,BR002,baseline|refined,word|char,2,0.688398,,,pending evaluation
+M062,Nasi Kremes telur brekele Tongkol,M057,Nasi kuning tongkol,BR002,baseline|refined,word|char,4,0.491816,,,pending evaluation
+M062,Nasi Kremes telur brekele Tongkol,M065,Nasi kremes sambal cumi,BR002,baseline|refined,word|char,5,0.434091,,,pending evaluation
+M063,Nasi Kremes telur brekele Ayam Mini,M062,Nasi Kremes telur brekele Tongkol,BR002,baseline|refined,word|char,1,0.747041,,,pending evaluation
+M063,Nasi Kremes telur brekele Ayam Mini,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,1,0.791788,,,pending evaluation
+M063,Nasi Kremes telur brekele Ayam Mini,M061,Nasi Kremes telur brekele Tempe Orek,BR002,baseline|refined,word|char,2,0.738044,,,pending evaluation
+M063,Nasi Kremes telur brekele Ayam Mini,M068,Nasi ayam mini krispi,BR002,baseline|refined,word,4,0.354715,,,pending evaluation
+M063,Nasi Kremes telur brekele Ayam Mini,M064,Nasi kremes ayam Paha,BR002,baseline|refined,word|char,4,0.483209,,,pending evaluation
+M063,Nasi Kremes telur brekele Ayam Mini,M065,Nasi kremes sambal cumi,BR002,baseline|refined,char,5,0.463961,,,pending evaluation
+M064,Nasi kremes ayam Paha,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,1,0.510142,,,pending evaluation
+M064,Nasi kremes ayam Paha,M067,Nasi tutug oncom Ayam,BR002,baseline|refined,word|char,2,0.420276,,,pending evaluation
+M064,Nasi kremes ayam Paha,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,word|char,2,0.483209,,,pending evaluation
+M064,Nasi kremes ayam Paha,M065,Nasi kremes sambal cumi,BR002,baseline|refined,word|char,3,0.428675,,,pending evaluation
+M064,Nasi kremes ayam Paha,M062,Nasi Kremes telur brekele Tongkol,BR002,baseline|refined,word,4,0.263297,,,pending evaluation
+M064,Nasi kremes ayam Paha,M071,Nasi ayam serundeng,BR002,baseline|refined,char,5,0.397787,,,pending evaluation
+M065,Nasi kremes sambal cumi,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,1,0.449571,,,pending evaluation
+M065,Nasi kremes sambal cumi,M070,Nasi cumi pedas,BR002,baseline|refined,word|char,1,0.508134,,,pending evaluation
+M065,Nasi kremes sambal cumi,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,word|char,2,0.463961,,,pending evaluation
+M065,Nasi kremes sambal cumi,M062,Nasi Kremes telur brekele Tongkol,BR002,baseline|refined,word|char,3,0.434091,,,pending evaluation
+M065,Nasi kremes sambal cumi,M061,Nasi Kremes telur brekele Tempe Orek,BR002,baseline|refined,word,5,0.27902,,,pending evaluation
+M065,Nasi kremes sambal cumi,M064,Nasi kremes ayam Paha,BR002,baseline|refined,char,5,0.428675,,,pending evaluation
+M066,Nasi tutug oncom Telur,M067,Nasi tutug oncom Ayam,BR002,baseline|refined,word|char,1,0.821032,,,pending evaluation
+M066,Nasi tutug oncom Telur,M059,Nasi telur,BR002,baseline|refined,word|char,2,0.473969,,,pending evaluation
+M066,Nasi tutug oncom Telur,M058,Nasi kuning abon,BR002,baseline|refined,word|char,3,0.353409,,,pending evaluation
+M066,Nasi tutug oncom Telur,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,3,0.393741,,,pending evaluation
+M066,Nasi tutug oncom Telur,M057,Nasi kuning tongkol,BR002,baseline|refined,word,5,0.196509,,,pending evaluation
+M066,Nasi tutug oncom Telur,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,char,5,0.348611,,,pending evaluation
+M067,Nasi tutug oncom Ayam,M066,Nasi tutug oncom Telur,BR002,baseline|refined,word|char,1,0.821032,,,pending evaluation
+M067,Nasi tutug oncom Ayam,M064,Nasi kremes ayam Paha,BR002,baseline|refined,word|char,2,0.420276,,,pending evaluation
+M067,Nasi tutug oncom Ayam,M057,Nasi kuning tongkol,BR002,baseline|refined,word,3,0.259661,,,pending evaluation
+M067,Nasi tutug oncom Ayam,M071,Nasi ayam serundeng,BR002,baseline|refined,word|char,3,0.390311,,,pending evaluation
+M067,Nasi tutug oncom Ayam,M068,Nasi ayam mini krispi,BR002,baseline|refined,char,4,0.33641,,,pending evaluation
+M067,Nasi tutug oncom Ayam,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word|char,5,0.326352,,,pending evaluation
+M068,Nasi ayam mini krispi,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word|char,1,0.40229,,,pending evaluation
+M068,Nasi ayam mini krispi,M063,Nasi Kremes telur brekele Ayam Mini,BR002,baseline|refined,word|char,1,0.415368,,,pending evaluation
+M068,Nasi ayam mini krispi,M071,Nasi ayam serundeng,BR002,baseline|refined,word|char,3,0.347726,,,pending evaluation
+M068,Nasi ayam mini krispi,M064,Nasi kremes ayam Paha,BR002,baseline|refined,char,3,0.357996,,,pending evaluation
+M068,Nasi ayam mini krispi,M070,Nasi cumi pedas,BR002,baseline|refined,word,4,0.281623,,,pending evaluation
+M068,Nasi ayam mini krispi,M059,Nasi telur,BR002,baseline|refined,word|char,4,0.348234,,,pending evaluation
+M069,Nasi ayam goreng mentega,M068,Nasi ayam mini krispi,BR002,baseline|refined,word|char,1,0.40229,,,pending evaluation
+M069,Nasi ayam goreng mentega,M072,Nasi goreng ijo,BR002,baseline|refined,char,1,0.408562,,,pending evaluation
+M069,Nasi ayam goreng mentega,M070,Nasi cumi pedas,BR002,baseline|refined,word|char,2,0.404691,,,pending evaluation
+M069,Nasi ayam goreng mentega,M071,Nasi ayam serundeng,BR002,baseline|refined,word|char,3,0.358956,,,pending evaluation
+M069,Nasi ayam goreng mentega,M059,Nasi telur,BR002,baseline|refined,word,4,0.266744,,,pending evaluation
+M069,Nasi ayam goreng mentega,M073,Nasi goreng cikur,BR002,baseline|refined,char,4,0.389982,,,pending evaluation
+M069,Nasi ayam goreng mentega,M067,Nasi tutug oncom Ayam,BR002,baseline|refined,word,5,0.239367,,,pending evaluation
+M070,Nasi cumi pedas,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word|char,1,0.404691,,,pending evaluation
+M070,Nasi cumi pedas,M065,Nasi kremes sambal cumi,BR002,baseline|refined,word|char,1,0.508134,,,pending evaluation
+M070,Nasi cumi pedas,M059,Nasi telur,BR002,baseline|refined,word|char,3,0.384817,,,pending evaluation
+M070,Nasi cumi pedas,M068,Nasi ayam mini krispi,BR002,baseline|refined,word|char,4,0.333171,,,pending evaluation
+M070,Nasi cumi pedas,M071,Nasi ayam serundeng,BR002,baseline|refined,word,5,0.198158,,,pending evaluation
+M070,Nasi cumi pedas,M072,Nasi goreng ijo,BR002,baseline|refined,char,5,0.30029,,,pending evaluation
+M071,Nasi ayam serundeng,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word|char,1,0.358956,,,pending evaluation
+M071,Nasi ayam serundeng,M064,Nasi kremes ayam Paha,BR002,baseline|refined,word|char,1,0.397787,,,pending evaluation
+M071,Nasi ayam serundeng,M060,Nasi kremes telur brekele,BR002,baseline|refined,word|char,2,0.32833,,,pending evaluation
+M071,Nasi ayam serundeng,M067,Nasi tutug oncom Ayam,BR002,baseline|refined,word|char,2,0.390311,,,pending evaluation
+M071,Nasi ayam serundeng,M068,Nasi ayam mini krispi,BR002,baseline|refined,word|char,3,0.347726,,,pending evaluation
+M072,Nasi goreng ijo,M073,Nasi goreng cikur,BR002,baseline|refined,word|char,1,0.57735,,,pending evaluation
+M072,Nasi goreng ijo,M074,Nasi goreng jadool,BR002,baseline|refined,word|char,2,0.510686,,,pending evaluation
+M072,Nasi goreng ijo,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word|char,3,0.408562,,,pending evaluation
+M072,Nasi goreng ijo,M086,KOPLOG GREENTEA,BR002,baseline,word,4,0.139384,,,pending evaluation
+M072,Nasi goreng ijo,M058,Nasi kuning abon,BR002,baseline|refined,word,4,0.136003,,,pending evaluation
+M072,Nasi goreng ijo,M070,Nasi cumi pedas,BR002,baseline|refined,char,4,0.30029,,,pending evaluation
+M072,Nasi goreng ijo,M059,Nasi telur,BR002,baseline|refined,char,5,0.263986,,,pending evaluation
+M072,Nasi goreng ijo,M057,Nasi kuning tongkol,BR002,refined,word,5,0.131529,,,pending evaluation
+M073,Nasi goreng cikur,M072,Nasi goreng ijo,BR002,baseline|refined,word|char,1,0.57735,,,pending evaluation
+M073,Nasi goreng cikur,M074,Nasi goreng jadool,BR002,baseline|refined,word|char,2,0.446379,,,pending evaluation
+M073,Nasi goreng cikur,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word|char,3,0.389982,,,pending evaluation
+M073,Nasi goreng cikur,M114,Pangsit seblak,BR002,baseline|refined,word,4,0.144706,,,pending evaluation
+M073,Nasi goreng cikur,M070,Nasi cumi pedas,BR002,baseline|refined,char,4,0.289018,,,pending evaluation
+M073,Nasi goreng cikur,M058,Nasi kuning abon,BR002,baseline|refined,word,5,0.1394,,,pending evaluation
+M073,Nasi goreng cikur,M059,Nasi telur,BR002,baseline|refined,char,5,0.279187,,,pending evaluation
+M074,Nasi goreng jadool,M072,Nasi goreng ijo,BR002,baseline|refined,word|char,1,0.510686,,,pending evaluation
+M074,Nasi goreng jadool,M073,Nasi goreng cikur,BR002,baseline|refined,word|char,2,0.446379,,,pending evaluation
+M074,Nasi goreng jadool,M069,Nasi ayam goreng mentega,BR002,baseline|refined,word|char,3,0.321302,,,pending evaluation
+M074,Nasi goreng jadool,M058,Nasi kuning abon,BR002,baseline|refined,word,4,0.139768,,,pending evaluation
+M074,Nasi goreng jadool,M070,Nasi cumi pedas,BR002,baseline|refined,char,4,0.222681,,,pending evaluation
+M074,Nasi goreng jadool,M057,Nasi kuning tongkol,BR002,baseline|refined,word,5,0.135171,,,pending evaluation
+M074,Nasi goreng jadool,M059,Nasi telur,BR002,baseline|refined,char,5,0.222314,,,pending evaluation
+M076,Indomie goreng caksu,M078,Indomie goreng jumbo matah,BR002,baseline|refined,word|char,1,0.563979,,,pending evaluation
+M076,Indomie goreng caksu,M079,Indomie Wijen,BR002,baseline|refined,word|char,1,0.599567,,,pending evaluation
+M076,Indomie goreng caksu,M080,Indomie goreng jumbo salted egg,BR002,baseline|refined,word|char,2,0.579607,,,pending evaluation
+M076,Indomie goreng caksu,M077,Indomie kuah susu,BR002,baseline|refined,word|char,3,0.574927,,,pending evaluation
+M076,Indomie goreng caksu,M075,Indomie ori,BR002,baseline|refined,word|char,4,0.569035,,,pending evaluation
+M077,Indomie kuah susu,M079,Indomie Wijen,BR002,baseline|refined,word|char,1,0.599238,,,pending evaluation
+M077,Indomie kuah susu,M076,Indomie goreng caksu,BR002,baseline|refined,word|char,2,0.574927,,,pending evaluation
+M077,Indomie kuah susu,M078,Indomie goreng jumbo matah,BR002,baseline|refined,word|char,3,0.508791,,,pending evaluation
+M077,Indomie kuah susu,M075,Indomie ori,BR002,baseline|refined,word|char,3,0.56209,,,pending evaluation
+M077,Indomie kuah susu,M080,Indomie goreng jumbo salted egg,BR002,baseline|refined,word|char,4,0.499993,,,pending evaluation
+M078,Indomie goreng jumbo matah,M080,Indomie goreng jumbo salted egg,BR002,baseline|refined,word|char,1,0.803983,,,pending evaluation
+M078,Indomie goreng jumbo matah,M076,Indomie goreng caksu,BR002,baseline|refined,word|char,2,0.563979,,,pending evaluation
+M078,Indomie goreng jumbo matah,M079,Indomie Wijen,BR002,baseline|refined,word|char,3,0.502533,,,pending evaluation
+M078,Indomie goreng jumbo matah,M077,Indomie kuah susu,BR002,baseline|refined,word|char,3,0.508791,,,pending evaluation
+M078,Indomie goreng jumbo matah,M075,Indomie ori,BR002,baseline|refined,word|char,5,0.481275,,,pending evaluation
+M079,Indomie Wijen,M077,Indomie kuah susu,BR002,baseline|refined,word|char,1,0.599238,,,pending evaluation
+M079,Indomie Wijen,M076,Indomie goreng caksu,BR002,baseline|refined,word|char,1,0.599567,,,pending evaluation
+M079,Indomie Wijen,M075,Indomie ori,BR002,baseline|refined,word|char,3,0.582621,,,pending evaluation
+M079,Indomie Wijen,M078,Indomie goreng jumbo matah,BR002,baseline|refined,word|char,4,0.502533,,,pending evaluation
+M079,Indomie Wijen,M080,Indomie goreng jumbo salted egg,BR002,baseline|refined,word|char,4,0.515601,,,pending evaluation
+M080,Indomie goreng jumbo salted egg,M078,Indomie goreng jumbo matah,BR002,baseline|refined,word|char,1,0.803983,,,pending evaluation
+M080,Indomie goreng jumbo salted egg,M076,Indomie goreng caksu,BR002,baseline|refined,word|char,2,0.579607,,,pending evaluation
+M080,Indomie goreng jumbo salted egg,M079,Indomie Wijen,BR002,baseline|refined,word|char,3,0.515601,,,pending evaluation
+M080,Indomie goreng jumbo salted egg,M077,Indomie kuah susu,BR002,baseline|refined,word|char,4,0.499993,,,pending evaluation
+M080,Indomie goreng jumbo salted egg,M075,Indomie ori,BR002,baseline|refined,word|char,5,0.488306,,,pending evaluation
+M081,Mie tek-tek,M075,Indomie ori,BR002,baseline|refined,word|char,1,0.538529,,,pending evaluation
+M081,Mie tek-tek,M110,Siomay dimsum,BR002,baseline|refined,word,2,0.165047,,,pending evaluation
+M081,Mie tek-tek,M079,Indomie Wijen,BR002,baseline|refined,word|char,2,0.389056,,,pending evaluation
+M081,Mie tek-tek,M076,Indomie goreng caksu,BR002,baseline|refined,word|char,3,0.379014,,,pending evaluation
+M081,Mie tek-tek,M077,Indomie kuah susu,BR002,baseline|refined,word|char,4,0.376258,,,pending evaluation
+M081,Mie tek-tek,M080,Indomie goreng jumbo salted egg,BR002,baseline|refined,char,5,0.334842,,,pending evaluation
+M082,KOPLOG HITAM,M090,KOPLOG SUSU TELOR,BR002,refined,word,5,0.277415,,,pending evaluation
+M083,KOPLOG SUSU,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,1,0.846462,,,pending evaluation
+M083,KOPLOG SUSU,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,2,0.824193,,,pending evaluation
+M083,KOPLOG SUSU,M088,KOPLOG SUSU JELLY,BR002,baseline|refined,word|char,3,0.76967,,,pending evaluation
+M083,KOPLOG SUSU,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,3,0.790634,,,pending evaluation
+M083,KOPLOG SUSU,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,4,0.672531,,,pending evaluation
+M084,KOPLOG LEMON,M086,KOPLOG GREENTEA,BR002,baseline|refined,word|char,1,0.567982,,,pending evaluation
+M084,KOPLOG LEMON,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.587537,,,pending evaluation
+M084,KOPLOG LEMON,M095,TEH LEMON,BR002,baseline|refined,word|char,3,0.522316,,,pending evaluation
+M084,KOPLOG LEMON,M082,KOPLOG HITAM,BR002,baseline|refined,char,3,0.562228,,,pending evaluation
+M084,KOPLOG LEMON,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,4,0.531489,,,pending evaluation
+M084,KOPLOG LEMON,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word,5,0.377392,,,pending evaluation
+M085,KOPLOG COKLAT,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.672531,,,pending evaluation
+M085,KOPLOG COKLAT,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,2,0.575267,,,pending evaluation
+M085,KOPLOG COKLAT,M086,KOPLOG GREENTEA,BR002,baseline|refined,word,3,0.39362,,,pending evaluation
+M085,KOPLOG COKLAT,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,3,0.568815,,,pending evaluation
+M085,KOPLOG COKLAT,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,char,4,0.55053,,,pending evaluation
+M085,KOPLOG COKLAT,M084,KOPLOG LEMON,BR002,baseline|refined,word|char,5,0.531489,,,pending evaluation
+M086,KOPLOG GREENTEA,M084,KOPLOG LEMON,BR002,baseline|refined,word|char,1,0.567982,,,pending evaluation
+M086,KOPLOG GREENTEA,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,2,0.506706,,,pending evaluation
+M086,KOPLOG GREENTEA,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,2,0.521288,,,pending evaluation
+M086,KOPLOG GREENTEA,M082,KOPLOG HITAM,BR002,baseline|refined,char,3,0.511663,,,pending evaluation
+M086,KOPLOG GREENTEA,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,4,0.475194,,,pending evaluation
+M086,KOPLOG GREENTEA,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word,5,0.347724,,,pending evaluation
+M087,KOPLOG SUSU BUTTER,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,1,0.702675,,,pending evaluation
+M087,KOPLOG SUSU BUTTER,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.790634,,,pending evaluation
+M087,KOPLOG SUSU BUTTER,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,2,0.671439,,,pending evaluation
+M087,KOPLOG SUSU BUTTER,M088,KOPLOG SUSU JELLY,BR002,baseline|refined,word|char,3,0.62815,,,pending evaluation
+M087,KOPLOG SUSU BUTTER,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,5,0.575267,,,pending evaluation
+M088,KOPLOG SUSU JELLY,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,1,0.682109,,,pending evaluation
+M088,KOPLOG SUSU JELLY,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.76967,,,pending evaluation
+M088,KOPLOG SUSU JELLY,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,2,0.652286,,,pending evaluation
+M088,KOPLOG SUSU JELLY,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,4,0.62815,,,pending evaluation
+M088,KOPLOG SUSU JELLY,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,5,0.516827,,,pending evaluation
+M089,KOPLOG SUSU PISANG,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,1,0.717373,,,pending evaluation
+M089,KOPLOG SUSU PISANG,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.824193,,,pending evaluation
+M089,KOPLOG SUSU PISANG,M088,KOPLOG SUSU JELLY,BR002,baseline|refined,word|char,2,0.652286,,,pending evaluation
+M089,KOPLOG SUSU PISANG,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,3,0.671439,,,pending evaluation
+M089,KOPLOG SUSU PISANG,M094,SUSU PISANG ORI,BR002,baseline|refined,char,4,0.663905,,,pending evaluation
+M089,KOPLOG SUSU PISANG,M085,KOPLOG COKLAT,BR002,baseline|refined,word,5,0.379362,,,pending evaluation
+M090,KOPLOG SUSU TELOR,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,1,0.717373,,,pending evaluation
+M090,KOPLOG SUSU TELOR,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.846462,,,pending evaluation
+M090,KOPLOG SUSU TELOR,M088,KOPLOG SUSU JELLY,BR002,baseline|refined,word|char,2,0.682109,,,pending evaluation
+M090,KOPLOG SUSU TELOR,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,3,0.702675,,,pending evaluation
+M090,KOPLOG SUSU TELOR,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,5,0.568815,,,pending evaluation
+M091,MANUAL BREW,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.290675,,,pending evaluation
+M091,MANUAL BREW,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,2,0.252936,,,pending evaluation
+M091,MANUAL BREW,M084,KOPLOG LEMON,BR002,baseline|refined,word|char,3,0.249712,,,pending evaluation
+M091,MANUAL BREW,M082,KOPLOG HITAM,BR002,baseline|refined,word|char,4,0.242077,,,pending evaluation
+M091,MANUAL BREW,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,char,4,0.244471,,,pending evaluation
+M091,MANUAL BREW,M086,KOPLOG GREENTEA,BR002,baseline|refined,word,5,0.169585,,,pending evaluation
+M092,NYOKLAT ORI,M102,LIMUN BERRY CHIE,BR002,refined,word,5,0.075934,,,pending evaluation
+M092,NYOKLAT ORI,M082,KOPLOG HITAM,BR002,refined,char,5,0.216812,,,pending evaluation
+M093,NYOKLAT OVALTINE,M092,NYOKLAT ORI,BR002,baseline|refined,word|char,1,0.576501,,,pending evaluation
+M093,NYOKLAT OVALTINE,M094,SUSU PISANG ORI,BR002,baseline|refined,word|char,2,0.238836,,,pending evaluation
+M093,NYOKLAT OVALTINE,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,2,0.351449,,,pending evaluation
+M093,NYOKLAT OVALTINE,M084,KOPLOG LEMON,BR002,baseline|refined,word|char,3,0.16185,,,pending evaluation
+M093,NYOKLAT OVALTINE,M082,KOPLOG HITAM,BR002,baseline|refined,word|char,5,0.150542,,,pending evaluation
+M093,NYOKLAT OVALTINE,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,baseline,char,5,0.152123,,,pending evaluation
+M094,SUSU PISANG ORI,M092,NYOKLAT ORI,BR002,baseline|refined,word|char,1,0.475217,,,pending evaluation
+M094,SUSU PISANG ORI,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,1,0.663905,,,pending evaluation
+M094,SUSU PISANG ORI,M093,NYOKLAT OVALTINE,BR002,baseline|refined,word,3,0.238836,,,pending evaluation
+M094,SUSU PISANG ORI,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,3,0.455637,,,pending evaluation
+M094,SUSU PISANG ORI,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,4,0.397236,,,pending evaluation
+M094,SUSU PISANG ORI,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,char,5,0.3773,,,pending evaluation
+M096,TEH SEREH,M095,TEH LEMON,BR002,baseline|refined,word|char,1,0.453155,,,pending evaluation
+M096,TEH SEREH,M098,TEH MARKISA,BR002,baseline|refined,word|char,2,0.419251,,,pending evaluation
+M096,TEH SEREH,M097,TEH HEJO SUSU,BR002,baseline|refined,word|char,3,0.357909,,,pending evaluation
+M096,TEH SEREH,M086,KOPLOG GREENTEA,BR002,baseline|refined,word|char,4,0.206361,,,pending evaluation
+M096,TEH SEREH,M059,Nasi telur,BR002,baseline,char,4,0.287068,,,pending evaluation
+M096,TEH SEREH,M079,Indomie Wijen,BR002,baseline,word,5,0.101958,,,pending evaluation
+M096,TEH SEREH,M113,Kentang Bumbu,BR002,baseline,char,5,0.269616,,,pending evaluation
+M096,TEH SEREH,M085,KOPLOG COKLAT,BR002,refined,word,5,0.062344,,,pending evaluation
+M096,TEH SEREH,M082,KOPLOG HITAM,BR002,refined,char,5,0.177523,,,pending evaluation
+M097,TEH HEJO SUSU,M095,TEH LEMON,BR002,baseline|refined,word|char,1,0.500509,,,pending evaluation
+M097,TEH HEJO SUSU,M098,TEH MARKISA,BR002,baseline|refined,word,2,0.369874,,,pending evaluation
+M097,TEH HEJO SUSU,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,2,0.425581,,,pending evaluation
+M097,TEH HEJO SUSU,M096,TEH SEREH,BR002,baseline|refined,word|char,3,0.357909,,,pending evaluation
+M097,TEH HEJO SUSU,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,3,0.401759,,,pending evaluation
+M097,TEH HEJO SUSU,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,char,4,0.364487,,,pending evaluation
+M098,TEH MARKISA,M100,LIMUN MARKISA,BR002,baseline|refined,word|char,1,0.687182,,,pending evaluation
+M098,TEH MARKISA,M095,TEH LEMON,BR002,baseline|refined,word|char,2,0.500113,,,pending evaluation
+M098,TEH MARKISA,M096,TEH SEREH,BR002,baseline|refined,word|char,3,0.419251,,,pending evaluation
+M098,TEH MARKISA,M097,TEH HEJO SUSU,BR002,baseline|refined,word|char,4,0.369874,,,pending evaluation
+M098,TEH MARKISA,M114,Pangsit seblak,BR002,baseline,word,5,0.07884,,,pending evaluation
+M098,TEH MARKISA,M094,SUSU PISANG ORI,BR002,baseline|refined,char,5,0.165267,,,pending evaluation
+M098,TEH MARKISA,M086,KOPLOG GREENTEA,BR002,refined,word,5,0.07063,,,pending evaluation
+M100,LIMUN MARKISA,M098,TEH MARKISA,BR002,baseline|refined,word|char,1,0.687182,,,pending evaluation
+M100,LIMUN MARKISA,M101,LIMUN SUSU LEMON,BR002,baseline|refined,word|char,2,0.521201,,,pending evaluation
+M100,LIMUN MARKISA,M102,LIMUN BERRY CHIE,BR002,baseline|refined,word|char,3,0.514047,,,pending evaluation
+M100,LIMUN MARKISA,M099,LIMUN NIPIS HAMOY,BR002,baseline|refined,word|char,4,0.443512,,,pending evaluation
+M100,LIMUN MARKISA,M114,Pangsit seblak,BR002,baseline,word,5,0.075892,,,pending evaluation
+M100,LIMUN MARKISA,M095,TEH LEMON,BR002,baseline|refined,char,5,0.166115,,,pending evaluation
+M100,LIMUN MARKISA,M086,KOPLOG GREENTEA,BR002,refined,word,5,0.067989,,,pending evaluation
+M101,LIMUN SUSU LEMON,M100,LIMUN MARKISA,BR002,baseline|refined,word|char,1,0.521201,,,pending evaluation
+M101,LIMUN SUSU LEMON,M102,LIMUN BERRY CHIE,BR002,baseline|refined,word|char,1,0.542254,,,pending evaluation
+M101,LIMUN SUSU LEMON,M099,LIMUN NIPIS HAMOY,BR002,baseline|refined,word|char,3,0.472143,,,pending evaluation
+M101,LIMUN SUSU LEMON,M095,TEH LEMON,BR002,baseline|refined,word|char,3,0.487423,,,pending evaluation
+M101,LIMUN SUSU LEMON,M084,KOPLOG LEMON,BR002,baseline|refined,word|char,4,0.39344,,,pending evaluation
+M102,LIMUN BERRY CHIE,M100,LIMUN MARKISA,BR002,baseline|refined,word|char,1,0.514047,,,pending evaluation
+M102,LIMUN BERRY CHIE,M101,LIMUN SUSU LEMON,BR002,baseline|refined,word|char,1,0.542254,,,pending evaluation
+M102,LIMUN BERRY CHIE,M099,LIMUN NIPIS HAMOY,BR002,baseline|refined,word|char,3,0.487716,,,pending evaluation
+M102,LIMUN BERRY CHIE,M084,KOPLOG LEMON,BR002,baseline|refined,word|char,4,0.167367,,,pending evaluation
+M102,LIMUN BERRY CHIE,M092,NYOKLAT ORI,BR002,baseline|refined,word|char,5,0.147537,,,pending evaluation
+M102,LIMUN BERRY CHIE,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,baseline,char,5,0.149838,,,pending evaluation
+M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",M105,Donat waroeng,BR002,refined,word|char,5,0.122519,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,baseline|refined,word|char,1,0.929559,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M117,Roti selimut (egg-beef),BR002,baseline|refined,word|char,2,0.21448,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M106,Toast kaya,BR002,baseline|refined,word|char,2,0.227412,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M085,KOPLOG COKLAT,BR002,baseline,word|char,2,0.237926,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M108,Ubi goreng,BR002,refined,word|char,4,0.130266,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline,word,5,0.050197,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M092,NYOKLAT ORI,BR002,baseline,char,5,0.212861,,,pending evaluation
+M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",M105,Donat waroeng,BR002,refined,word|char,5,0.122177,,,pending evaluation
+M105,Donat waroeng,M108,Ubi goreng,BR002,baseline|refined,word|char,1,0.330816,,,pending evaluation
+M105,Donat waroeng,M109,Pisang goreng,BR002,baseline|refined,word|char,2,0.255803,,,pending evaluation
+M105,Donat waroeng,M113,Kentang Bumbu,BR002,baseline|refined,word|char,3,0.24099,,,pending evaluation
+M105,Donat waroeng,M112,Bala bala,BR002,baseline|refined,word|char,4,0.229927,,,pending evaluation
+M105,Donat waroeng,M107,Tape aroma,BR002,baseline|refined,word|char,5,0.184976,,,pending evaluation
+M106,Toast kaya,M117,Roti selimut (egg-beef),BR002,baseline|refined,word|char,1,0.277427,,,pending evaluation
+M106,Toast kaya,M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,baseline|refined,word|char,2,0.233895,,,pending evaluation
+M106,Toast kaya,M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",BR002,baseline|refined,word|char,3,0.227412,,,pending evaluation
+M106,Toast kaya,M113,Kentang Bumbu,BR002,baseline|refined,word,4,0.053769,,,pending evaluation
+M106,Toast kaya,M109,Pisang goreng,BR002,baseline|refined,char,4,0.210198,,,pending evaluation
+M106,Toast kaya,M108,Ubi goreng,BR002,baseline|refined,word|char,5,0.209409,,,pending evaluation
+M107,Tape aroma,M110,Siomay dimsum,BR002,baseline|refined,word|char,1,0.27266,,,pending evaluation
+M107,Tape aroma,M112,Bala bala,BR002,baseline|refined,word|char,2,0.271683,,,pending evaluation
+M107,Tape aroma,M075,Indomie ori,BR002,baseline|refined,word,3,0.090936,,,pending evaluation
+M107,Tape aroma,M113,Kentang Bumbu,BR002,baseline|refined,char,3,0.216595,,,pending evaluation
+M107,Tape aroma,M116,Sosis solo,BR002,baseline|refined,word,4,0.087022,,,pending evaluation
+M107,Tape aroma,M081,Mie tek-tek,BR002,baseline|refined,word|char,4,0.213725,,,pending evaluation
+M107,Tape aroma,M105,Donat waroeng,BR002,baseline|refined,char,5,0.184976,,,pending evaluation
+M108,Ubi goreng,M109,Pisang goreng,BR002,baseline|refined,word|char,1,0.654859,,,pending evaluation
+M108,Ubi goreng,M105,Donat waroeng,BR002,baseline|refined,word|char,2,0.330816,,,pending evaluation
+M108,Ubi goreng,M112,Bala bala,BR002,baseline|refined,char,2,0.428128,,,pending evaluation
+M108,Ubi goreng,M114,Pangsit seblak,BR002,baseline|refined,word|char,3,0.226035,,,pending evaluation
+M108,Ubi goreng,M113,Kentang Bumbu,BR002,baseline|refined,word|char,3,0.418695,,,pending evaluation
+M108,Ubi goreng,M115,Tahu Cabe Garam,BR002,baseline|refined,word,5,0.114855,,,pending evaluation
+M109,Pisang goreng,M108,Ubi goreng,BR002,baseline|refined,word|char,1,0.654859,,,pending evaluation
+M109,Pisang goreng,M112,Bala bala,BR002,baseline|refined,word|char,2,0.529193,,,pending evaluation
+M109,Pisang goreng,M089,KOPLOG SUSU PISANG,BR002,baseline,word|char,3,0.340889,,,pending evaluation
+M109,Pisang goreng,M113,Kentang Bumbu,BR002,baseline|refined,word|char,3,0.398211,,,pending evaluation
+M109,Pisang goreng,M094,SUSU PISANG ORI,BR002,baseline,word|char,4,0.343914,,,pending evaluation
+M109,Pisang goreng,M114,Pangsit seblak,BR002,refined,word,4,0.12904,,,pending evaluation
+M109,Pisang goreng,M105,Donat waroeng,BR002,refined,char,4,0.255803,,,pending evaluation
+M109,Pisang goreng,M115,Tahu Cabe Garam,BR002,refined,word,5,0.123872,,,pending evaluation
+M109,Pisang goreng,M111,Siomay bumbu kacang,BR002,refined,char,5,0.249621,,,pending evaluation
+M110,Siomay dimsum,M111,Siomay bumbu kacang,BR002,baseline|refined,word|char,1,0.438134,,,pending evaluation
+M110,Siomay dimsum,M081,Mie tek-tek,BR002,baseline|refined,word|char,2,0.22969,,,pending evaluation
+M110,Siomay dimsum,M107,Tape aroma,BR002,baseline|refined,word|char,2,0.27266,,,pending evaluation
+M110,Siomay dimsum,M116,Sosis solo,BR002,baseline|refined,word,4,0.083338,,,pending evaluation
+M110,Siomay dimsum,M109,Pisang goreng,BR002,baseline|refined,char,4,0.174263,,,pending evaluation
+M110,Siomay dimsum,M113,Kentang Bumbu,BR002,baseline|refined,word,5,0.054976,,,pending evaluation
+M110,Siomay dimsum,M112,Bala bala,BR002,baseline|refined,char,5,0.172513,,,pending evaluation
+M111,Siomay bumbu kacang,M110,Siomay dimsum,BR002,baseline|refined,word|char,1,0.438134,,,pending evaluation
+M111,Siomay bumbu kacang,M113,Kentang Bumbu,BR002,baseline|refined,word|char,2,0.333752,,,pending evaluation
+M111,Siomay bumbu kacang,M071,Nasi ayam serundeng,BR002,baseline|refined,word|char,3,0.16574,,,pending evaluation
+M111,Siomay bumbu kacang,M109,Pisang goreng,BR002,baseline|refined,char,3,0.249621,,,pending evaluation
+M111,Siomay bumbu kacang,M058,Nasi kuning abon,BR002,baseline|refined,word,4,0.100161,,,pending evaluation
+M111,Siomay bumbu kacang,M112,Bala bala,BR002,baseline|refined,char,4,0.228607,,,pending evaluation
+M111,Siomay bumbu kacang,M060,Nasi kremes telur brekele,BR002,baseline|refined,word,5,0.0995,,,pending evaluation
+M112,Bala bala,M127,KOPLOG HITAM SAJODO BALA-BALA,BR002,baseline,word|char,1,0.318663,,,pending evaluation
+M112,Bala bala,M109,Pisang goreng,BR002,baseline|refined,word|char,1,0.529193,,,pending evaluation
+M112,Bala bala,M113,Kentang Bumbu,BR002,baseline|refined,word|char,2,0.344679,,,pending evaluation
+M112,Bala bala,M108,Ubi goreng,BR002,baseline|refined,word|char,2,0.428128,,,pending evaluation
+M112,Bala bala,M111,Siomay bumbu kacang,BR002,baseline|refined,word,4,0.095781,,,pending evaluation
+M112,Bala bala,M107,Tape aroma,BR002,baseline|refined,char|word,4,0.271683,,,pending evaluation
+M112,Bala bala,M105,Donat waroeng,BR002,refined,char,5,0.229927,,,pending evaluation
+M113,Kentang Bumbu,M109,Pisang goreng,BR002,baseline|refined,word|char,1,0.398211,,,pending evaluation
+M113,Kentang Bumbu,M108,Ubi goreng,BR002,baseline|refined,word|char,1,0.418695,,,pending evaluation
+M113,Kentang Bumbu,M111,Siomay bumbu kacang,BR002,baseline|refined,word|char,2,0.333752,,,pending evaluation
+M113,Kentang Bumbu,M112,Bala bala,BR002,baseline|refined,word|char,3,0.344679,,,pending evaluation
+M113,Kentang Bumbu,M059,Nasi telur,BR002,baseline|refined,word|char,5,0.273744,,,pending evaluation
+M114,Pangsit seblak,M073,Nasi goreng cikur,BR002,baseline|refined,word,1,0.144706,,,pending evaluation
+M114,Pangsit seblak,M113,Kentang Bumbu,BR002,baseline|refined,char,1,0.233364,,,pending evaluation
+M114,Pangsit seblak,M108,Ubi goreng,BR002,baseline|refined,word|char,2,0.226035,,,pending evaluation
+M114,Pangsit seblak,M109,Pisang goreng,BR002,baseline|refined,word|char,3,0.216467,,,pending evaluation
+M114,Pangsit seblak,M115,Tahu Cabe Garam,BR002,baseline|refined,word|char,4,0.214423,,,pending evaluation
+M114,Pangsit seblak,M072,Nasi goreng ijo,BR002,baseline|refined,word,5,0.108737,,,pending evaluation
+M114,Pangsit seblak,M106,Toast kaya,BR002,baseline|refined,char,5,0.191579,,,pending evaluation
+M115,Tahu Cabe Garam,M114,Pangsit seblak,BR002,baseline|refined,word|char,1,0.214423,,,pending evaluation
+M115,Tahu Cabe Garam,M113,Kentang Bumbu,BR002,baseline|refined,word|char,1,0.239848,,,pending evaluation
+M115,Tahu Cabe Garam,M109,Pisang goreng,BR002,baseline|refined,word|char,2,0.21577,,,pending evaluation
+M115,Tahu Cabe Garam,M108,Ubi goreng,BR002,baseline|refined,word|char,2,0.218513,,,pending evaluation
+M115,Tahu Cabe Garam,M070,Nasi cumi pedas,BR002,baseline|refined,word|char,5,0.195077,,,pending evaluation
+M116,Sosis solo,M107,Tape aroma,BR002,baseline|refined,word|char,1,0.160363,,,pending evaluation
+M116,Sosis solo,M113,Kentang Bumbu,BR002,baseline|refined,char,1,0.17342,,,pending evaluation
+M116,Sosis solo,M110,Siomay dimsum,BR002,baseline|refined,word,2,0.083338,,,pending evaluation
+M116,Sosis solo,M109,Pisang goreng,BR002,baseline|refined,word|char,2,0.164766,,,pending evaluation
+M116,Sosis solo,M105,Donat waroeng,BR002,baseline|refined,word,3,0.055216,,,pending evaluation
+M116,Sosis solo,M108,Ubi goreng,BR002,baseline|refined,char,4,0.157712,,,pending evaluation
+M116,Sosis solo,M114,Pangsit seblak,BR002,baseline|refined,word,5,0.045735,,,pending evaluation
+M116,Sosis solo,M112,Bala bala,BR002,baseline|refined,char,5,0.155937,,,pending evaluation
+M117,Roti selimut (egg-beef),M106,Toast kaya,BR002,baseline|refined,word|char,1,0.277427,,,pending evaluation
+M117,Roti selimut (egg-beef),M103,"Roti Kukus 1 rasa (coklat, blueberry, keju, sarikaya)",BR002,baseline|refined,word|char,2,0.217768,,,pending evaluation
+M117,Roti selimut (egg-beef),M104,"Roti Kukus 2 rasa (coklat, blueberry, keju, sarikaya)",BR002,baseline|refined,word|char,3,0.21448,,,pending evaluation
+M117,Roti selimut (egg-beef),M090,KOPLOG SUSU TELOR,BR002,baseline,word|char,3,0.216647,,,pending evaluation
+M117,Roti selimut (egg-beef),M080,Indomie goreng jumbo salted egg,BR002,baseline|refined,word,4,0.061632,,,pending evaluation
+M117,Roti selimut (egg-beef),M115,Tahu Cabe Garam,BR002,baseline|refined,char|word,4,0.190305,,,pending evaluation
+M117,Roti selimut (egg-beef),M059,Nasi telur,BR002,refined,char,5,0.175052,,,pending evaluation
+M118,KOPLOG HITAM,M090,KOPLOG SUSU TELOR,BR002,refined,word,5,0.135626,,,pending evaluation
+M118,KOPLOG HITAM,M087,KOPLOG SUSU BUTTER,BR002,refined,char,5,0.312005,,,pending evaluation
+M119,KOPLOG SUSU,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,1,0.536776,,,pending evaluation
+M119,KOPLOG SUSU,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,2,0.533971,,,pending evaluation
+M119,KOPLOG SUSU,M088,KOPLOG SUSU JELLY,BR002,baseline|refined,word|char,3,0.496015,,,pending evaluation
+M119,KOPLOG SUSU,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,3,0.503159,,,pending evaluation
+M119,KOPLOG SUSU,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,5,0.429508,,,pending evaluation
+M119,KOPLOG SUSU,M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline,char,5,0.444614,,,pending evaluation
+M120,KOPLOG GREENTEA,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,1,0.351695,,,pending evaluation
+M120,KOPLOG GREENTEA,M127,KOPLOG HITAM SAJODO BALA-BALA,BR002,baseline,char,1,0.404577,,,pending evaluation
+M120,KOPLOG GREENTEA,M084,KOPLOG LEMON,BR002,baseline|refined,word|char,2,0.328933,,,pending evaluation
+M120,KOPLOG GREENTEA,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,2,0.346979,,,pending evaluation
+M120,KOPLOG GREENTEA,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,3,0.313128,,,pending evaluation
+M120,KOPLOG GREENTEA,M082,KOPLOG HITAM,BR002,refined,char,4,0.322209,,,pending evaluation
+M120,KOPLOG GREENTEA,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word,5,0.178147,,,pending evaluation
+M120,KOPLOG GREENTEA,M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline,char,5,0.323475,,,pending evaluation
+M121,KOPLOG LEMON,M095,TEH LEMON,BR002,baseline|refined,word|char,1,0.362418,,,pending evaluation
+M121,KOPLOG LEMON,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.365991,,,pending evaluation
+M121,KOPLOG LEMON,M127,KOPLOG HITAM SAJODO BALA-BALA,BR002,baseline,char,1,0.418916,,,pending evaluation
+M121,KOPLOG LEMON,M086,KOPLOG GREENTEA,BR002,baseline|refined,word|char,2,0.344596,,,pending evaluation
+M121,KOPLOG LEMON,M082,KOPLOG HITAM,BR002,baseline|refined,char,2,0.365696,,,pending evaluation
+M121,KOPLOG LEMON,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,4,0.341872,,,pending evaluation
+M121,KOPLOG LEMON,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word,5,0.181763,,,pending evaluation
+M122,KOPLOG SUSU BUTTER,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,1,0.492924,,,pending evaluation
+M122,KOPLOG SUSU BUTTER,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.566174,,,pending evaluation
+M122,KOPLOG SUSU BUTTER,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,2,0.48029,,,pending evaluation
+M122,KOPLOG SUSU BUTTER,M088,KOPLOG SUSU JELLY,BR002,baseline|refined,word|char,3,0.446864,,,pending evaluation
+M122,KOPLOG SUSU BUTTER,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,5,0.371366,,,pending evaluation
+M122,KOPLOG SUSU BUTTER,M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline,char,5,0.412983,,,pending evaluation
+M123,KOPLOG SUSU TELOR,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,1,0.493897,,,pending evaluation
+M123,KOPLOG SUSU TELOR,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.582211,,,pending evaluation
+M123,KOPLOG SUSU TELOR,M088,KOPLOG SUSU JELLY,BR002,baseline|refined,word|char,2,0.466859,,,pending evaluation
+M123,KOPLOG SUSU TELOR,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,3,0.475137,,,pending evaluation
+M123,KOPLOG SUSU TELOR,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,5,0.386798,,,pending evaluation
+M123,KOPLOG SUSU TELOR,M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline,char,5,0.41726,,,pending evaluation
+M124,KOPLOG SUSU JELLY,M090,KOPLOG SUSU TELOR,BR002,baseline|refined,word|char,1,0.475983,,,pending evaluation
+M124,KOPLOG SUSU JELLY,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.5485,,,pending evaluation
+M124,KOPLOG SUSU JELLY,M089,KOPLOG SUSU PISANG,BR002,baseline|refined,word|char,2,0.465294,,,pending evaluation
+M124,KOPLOG SUSU JELLY,M087,KOPLOG SUSU BUTTER,BR002,baseline|refined,word|char,3,0.439069,,,pending evaluation
+M124,KOPLOG SUSU JELLY,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,5,0.363956,,,pending evaluation
+M124,KOPLOG SUSU JELLY,M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline,char,5,0.398159,,,pending evaluation
+M125,MANUAL BREW,M127,KOPLOG HITAM SAJODO BALA-BALA,BR002,baseline,word|char,1,0.273286,,,pending evaluation
+M125,MANUAL BREW,M083,KOPLOG SUSU,BR002,baseline|refined,word|char,1,0.119337,,,pending evaluation
+M125,MANUAL BREW,M094,SUSU PISANG ORI,BR002,baseline|refined,char,1,0.130646,,,pending evaluation
+M125,MANUAL BREW,M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline,word|char,2,0.221126,,,pending evaluation
+M125,MANUAL BREW,M085,KOPLOG COKLAT,BR002,baseline|refined,word|char,2,0.110701,,,pending evaluation
+M125,MANUAL BREW,M108,Ubi goreng,BR002,baseline,word|char,3,0.139872,,,pending evaluation
+M125,MANUAL BREW,M092,NYOKLAT ORI,BR002,refined,word|char,3,0.118275,,,pending evaluation
+M125,MANUAL BREW,M093,NYOKLAT OVALTINE,BR002,refined,word,4,0.027913,,,pending evaluation
+M125,MANUAL BREW,M082,KOPLOG HITAM,BR002,refined,word|char,5,0.105834,,,pending evaluation
+M127,KOPLOG HITAM SAJODO BALA-BALA,M126,KOPLOG SUSU SAJODO 2 PCS JAJANAN PASAR,BR002,baseline|refined,word|char,1,0.496032,,,pending evaluation
+M127,KOPLOG HITAM SAJODO BALA-BALA,M082,KOPLOG HITAM,BR002,baseline,word|char,2,0.467286,,,pending evaluation
+M127,KOPLOG HITAM SAJODO BALA-BALA,M112,Bala bala,BR002,baseline,word|char,3,0.318663,,,pending evaluation
+M127,KOPLOG HITAM SAJODO BALA-BALA,M084,KOPLOG LEMON,BR002,baseline,word,4,0.131092,,,pending evaluation
+M127,KOPLOG HITAM SAJODO BALA-BALA,M083,KOPLOG SUSU,BR002,baseline,word|char,4,0.311889,,,pending evaluation
+M127,KOPLOG HITAM SAJODO BALA-BALA,M085,KOPLOG COKLAT,BR002,baseline,char,5,0.294313,,,pending evaluation
+M128,Orange BBQ,M131,Korean Sauce,BR003,baseline|refined,word|char,1,0.5441,,,pending evaluation
+M128,Orange BBQ,M130,Salted Egg,BR003,baseline|refined,word|char,2,0.4786,,,pending evaluation
+M128,Orange BBQ,M129,Garlic Parmesan,BR003,baseline|refined,word|char,3,0.295112,,,pending evaluation
+M128,Orange BBQ,M169,Orange-Ji Brew,BR003,baseline,word|char,4,0.284143,,,pending evaluation
+M128,Orange BBQ,M132,Hot Peanut,BR003,baseline|refined,word|char,4,0.211052,,,pending evaluation
+M128,Orange BBQ,M137,Mala Chicken Pasta,BR003,refined,word|char,5,0.188184,,,pending evaluation
+M129,Garlic Parmesan,M130,Salted Egg,BR003,baseline|refined,word|char,1,0.350942,,,pending evaluation
+M129,Garlic Parmesan,M131,Korean Sauce,BR003,baseline|refined,word|char,2,0.333202,,,pending evaluation
+M129,Garlic Parmesan,M128,Orange BBQ,BR003,baseline|refined,word|char,3,0.295112,,,pending evaluation
+M129,Garlic Parmesan,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,4,0.120486,,,pending evaluation
+M129,Garlic Parmesan,M136,Korean Buttery Pasta,BR003,baseline|refined,word|char,4,0.135643,,,pending evaluation
+M130,Salted Egg,M131,Korean Sauce,BR003,baseline|refined,word|char,1,0.535738,,,pending evaluation
+M130,Salted Egg,M128,Orange BBQ,BR003,baseline|refined,word|char,2,0.4786,,,pending evaluation
+M130,Salted Egg,M129,Garlic Parmesan,BR003,baseline|refined,word|char,3,0.350942,,,pending evaluation
+M130,Salted Egg,M133,Creamy Pasta,BR003,baseline|refined,word,4,0.093272,,,pending evaluation
+M130,Salted Egg,M180,Cafe Salted Caramel,BR003,baseline,char,4,0.245727,,,pending evaluation
+M130,Salted Egg,M145,Buldak Chicken Fries,BR003,refined,char,4,0.152432,,,pending evaluation
+M130,Salted Egg,M132,Hot Peanut,BR003,baseline|refined,word|char,5,0.113366,,,pending evaluation
+M130,Salted Egg,M151,Freefrapp Salted Caramel,BR003,baseline,char,5,0.244255,,,pending evaluation
+M131,Korean Sauce,M130,Salted Egg,BR003,baseline|refined,word|char,1,0.535738,,,pending evaluation
+M131,Korean Sauce,M128,Orange BBQ,BR003,baseline|refined,word|char,1,0.5441,,,pending evaluation
+M131,Korean Sauce,M129,Garlic Parmesan,BR003,baseline|refined,word|char,3,0.333202,,,pending evaluation
+M131,Korean Sauce,M136,Korean Buttery Pasta,BR003,baseline|refined,word|char,3,0.34986,,,pending evaluation
+M131,Korean Sauce,M132,Hot Peanut,BR003,baseline|refined,word|char,4,0.248804,,,pending evaluation
+M132,Hot Peanut,M137,Mala Chicken Pasta,BR003,baseline|refined,word|char,1,0.484587,,,pending evaluation
+M132,Hot Peanut,M135,Oriental Pasta,BR003,baseline|refined,word|char,2,0.390889,,,pending evaluation
+M132,Hot Peanut,M133,Creamy Pasta,BR003,baseline|refined,word|char,2,0.42129,,,pending evaluation
+M132,Hot Peanut,M134,Matah Pasta,BR003,baseline|refined,word|char,4,0.323294,,,pending evaluation
+M132,Hot Peanut,M136,Korean Buttery Pasta,BR003,baseline|refined,word|char,4,0.331359,,,pending evaluation
+M133,Creamy Pasta,M132,Hot Peanut,BR003,baseline|refined,word|char,1,0.42129,,,pending evaluation
+M133,Creamy Pasta,M135,Oriental Pasta,BR003,baseline|refined,word|char,2,0.349941,,,pending evaluation
+M133,Creamy Pasta,M136,Korean Buttery Pasta,BR003,baseline|refined,word|char,2,0.386034,,,pending evaluation
+M133,Creamy Pasta,M134,Matah Pasta,BR003,baseline|refined,word|char,3,0.38424,,,pending evaluation
+M133,Creamy Pasta,M137,Mala Chicken Pasta,BR003,baseline|refined,word|char,4,0.362655,,,pending evaluation
+M134,Matah Pasta,M135,Oriental Pasta,BR003,baseline|refined,word|char,1,0.437408,,,pending evaluation
+M134,Matah Pasta,M136,Korean Buttery Pasta,BR003,baseline|refined,word|char,1,0.488451,,,pending evaluation
+M134,Matah Pasta,M137,Mala Chicken Pasta,BR003,baseline|refined,word|char,2,0.453149,,,pending evaluation
+M134,Matah Pasta,M133,Creamy Pasta,BR003,baseline|refined,word|char,3,0.38424,,,pending evaluation
+M134,Matah Pasta,M132,Hot Peanut,BR003,baseline|refined,word|char,5,0.323294,,,pending evaluation
+M135,Oriental Pasta,M137,Mala Chicken Pasta,BR003,baseline|refined,word|char,1,0.492594,,,pending evaluation
+M135,Oriental Pasta,M134,Matah Pasta,BR003,baseline|refined,word|char,2,0.437408,,,pending evaluation
+M135,Oriental Pasta,M136,Korean Buttery Pasta,BR003,baseline|refined,word|char,3,0.409356,,,pending evaluation
+M135,Oriental Pasta,M132,Hot Peanut,BR003,baseline|refined,word|char,4,0.390889,,,pending evaluation
+M135,Oriental Pasta,M133,Creamy Pasta,BR003,baseline|refined,word|char,5,0.349941,,,pending evaluation
+M136,Korean Buttery Pasta,M134,Matah Pasta,BR003,baseline|refined,word|char,1,0.488451,,,pending evaluation
+M136,Korean Buttery Pasta,M137,Mala Chicken Pasta,BR003,baseline|refined,word|char,2,0.426521,,,pending evaluation
+M136,Korean Buttery Pasta,M135,Oriental Pasta,BR003,baseline|refined,word|char,3,0.409356,,,pending evaluation
+M136,Korean Buttery Pasta,M133,Creamy Pasta,BR003,baseline|refined,word|char,4,0.386034,,,pending evaluation
+M136,Korean Buttery Pasta,M132,Hot Peanut,BR003,baseline|refined,word,5,0.227715,,,pending evaluation
+M136,Korean Buttery Pasta,M131,Korean Sauce,BR003,baseline|refined,char,5,0.34986,,,pending evaluation
+M137,Mala Chicken Pasta,M135,Oriental Pasta,BR003,baseline|refined,word|char,1,0.492594,,,pending evaluation
+M137,Mala Chicken Pasta,M132,Hot Peanut,BR003,baseline|refined,word|char,2,0.484587,,,pending evaluation
+M137,Mala Chicken Pasta,M136,Korean Buttery Pasta,BR003,baseline|refined,word|char,3,0.426521,,,pending evaluation
+M137,Mala Chicken Pasta,M134,Matah Pasta,BR003,baseline|refined,word|char,3,0.453149,,,pending evaluation
+M137,Mala Chicken Pasta,M133,Creamy Pasta,BR003,baseline|refined,word|char,5,0.362655,,,pending evaluation
+M138,Risoles,M140,French Fries,BR003,baseline|refined,word|char,1,0.274534,,,pending evaluation
+M138,Risoles,M143,Truffle Mushroom Fries,BR003,baseline|refined,word|char,2,0.172801,,,pending evaluation
+M138,Risoles,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,2,0.191719,,,pending evaluation
+M138,Risoles,M146,Fish N Chips,BR003,baseline|refined,char,3,0.182769,,,pending evaluation
+M138,Risoles,M145,Buldak Chicken Fries,BR003,baseline|refined,word|char,4,0.174916,,,pending evaluation
+M138,Risoles,M141,Pangsit Seblak,BR003,baseline|refined,word,5,0.09228,,,pending evaluation
+M139,Tahu Cabe Garam,M141,Pangsit Seblak,BR003,baseline|refined,word|char,1,0.187173,,,pending evaluation
+M139,Tahu Cabe Garam,M140,French Fries,BR003,baseline|refined,word|char,2,0.179877,,,pending evaluation
+M139,Tahu Cabe Garam,M146,Fish N Chips,BR003,baseline|refined,char,2,0.185493,,,pending evaluation
+M139,Tahu Cabe Garam,M135,Oriental Pasta,BR003,baseline|refined,word,3,0.086639,,,pending evaluation
+M139,Tahu Cabe Garam,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,3,0.181485,,,pending evaluation
+M139,Tahu Cabe Garam,M143,Truffle Mushroom Fries,BR003,baseline|refined,word,4,0.086044,,,pending evaluation
+M139,Tahu Cabe Garam,M145,Buldak Chicken Fries,BR003,baseline|refined,char,5,0.173833,,,pending evaluation
+M140,French Fries,M143,Truffle Mushroom Fries,BR003,baseline|refined,word|char,1,0.334603,,,pending evaluation
+M140,French Fries,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,1,0.444812,,,pending evaluation
+M140,French Fries,M146,Fish N Chips,BR003,baseline|refined,word|char,2,0.443092,,,pending evaluation
+M140,French Fries,M145,Buldak Chicken Fries,BR003,baseline|refined,word|char,3,0.383677,,,pending evaluation
+M140,French Fries,M138,Risoles,BR003,baseline|refined,word,5,0.156779,,,pending evaluation
+M140,French Fries,M149,Ubi Goreng,BR003,baseline|refined,char,5,0.325658,,,pending evaluation
+M141,Pangsit Seblak,M135,Oriental Pasta,BR003,baseline|refined,word|char,1,0.263422,,,pending evaluation
+M141,Pangsit Seblak,M137,Mala Chicken Pasta,BR003,baseline|refined,word|char,1,0.222762,,,pending evaluation
+M141,Pangsit Seblak,M139,Tahu Cabe Garam,BR003,baseline|refined,word|char,2,0.187173,,,pending evaluation
+M141,Pangsit Seblak,M140,French Fries,BR003,baseline|refined,word|char,3,0.191546,,,pending evaluation
+M141,Pangsit Seblak,M143,Truffle Mushroom Fries,BR003,baseline|refined,word,5,0.10047,,,pending evaluation
+M141,Pangsit Seblak,M145,Buldak Chicken Fries,BR003,baseline|refined,char,5,0.183932,,,pending evaluation
+M142,Kopilogi Hotdog,M147,Burger Kopilogi,BR003,baseline|refined,word|char,1,0.494189,,,pending evaluation
+M142,Kopilogi Hotdog,M140,French Fries,BR003,baseline|refined,word|char,2,0.163348,,,pending evaluation
+M142,Kopilogi Hotdog,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,2,0.171568,,,pending evaluation
+M142,Kopilogi Hotdog,M164,Es Kopilogi Choco Brons,BR003,baseline,char,2,0.214575,,,pending evaluation
+M142,Kopilogi Hotdog,M143,Truffle Mushroom Fries,BR003,baseline|refined,word,3,0.096896,,,pending evaluation
+M142,Kopilogi Hotdog,M165,Es Kopilogi Tiramisu,BR003,baseline,char,3,0.206426,,,pending evaluation
+M142,Kopilogi Hotdog,M163,Es Kopilogi Jelly Cafe,BR003,baseline,char,4,0.202514,,,pending evaluation
+M142,Kopilogi Hotdog,M146,Fish N Chips,BR003,refined,char,4,0.162786,,,pending evaluation
+M142,Kopilogi Hotdog,M145,Buldak Chicken Fries,BR003,baseline|refined,word,5,0.08773,,,pending evaluation
+M142,Kopilogi Hotdog,M161,Es Kopilogi Original,BR003,baseline,char,5,0.198683,,,pending evaluation
+M142,Kopilogi Hotdog,M138,Risoles,BR003,refined,char,5,0.16258,,,pending evaluation
+M143,Truffle Mushroom Fries,M140,French Fries,BR003,baseline|refined,word|char,1,0.334603,,,pending evaluation
+M143,Truffle Mushroom Fries,M146,Fish N Chips,BR003,baseline|refined,word|char,1,0.351037,,,pending evaluation
+M143,Truffle Mushroom Fries,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,2,0.32313,,,pending evaluation
+M143,Truffle Mushroom Fries,M145,Buldak Chicken Fries,BR003,baseline|refined,word|char,3,0.292676,,,pending evaluation
+M143,Truffle Mushroom Fries,M138,Risoles,BR003,baseline|refined,word,5,0.104703,,,pending evaluation
+M143,Truffle Mushroom Fries,M150,Croffle,BR003,baseline|refined,char,5,0.242132,,,pending evaluation
+M144,Beef Cheese Fries,M145,Buldak Chicken Fries,BR003,baseline|refined,word|char,1,0.487008,,,pending evaluation
+M144,Beef Cheese Fries,M140,French Fries,BR003,baseline|refined,word|char,2,0.444812,,,pending evaluation
+M144,Beef Cheese Fries,M143,Truffle Mushroom Fries,BR003,baseline|refined,word|char,3,0.32313,,,pending evaluation
+M144,Beef Cheese Fries,M146,Fish N Chips,BR003,baseline|refined,word|char,3,0.425923,,,pending evaluation
+M144,Beef Cheese Fries,M138,Risoles,BR003,baseline|refined,word|char,5,0.191719,,,pending evaluation
+M144,Beef Cheese Fries,M154,Freefrapp Berry Cheese Cake,BR003,baseline,char,5,0.259672,,,pending evaluation
+M145,Buldak Chicken Fries,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,1,0.487008,,,pending evaluation
+M145,Buldak Chicken Fries,M140,French Fries,BR003,baseline|refined,word|char,2,0.383677,,,pending evaluation
+M145,Buldak Chicken Fries,M146,Fish N Chips,BR003,baseline|refined,word|char,2,0.390009,,,pending evaluation
+M145,Buldak Chicken Fries,M143,Truffle Mushroom Fries,BR003,baseline|refined,word|char,3,0.292676,,,pending evaluation
+M145,Buldak Chicken Fries,M137,Mala Chicken Pasta,BR003,baseline|refined,word|char,5,0.280629,,,pending evaluation
+M146,Fish N Chips,M140,French Fries,BR003,baseline|refined,word|char,1,0.443092,,,pending evaluation
+M146,Fish N Chips,M143,Truffle Mushroom Fries,BR003,baseline|refined,word|char,2,0.351037,,,pending evaluation
+M146,Fish N Chips,M144,Beef Cheese Fries,BR003,baseline|refined,word|char,2,0.425923,,,pending evaluation
+M146,Fish N Chips,M145,Buldak Chicken Fries,BR003,baseline|refined,word|char,3,0.390009,,,pending evaluation
+M146,Fish N Chips,M138,Risoles,BR003,baseline|refined,word,5,0.091302,,,pending evaluation
+M146,Fish N Chips,M148,Pisang Goreng,BR003,baseline|refined,char,5,0.220428,,,pending evaluation
+M147,Burger Kopilogi,M142,Kopilogi Hotdog,BR003,baseline|refined,word|char,1,0.494189,,,pending evaluation
+M147,Burger Kopilogi,M161,Es Kopilogi Original,BR003,baseline,word|char,2,0.340924,,,pending evaluation
+M147,Burger Kopilogi,M140,French Fries,BR003,baseline|refined,word|char,2,0.164447,,,pending evaluation
+M147,Burger Kopilogi,M144,Beef Cheese Fries,BR003,refined,word|char,2,0.175932,,,pending evaluation
+M147,Burger Kopilogi,M143,Truffle Mushroom Fries,BR003,baseline|refined,word,3,0.100713,,,pending evaluation
+M147,Burger Kopilogi,M163,Es Kopilogi Jelly Cafe,BR003,baseline,char,3,0.315235,,,pending evaluation
+M147,Burger Kopilogi,M145,Buldak Chicken Fries,BR003,refined,word|char,3,0.167694,,,pending evaluation
+M147,Burger Kopilogi,M165,Es Kopilogi Tiramisu,BR003,baseline,char,4,0.300773,,,pending evaluation
+M147,Burger Kopilogi,M166,Es Kopilogi Butterscotch,BR003,baseline,word,5,0.099091,,,pending evaluation
+M147,Burger Kopilogi,M164,Es Kopilogi Choco Brons,BR003,baseline,char,5,0.299018,,,pending evaluation
+M147,Burger Kopilogi,M138,Risoles,BR003,refined,char,5,0.160036,,,pending evaluation
+M148,Pisang Goreng,M149,Ubi Goreng,BR003,baseline|refined,word|char,1,0.737235,,,pending evaluation
+M148,Pisang Goreng,M150,Croffle,BR003,baseline|refined,word|char,2,0.327735,,,pending evaluation
+M148,Pisang Goreng,M140,French Fries,BR003,baseline|refined,word|char,3,0.322077,,,pending evaluation
+M148,Pisang Goreng,M146,Fish N Chips,BR003,baseline|refined,word|char,4,0.220428,,,pending evaluation
+M148,Pisang Goreng,M138,Risoles,BR003,baseline|refined,word,5,0.02853,,,pending evaluation
+M148,Pisang Goreng,M144,Beef Cheese Fries,BR003,baseline|refined,char,5,0.143182,,,pending evaluation
+M149,Ubi Goreng,M148,Pisang Goreng,BR003,baseline|refined,word|char,1,0.737235,,,pending evaluation
+M149,Ubi Goreng,M150,Croffle,BR003,baseline|refined,word|char,2,0.321638,,,pending evaluation
+M149,Ubi Goreng,M140,French Fries,BR003,baseline|refined,word|char,2,0.325658,,,pending evaluation
+M149,Ubi Goreng,M146,Fish N Chips,BR003,baseline|refined,word|char,4,0.217031,,,pending evaluation
+M149,Ubi Goreng,M138,Risoles,BR003,baseline|refined,word,5,0.028063,,,pending evaluation
+M149,Ubi Goreng,M144,Beef Cheese Fries,BR003,baseline|refined,char,5,0.140111,,,pending evaluation
+M150,Croffle,M148,Pisang Goreng,BR003,baseline|refined,word|char,1,0.327735,,,pending evaluation
+M150,Croffle,M149,Ubi Goreng,BR003,baseline|refined,word|char,2,0.321638,,,pending evaluation
+M150,Croffle,M140,French Fries,BR003,baseline|refined,word|char,3,0.094138,,,pending evaluation
+M150,Croffle,M143,Truffle Mushroom Fries,BR003,baseline|refined,word|char,3,0.242132,,,pending evaluation
+M150,Croffle,M136,Korean Buttery Pasta,BR003,baseline,word|char,4,0.095328,,,pending evaluation
+M150,Croffle,M180,Cafe Salted Caramel,BR003,baseline,char,5,0.094257,,,pending evaluation
+M150,Croffle,M138,Risoles,BR003,refined,word|char,5,0.092434,,,pending evaluation
+M151,Freefrapp Salted Caramel,M180,Cafe Salted Caramel,BR003,baseline|refined,word|char,1,0.66254,,,pending evaluation
+M151,Freefrapp Salted Caramel,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,2,0.50454,,,pending evaluation
+M151,Freefrapp Salted Caramel,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word|char,3,0.451585,,,pending evaluation
+M151,Freefrapp Salted Caramel,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word|char,3,0.454353,,,pending evaluation
+M151,Freefrapp Salted Caramel,M157,Freefrapp Candy Gum,BR003,baseline|refined,char,4,0.453106,,,pending evaluation
+M151,Freefrapp Salted Caramel,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word,5,0.260837,,,pending evaluation
+M152,Freefrapp Yugo Berry,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word|char,1,0.801194,,,pending evaluation
+M152,Freefrapp Yugo Berry,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word|char,2,0.642384,,,pending evaluation
+M152,Freefrapp Yugo Berry,M157,Freefrapp Candy Gum,BR003,baseline|refined,word|char,3,0.521056,,,pending evaluation
+M152,Freefrapp Yugo Berry,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,3,0.548302,,,pending evaluation
+M152,Freefrapp Yugo Berry,M155,Freefrapp Black Brons,BR003,baseline|refined,word,4,0.28521,,,pending evaluation
+M152,Freefrapp Yugo Berry,M158,Freefrapp Java Chip,BR003,baseline|refined,char,5,0.489142,,,pending evaluation
+M153,Freefrapp Green Tea,M151,Freefrapp Salted Caramel,BR003,baseline|refined,word|char,1,0.50454,,,pending evaluation
+M153,Freefrapp Green Tea,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word|char,1,0.551612,,,pending evaluation
+M153,Freefrapp Green Tea,M167,Green Tea Latte,BR003,baseline|refined,word,2,0.309751,,,pending evaluation
+M153,Freefrapp Green Tea,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word|char,2,0.548302,,,pending evaluation
+M153,Freefrapp Green Tea,M158,Freefrapp Java Chip,BR003,baseline|refined,char,3,0.541869,,,pending evaluation
+M153,Freefrapp Green Tea,M157,Freefrapp Candy Gum,BR003,baseline|refined,char,4,0.539217,,,pending evaluation
+M153,Freefrapp Green Tea,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word,5,0.270012,,,pending evaluation
+M154,Freefrapp Berry Cheese Cake,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word|char,1,0.642384,,,pending evaluation
+M154,Freefrapp Berry Cheese Cake,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word|char,2,0.4595,,,pending evaluation
+M154,Freefrapp Berry Cheese Cake,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,2,0.475495,,,pending evaluation
+M154,Freefrapp Berry Cheese Cake,M157,Freefrapp Candy Gum,BR003,baseline|refined,word|char,3,0.46216,,,pending evaluation
+M154,Freefrapp Berry Cheese Cake,M155,Freefrapp Black Brons,BR003,baseline|refined,word,4,0.275936,,,pending evaluation
+M154,Freefrapp Berry Cheese Cake,M158,Freefrapp Java Chip,BR003,baseline|refined,char,5,0.446493,,,pending evaluation
+M155,Freefrapp Black Brons,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word|char,1,0.486141,,,pending evaluation
+M155,Freefrapp Black Brons,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,1,0.499593,,,pending evaluation
+M155,Freefrapp Black Brons,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word|char,2,0.485646,,,pending evaluation
+M155,Freefrapp Black Brons,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word,3,0.275936,,,pending evaluation
+M155,Freefrapp Black Brons,M157,Freefrapp Candy Gum,BR003,baseline|refined,word|char,4,0.46936,,,pending evaluation
+M155,Freefrapp Black Brons,M158,Freefrapp Java Chip,BR003,baseline|refined,char,5,0.446471,,,pending evaluation
+M156,Freefrapp Yugo Mango,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word|char,1,0.801194,,,pending evaluation
+M156,Freefrapp Yugo Mango,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word,2,0.306084,,,pending evaluation
+M156,Freefrapp Yugo Mango,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,2,0.551612,,,pending evaluation
+M156,Freefrapp Yugo Mango,M157,Freefrapp Candy Gum,BR003,baseline|refined,word|char,3,0.516506,,,pending evaluation
+M156,Freefrapp Yugo Mango,M155,Freefrapp Black Brons,BR003,baseline|refined,word|char,4,0.485646,,,pending evaluation
+M156,Freefrapp Yugo Mango,M158,Freefrapp Java Chip,BR003,baseline|refined,char,4,0.490592,,,pending evaluation
+M157,Freefrapp Candy Gum,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word|char,1,0.521056,,,pending evaluation
+M157,Freefrapp Candy Gum,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,1,0.539217,,,pending evaluation
+M157,Freefrapp Candy Gum,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word|char,2,0.516506,,,pending evaluation
+M157,Freefrapp Candy Gum,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word,3,0.291881,,,pending evaluation
+M157,Freefrapp Candy Gum,M155,Freefrapp Black Brons,BR003,baseline|refined,word|char,4,0.46936,,,pending evaluation
+M157,Freefrapp Candy Gum,M158,Freefrapp Java Chip,BR003,baseline|refined,char,4,0.477276,,,pending evaluation
+M158,Freefrapp Java Chip,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,1,0.541869,,,pending evaluation
+M158,Freefrapp Java Chip,M151,Freefrapp Salted Caramel,BR003,baseline|refined,word|char,2,0.450827,,,pending evaluation
+M158,Freefrapp Java Chip,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word|char,2,0.490592,,,pending evaluation
+M158,Freefrapp Java Chip,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word|char,3,0.489142,,,pending evaluation
+M158,Freefrapp Java Chip,M157,Freefrapp Candy Gum,BR003,baseline|refined,char,4,0.477276,,,pending evaluation
+M158,Freefrapp Java Chip,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word,5,0.23813,,,pending evaluation
+M159,Kopipora Slush Ice,M160,Kopipora Original,BR003,baseline|refined,word|char,1,0.555084,,,pending evaluation
+M159,Kopipora Slush Ice,M166,Es Kopilogi Butterscotch,BR003,baseline|refined,word,2,0.073175,,,pending evaluation
+M159,Kopipora Slush Ice,M163,Es Kopilogi Jelly Cafe,BR003,baseline|refined,word|char,2,0.123342,,,pending evaluation
+M159,Kopipora Slush Ice,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,word|char,3,0.121093,,,pending evaluation
+M159,Kopipora Slush Ice,M161,Es Kopilogi Original,BR003,baseline|refined,char,4,0.119295,,,pending evaluation
+M159,Kopipora Slush Ice,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,word|char,5,0.116099,,,pending evaluation
+M160,Kopipora Original,M159,Kopipora Slush Ice,BR003,baseline|refined,word|char,1,0.555084,,,pending evaluation
+M160,Kopipora Original,M161,Es Kopilogi Original,BR003,baseline|refined,word|char,2,0.518023,,,pending evaluation
+M160,Kopipora Original,M173,Love Berry Much,BR003,baseline|refined,word,3,0.083687,,,pending evaluation
+M160,Kopipora Original,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,char,3,0.152816,,,pending evaluation
+M160,Kopipora Original,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word,4,0.080803,,,pending evaluation
+M160,Kopipora Original,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,char,4,0.149023,,,pending evaluation
+M160,Kopipora Original,M156,Freefrapp Yugo Mango,BR003,baseline|refined,word,5,0.079558,,,pending evaluation
+M160,Kopipora Original,M166,Es Kopilogi Butterscotch,BR003,baseline|refined,char,5,0.133504,,,pending evaluation
+M161,Es Kopilogi Original,M166,Es Kopilogi Butterscotch,BR003,baseline|refined,word,1,0.462286,,,pending evaluation
+M161,Es Kopilogi Original,M160,Kopipora Original,BR003,baseline|refined,char,1,0.518023,,,pending evaluation
+M161,Es Kopilogi Original,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,word|char,2,0.462286,,,pending evaluation
+M161,Es Kopilogi Original,M163,Es Kopilogi Jelly Cafe,BR003,baseline|refined,word|char,3,0.453786,,,pending evaluation
+M161,Es Kopilogi Original,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,word|char,3,0.458188,,,pending evaluation
+M161,Es Kopilogi Original,M162,Es Kopilogi Pure 290ml,BR003,baseline|refined,word|char,5,0.434284,,,pending evaluation
+M162,Es Kopilogi Pure 290ml,M166,Es Kopilogi Butterscotch,BR003,baseline|refined,word|char,1,0.41059,,,pending evaluation
+M162,Es Kopilogi Pure 290ml,M161,Es Kopilogi Original,BR003,baseline|refined,word|char,1,0.434284,,,pending evaluation
+M162,Es Kopilogi Pure 290ml,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,word|char,2,0.423376,,,pending evaluation
+M162,Es Kopilogi Pure 290ml,M163,Es Kopilogi Jelly Cafe,BR003,baseline|refined,word|char,3,0.416488,,,pending evaluation
+M162,Es Kopilogi Pure 290ml,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,word|char,3,0.419055,,,pending evaluation
+M163,Es Kopilogi Jelly Cafe,M166,Es Kopilogi Butterscotch,BR003,baseline|refined,word|char,1,0.514345,,,pending evaluation
+M163,Es Kopilogi Jelly Cafe,M161,Es Kopilogi Original,BR003,baseline|refined,word|char,1,0.453786,,,pending evaluation
+M163,Es Kopilogi Jelly Cafe,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,word|char,2,0.514345,,,pending evaluation
+M163,Es Kopilogi Jelly Cafe,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,word|char,3,0.448578,,,pending evaluation
+M163,Es Kopilogi Jelly Cafe,M162,Es Kopilogi Pure 290ml,BR003,baseline|refined,word|char,4,0.416488,,,pending evaluation
+M164,Es Kopilogi Choco Brons,M166,Es Kopilogi Butterscotch,BR003,baseline|refined,word|char,1,0.525515,,,pending evaluation
+M164,Es Kopilogi Choco Brons,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,word|char,1,0.525515,,,pending evaluation
+M164,Es Kopilogi Choco Brons,M161,Es Kopilogi Original,BR003,baseline|refined,word|char,2,0.458188,,,pending evaluation
+M164,Es Kopilogi Choco Brons,M163,Es Kopilogi Jelly Cafe,BR003,baseline|refined,word|char,3,0.448578,,,pending evaluation
+M164,Es Kopilogi Choco Brons,M162,Es Kopilogi Pure 290ml,BR003,baseline|refined,word|char,5,0.419055,,,pending evaluation
+M165,Es Kopilogi Tiramisu,M166,Es Kopilogi Butterscotch,BR003,baseline|refined,word|char,1,0.602563,,,pending evaluation
+M165,Es Kopilogi Tiramisu,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,word|char,1,0.525515,,,pending evaluation
+M165,Es Kopilogi Tiramisu,M161,Es Kopilogi Original,BR003,baseline|refined,word|char,2,0.462286,,,pending evaluation
+M165,Es Kopilogi Tiramisu,M163,Es Kopilogi Jelly Cafe,BR003,baseline|refined,word|char,3,0.514345,,,pending evaluation
+M165,Es Kopilogi Tiramisu,M162,Es Kopilogi Pure 290ml,BR003,baseline|refined,word|char,4,0.423376,,,pending evaluation
+M166,Es Kopilogi Butterscotch,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,word|char,1,0.602563,,,pending evaluation
+M166,Es Kopilogi Butterscotch,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,word|char,1,0.525515,,,pending evaluation
+M166,Es Kopilogi Butterscotch,M163,Es Kopilogi Jelly Cafe,BR003,baseline|refined,word|char,3,0.514345,,,pending evaluation
+M166,Es Kopilogi Butterscotch,M161,Es Kopilogi Original,BR003,baseline|refined,word|char,3,0.462286,,,pending evaluation
+M166,Es Kopilogi Butterscotch,M162,Es Kopilogi Pure 290ml,BR003,baseline|refined,word|char,5,0.41059,,,pending evaluation
+M167,Green Tea Latte,M168,Choco Latte,BR003,baseline|refined,word|char,1,0.671149,,,pending evaluation
+M167,Green Tea Latte,M153,Freefrapp Green Tea,BR003,baseline|refined,word|char,2,0.337284,,,pending evaluation
+M167,Green Tea Latte,M169,Orange-Ji Brew,BR003,baseline|refined,word|char,2,0.340432,,,pending evaluation
+M167,Green Tea Latte,M170,Mazagran Brew,BR003,baseline|refined,word|char,4,0.27619,,,pending evaluation
+M167,Green Tea Latte,M179,Cafe Latte,BR003,baseline|refined,word|char,5,0.215862,,,pending evaluation
+M168,Choco Latte,M167,Green Tea Latte,BR003,baseline|refined,word|char,1,0.671149,,,pending evaluation
+M168,Choco Latte,M169,Orange-Ji Brew,BR003,baseline|refined,word|char,2,0.352334,,,pending evaluation
+M168,Choco Latte,M170,Mazagran Brew,BR003,baseline|refined,word|char,3,0.275503,,,pending evaluation
+M168,Choco Latte,M179,Cafe Latte,BR003,baseline|refined,word,4,0.106987,,,pending evaluation
+M168,Choco Latte,M164,Es Kopilogi Choco Brons,BR003,baseline|refined,word|char,4,0.268429,,,pending evaluation
+M168,Choco Latte,M158,Freefrapp Java Chip,BR003,baseline|refined,char,5,0.232031,,,pending evaluation
+M169,Orange-Ji Brew,M170,Mazagran Brew,BR003,baseline|refined,word|char,1,0.536173,,,pending evaluation
+M169,Orange-Ji Brew,M168,Choco Latte,BR003,baseline|refined,word|char,2,0.352334,,,pending evaluation
+M169,Orange-Ji Brew,M167,Green Tea Latte,BR003,baseline|refined,word|char,3,0.340432,,,pending evaluation
+M169,Orange-Ji Brew,M128,Orange BBQ,BR003,baseline,word|char,4,0.284143,,,pending evaluation
+M169,Orange-Ji Brew,M160,Kopipora Original,BR003,baseline|refined,word,4,0.074874,,,pending evaluation
+M169,Orange-Ji Brew,M171,Bikini Better,BR003,baseline|refined,char,4,0.201844,,,pending evaluation
+M169,Orange-Ji Brew,M172,Better Bear,BR003,refined,word|char,5,0.201621,,,pending evaluation
+M170,Mazagran Brew,M169,Orange-Ji Brew,BR003,baseline|refined,word|char,1,0.536173,,,pending evaluation
+M170,Mazagran Brew,M168,Choco Latte,BR003,baseline|refined,word|char,2,0.275503,,,pending evaluation
+M170,Mazagran Brew,M167,Green Tea Latte,BR003,baseline|refined,word|char,2,0.27619,,,pending evaluation
+M170,Mazagran Brew,M178,Manual Brew,BR003,baseline|refined,word,4,0.092374,,,pending evaluation
+M170,Mazagran Brew,M172,Better Bear,BR003,baseline|refined,word|char,4,0.179708,,,pending evaluation
+M170,Mazagran Brew,M171,Bikini Better,BR003,baseline|refined,char,5,0.177981,,,pending evaluation
+M171,Bikini Better,M172,Better Bear,BR003,baseline|refined,word|char,1,0.868086,,,pending evaluation
+M171,Bikini Better,M173,Love Berry Much,BR003,baseline|refined,word|char,2,0.545309,,,pending evaluation
+M171,Bikini Better,M176,Shaken Mango Dragon,BR003,baseline|refined,word|char,3,0.415917,,,pending evaluation
+M171,Bikini Better,M175,Shaken Lemonade Black Tea,BR003,baseline|refined,word|char,4,0.379398,,,pending evaluation
+M171,Bikini Better,M174,Shaken Lemonade Peach Tea,BR003,baseline|refined,word|char,5,0.365814,,,pending evaluation
+M172,Better Bear,M171,Bikini Better,BR003,baseline|refined,word|char,1,0.868086,,,pending evaluation
+M172,Better Bear,M173,Love Berry Much,BR003,baseline|refined,word|char,2,0.571551,,,pending evaluation
+M172,Better Bear,M176,Shaken Mango Dragon,BR003,baseline|refined,word|char,3,0.431515,,,pending evaluation
+M172,Better Bear,M175,Shaken Lemonade Black Tea,BR003,baseline|refined,word|char,4,0.393378,,,pending evaluation
+M172,Better Bear,M174,Shaken Lemonade Peach Tea,BR003,baseline|refined,word|char,5,0.37997,,,pending evaluation
+M173,Love Berry Much,M172,Better Bear,BR003,baseline|refined,word|char,1,0.571551,,,pending evaluation
+M173,Love Berry Much,M171,Bikini Better,BR003,baseline|refined,word|char,2,0.545309,,,pending evaluation
+M173,Love Berry Much,M154,Freefrapp Berry Cheese Cake,BR003,baseline|refined,word,3,0.261851,,,pending evaluation
+M173,Love Berry Much,M176,Shaken Mango Dragon,BR003,baseline|refined,word|char,3,0.433406,,,pending evaluation
+M173,Love Berry Much,M175,Shaken Lemonade Black Tea,BR003,baseline|refined,char,4,0.365799,,,pending evaluation
+M173,Love Berry Much,M152,Freefrapp Yugo Berry,BR003,baseline|refined,word,5,0.211832,,,pending evaluation
+M173,Love Berry Much,M174,Shaken Lemonade Peach Tea,BR003,baseline|refined,char,5,0.359544,,,pending evaluation
+M174,Shaken Lemonade Peach Tea,M175,Shaken Lemonade Black Tea,BR003,baseline|refined,word|char,1,0.839075,,,pending evaluation
+M174,Shaken Lemonade Peach Tea,M172,Better Bear,BR003,baseline|refined,word|char,2,0.37997,,,pending evaluation
+M174,Shaken Lemonade Peach Tea,M171,Bikini Better,BR003,baseline|refined,word|char,3,0.365814,,,pending evaluation
+M174,Shaken Lemonade Peach Tea,M176,Shaken Mango Dragon,BR003,baseline|refined,word|char,4,0.350031,,,pending evaluation
+M174,Shaken Lemonade Peach Tea,M173,Love Berry Much,BR003,baseline|refined,word|char,4,0.359544,,,pending evaluation
+M175,Shaken Lemonade Black Tea,M174,Shaken Lemonade Peach Tea,BR003,baseline|refined,word|char,1,0.839075,,,pending evaluation
+M175,Shaken Lemonade Black Tea,M172,Better Bear,BR003,baseline|refined,word|char,2,0.393378,,,pending evaluation
+M175,Shaken Lemonade Black Tea,M171,Bikini Better,BR003,baseline|refined,word|char,3,0.379398,,,pending evaluation
+M175,Shaken Lemonade Black Tea,M176,Shaken Mango Dragon,BR003,baseline|refined,word|char,4,0.363171,,,pending evaluation
+M175,Shaken Lemonade Black Tea,M173,Love Berry Much,BR003,baseline|refined,word|char,4,0.365799,,,pending evaluation
+M176,Shaken Mango Dragon,M173,Love Berry Much,BR003,baseline|refined,word|char,1,0.433406,,,pending evaluation
+M176,Shaken Mango Dragon,M172,Better Bear,BR003,baseline|refined,word|char,2,0.431515,,,pending evaluation
+M176,Shaken Mango Dragon,M171,Bikini Better,BR003,baseline|refined,word|char,3,0.415917,,,pending evaluation
+M176,Shaken Mango Dragon,M175,Shaken Lemonade Black Tea,BR003,baseline|refined,word|char,4,0.363171,,,pending evaluation
+M176,Shaken Mango Dragon,M174,Shaken Lemonade Peach Tea,BR003,baseline|refined,word|char,5,0.350031,,,pending evaluation
+M177,Americano,M178,Manual Brew,BR003,baseline|refined,word|char,1,0.347272,,,pending evaluation
+M177,Americano,M179,Cafe Latte,BR003,baseline|refined,word|char,1,0.489584,,,pending evaluation
+M177,Americano,M181,Cappuccino,BR003,baseline|refined,word|char,2,0.467458,,,pending evaluation
+M177,Americano,M180,Cafe Salted Caramel,BR003,baseline|refined,word|char,4,0.342341,,,pending evaluation
+M177,Americano,M182,Gemon 500ml,BR003,baseline|refined,word,5,0.060867,,,pending evaluation
+M177,Americano,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,char,5,0.109371,,,pending evaluation
+M178,Manual Brew,M177,Americano,BR003,baseline|refined,word|char,1,0.347272,,,pending evaluation
+M178,Manual Brew,M180,Cafe Salted Caramel,BR003,baseline|refined,word|char,2,0.254891,,,pending evaluation
+M178,Manual Brew,M179,Cafe Latte,BR003,baseline|refined,word|char,2,0.326823,,,pending evaluation
+M178,Manual Brew,M181,Cappuccino,BR003,baseline|refined,word|char,3,0.304863,,,pending evaluation
+M178,Manual Brew,M170,Mazagran Brew,BR003,baseline|refined,word,5,0.092374,,,pending evaluation
+M178,Manual Brew,M169,Orange-Ji Brew,BR003,baseline|refined,char,5,0.166819,,,pending evaluation
+M179,Cafe Latte,M181,Cappuccino,BR003,baseline|refined,word|char,1,0.626033,,,pending evaluation
+M179,Cafe Latte,M177,Americano,BR003,baseline|refined,word|char,2,0.489584,,,pending evaluation
+M179,Cafe Latte,M180,Cafe Salted Caramel,BR003,baseline|refined,word|char,3,0.422878,,,pending evaluation
+M179,Cafe Latte,M178,Manual Brew,BR003,baseline|refined,word|char,4,0.326823,,,pending evaluation
+M179,Cafe Latte,M168,Choco Latte,BR003,baseline|refined,word|char,5,0.228669,,,pending evaluation
+M180,Cafe Salted Caramel,M151,Freefrapp Salted Caramel,BR003,baseline|refined,word|char,1,0.66254,,,pending evaluation
+M180,Cafe Salted Caramel,M179,Cafe Latte,BR003,baseline|refined,word|char,2,0.422878,,,pending evaluation
+M180,Cafe Salted Caramel,M177,Americano,BR003,baseline|refined,word|char,3,0.342341,,,pending evaluation
+M180,Cafe Salted Caramel,M178,Manual Brew,BR003,baseline|refined,word|char,4,0.254891,,,pending evaluation
+M180,Cafe Salted Caramel,M181,Cappuccino,BR003,baseline|refined,word|char,4,0.325827,,,pending evaluation
+M181,Cappuccino,M179,Cafe Latte,BR003,baseline|refined,word|char,1,0.626033,,,pending evaluation
+M181,Cappuccino,M177,Americano,BR003,baseline|refined,word|char,2,0.467458,,,pending evaluation
+M181,Cappuccino,M178,Manual Brew,BR003,baseline|refined,word|char,3,0.304863,,,pending evaluation
+M181,Cappuccino,M180,Cafe Salted Caramel,BR003,baseline|refined,word|char,3,0.325827,,,pending evaluation
+M181,Cappuccino,M158,Freefrapp Java Chip,BR003,baseline|refined,word,5,0.022977,,,pending evaluation
+M181,Cappuccino,M165,Es Kopilogi Tiramisu,BR003,baseline|refined,char,5,0.093328,,,pending evaluation
+M182,Gemon 500ml,M183,Gemon 1L,BR003,baseline|refined,word|char,1,0.745322,,,pending evaluation
+M182,Gemon 500ml,M162,Es Kopilogi Pure 290ml,BR003,baseline|refined,word|char,2,0.278356,,,pending evaluation
+M182,Gemon 500ml,M178,Manual Brew,BR003,baseline|refined,word,3,0.061934,,,pending evaluation
+M182,Gemon 500ml,M168,Choco Latte,BR003,baseline|refined,char,3,0.170408,,,pending evaluation
+M182,Gemon 500ml,M177,Americano,BR003,baseline|refined,word,4,0.060867,,,pending evaluation
+M182,Gemon 500ml,M167,Green Tea Latte,BR003,baseline|refined,char,4,0.16061,,,pending evaluation
+M182,Gemon 500ml,M180,Cafe Salted Caramel,BR003,baseline|refined,word,5,0.060098,,,pending evaluation
+M182,Gemon 500ml,M169,Orange-Ji Brew,BR003,baseline|refined,char,5,0.149659,,,pending evaluation
+M183,Gemon 1L,M182,Gemon 500ml,BR003,baseline|refined,word|char,1,0.745322,,,pending evaluation
+M183,Gemon 1L,M162,Es Kopilogi Pure 290ml,BR003,baseline|refined,word|char,2,0.216276,,,pending evaluation
+M183,Gemon 1L,M178,Manual Brew,BR003,baseline|refined,word,3,0.061787,,,pending evaluation
+M183,Gemon 1L,M168,Choco Latte,BR003,baseline|refined,char,3,0.192935,,,pending evaluation
+M183,Gemon 1L,M177,Americano,BR003,baseline|refined,word,4,0.060722,,,pending evaluation
+M183,Gemon 1L,M167,Green Tea Latte,BR003,baseline|refined,char,4,0.182983,,,pending evaluation
+M183,Gemon 1L,M180,Cafe Salted Caramel,BR003,baseline|refined,word,5,0.059955,,,pending evaluation
+M183,Gemon 1L,M169,Orange-Ji Brew,BR003,baseline|refined,char,5,0.163284,,,pending evaluation

@@ -180,6 +180,22 @@ Seluruh artefak DS berada pada branch `Data-Science-Specialist` di bawah `data-s
 5. **Uji Integrasi:** Jalankan skenario `integration_checklist.md` dan `website_kb_handoff.md` di staging bersama Full-Stack Developer.
 
 ### Pekerjaan Pertama yang Harus Dilakukan AI Engineer Sekarang
-1. **Sinkronkan file KB & dataset bersih DS** (`menus_clean.csv`, `branches_clean.csv`, `general_information_clean.csv`, dan `knowledge_base/{json,faq,website}/`) dari branch `Data-Science-Specialist` ke branch `Next-Gen-AI-Engineer`.
-2. **Konfirmasikan kepada tim DS** mengenai kesamaan katalog `BR001`–`BR003`, 12 menu ambigu, dan status 11 FAQ yang masih perlu review.
-3. **Mulai notebook `notebooks/04_generative_ai/`** untuk membangun dan menguji prototipe RAG berbasis API proprietary sebelum membungkus ML + RAG ke dalam FastAPI di `api/`.
+1. ~~**Sinkronkan file KB & dataset bersih DS**~~ → **SELESAI (Phase 0.5–0.7):** 14 aset DS dari `d8280cd` telah disinkronkan ke `ai-engineer/data/source/` dan `ai-engineer/data/knowledge_base/`.
+2. **Konfirmasikan kepada tim DS** mengenai kesamaan katalog `BR001`–`BR003`, 12 menu ambigu, dan status 11 FAQ (`faq_final_review.csv`) yang masih perlu review.
+3. **Lanjutkan ke Phase 1–4:** Validasi checklist model ML baseline dan mulai eksperimen Hybrid RAG di `notebooks/04_generative_ai/` menggunakan canonical sources yang telah ditetapkan.
+
+---
+
+## 15. Pembaruan Pasca-Phase 0.6 & 0.7 (2026-12-16)
+
+Bagian ini melengkapi audit awal dengan status aktual setelah penyelesaian **Phase 0**:
+
+- **Data Synchronization Completed:** Sebanyak `14` aset DS dari commit `d8280cd65d45e4c287e096c21caca93081802f02` (`Data-Science-Specialist`) telah disinkronkan ke `ai-engineer/data/source/` dan `ai-engineer/data/knowledge_base/` dengan verifikasi SHA-256 **14/14 identik**. Detail lengkap tercatat di [DATA_SYNC_REPORT.md](DATA_SYNC_REPORT.md).
+- **ML Reproducibility Confirmed:** Audit Phase 0.4.3D membuktikan `data/source/menus_clean.csv` menghasilkan `0` perbedaan `model_text` dan label terhadap baseline `70` produk (`8` kategori) AE.
+- **Data Quality & FAQ Validation Findings:**
+  - `menus_clean.csv` (`183` baris, `source_checked`): `BR001` (`56`), `BR002` (`71`), `BR003` (`56`), `0` orphan, seluruh harga `IDR` positif, `is_best_seller` & `is_available` 100% kosong (*expected unknown*).
+  - `branches_clean.csv` (`3` baris) dan `general_information_clean.csv` (`9` baris) seluruhnya berstatus `verified_pic`.
+  - Business FAQ (`26` item): `verified_pic` (26/26), `publication_status = draft` (26/26), `15` lolos cek teknis (`PASS`), `11` berstatus `REVIEW` (`6` `source_supported`, `5` `pending_fullstack`).
+  - Website KB: `6` fitur (`public`), `6` panduan, `12` FAQ (`code_reviewed`, `draft`).
+  - Temuan teknis ingestion: `umum.json` mengandung `NaN` pada `branch_id` `FAQ001–FAQ008` dan tidak menyertakan `accessed_at` pada `knowledge`; gunakan `faq_dataset.json` sebagai *canonical source* FAQ.
+- **Integration Readiness & Outstanding Actions:** Siap untuk eksperimen Phase 1–4; konfirmasi terbuka ke tim DS/PIC (`ISS-03`, `ISS-04`, `ISS-05`) dan tim Full-Stack (`5` FAQ `pending_fullstack`) tetap berjalan paralel.

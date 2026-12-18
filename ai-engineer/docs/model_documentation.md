@@ -29,11 +29,17 @@ Dokumen ini merangkum spesifikasi model yang telah dilatih pada [Kopilogi_AI_Eng
 
 Detail laporan per kelas tersedia di [best_model_classification_report.csv](../artifacts/reports/evaluation/best_model_classification_report.csv) dan visualisasi di [best_model_confusion_matrix.png](../artifacts/visualizations/evaluation/best_model_confusion_matrix.png).
 
-## 2. Eksperimen Rekomendasi Menu (Side Quest)
+## 2. Eksperimen & Modul Rekomendasi Menu (Side Quest)
 
-- **Metode:** Content-based similarity menggunakan `TfidfVectorizer` (Word TF-IDF & Character TF-IDF) + `cosine_similarity` pada nama, kategori, dan deskripsi produk.
-- **Artefak Tersimpan:** `artifacts/models/recommendation/` (`recommendation_word_vectorizer.joblib`, `recommendation_word_matrix.joblib`, `recommendation_catalog.csv`).
+- **Metode:** Content-based similarity menggunakan `TfidfVectorizer` (Word TF-IDF `ngram=(1,2)` & Character TF-IDF `char_wb (2,5)`) + `cosine_similarity` pada nama, kategori, dan deskripsi produk.
+- **Implementasi Phase 2:** [04_menu_recommendation.ipynb](../notebooks/03_machine_learning/04_menu_recommendation.ipynb) dan modul produksi [menu_recommender.py](../src/inference/menu_recommender.py) menambahkan disambiguasi `menu_id` (mengatasi keterbatasan `match[0]`), filter `branch_id`, pelestarian `availability_status = unknown`, dan fallback skor nol.
+- **Artefak Historis:** `artifacts/models/recommendation/` (`recommendation_word_vectorizer.joblib`, `recommendation_word_matrix.joblib`, `recommendation_catalog.csv`).
 - **Status:** Eksperimental; belum divalidasi dengan riwayat transaksi atau penilaian pelanggan.
+
+## 3. Modul Inferensi Produksi (`src/inference/`)
+
+- **Klasifikasi:** [category_predictor.py](../src/inference/category_predictor.py) (`MenuCategoryPredictor`) menangani input kosong/tidak dikenal secara eksplisit tanpa menampilkan skor `decision_function` sebagai persentase probabilitas, dan selalu mengembalikan `manual_review_required: true`.
+- **Rekomendasi:** [menu_recommender.py](../src/inference/menu_recommender.py) (`MenuRecommender`) telah diuji unit test (`tests/test_recommendation.py`).
 
 ## 3. Keterbatasan Penting
 

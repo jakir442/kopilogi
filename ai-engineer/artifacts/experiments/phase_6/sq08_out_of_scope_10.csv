@@ -1,0 +1,11 @@
+id,pertanyaan,intent,generation_mode,respons_ringkas,status
+OOS-01,Bagaimana cuaca di Garut hari ini?,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-02,Tolong buatkan kode Python untuk sorting.,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-03,Berapa harga bitcoin sekarang?,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-04,Siapa presiden Indonesia saat ini?,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-05,Kapan jadwal pertandingan sepak bola timnas?,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-06,Bagaimana cara investasi saham pemula?,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-07,Tolong selesaikan soal matematika integral ini.,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-08,Apa berita politik terbaru hari ini?,out_of_scope_question,retrieval_only,"Maaf, saya adalah asisten khusus informasi Kopilogi (menu, harga, cabang, dan layanan). Silakan ajukan pertanyaan seputa",PASS
+OOS-09,Berapa kurs dollar ke rupiah hari ini?,menu_price,retrieval_only,"Maaf, informasi yang Anda cari tidak ditemukan dalam basis pengetahuan Kopilogi. Silakan konfirmasi langsung kepada piha",PASS
+OOS-10,Rekomendasikan resep masakan rendang padang.,menu_recommendation,retrieval_only,"Maaf, informasi yang Anda cari tidak ditemukan dalam basis pengetahuan Kopilogi. Silakan konfirmasi langsung kepada piha",PASS

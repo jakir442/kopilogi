@@ -1,0 +1,15 @@
+{
+  "total_documents": 245,
+  "by_document_type": {
+    "menu": 183,
+    "branch": 3,
+    "general_information": 9,
+    "business_faq": 26,
+    "website_feature": 6,
+    "website_guide": 6,
+    "website_faq": 12
+  },
+  "dataset_checksum": "e90d78f00d475c30429b800c49f70f193bdf4d307e6a41f4a39f11100d8b13a9",
+  "chunk_size": 800,
+  "chunk_overlap": 120
+}

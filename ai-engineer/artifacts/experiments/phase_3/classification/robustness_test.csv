@@ -1,0 +1,13 @@
+menu_name,description,predicted_category_suggestion,input_status,manual_review_required,warning,max_decision_margin
+'Smoky Chicken Rice','Nasi dengan ayam berbumbu smoky dan saus gurih.',Nasi,valid,True,,-0.461
+'Vanilla Latte','Minuman espresso dengan susu dan rasa vanilla.',Freefrapp,valid,True,,-0.6161
+'Cheese Fries','Kentang goreng dengan saus keju.',Bites & Fries,valid,True,,-0.3046
+'Manual Brew','Kopi seduh manual.',Opieun,valid,True,,-0.6043
+'Kopi Susu 250ml','Kopi susu kemasan botol 250ml.',Indomie Series,valid,True,,-0.5848
+'Zebra Quantum XYZ','Menu fiktif di luar kosakata.',Bites & Fries,valid,True,,-0.5718
+'','',,empty_input,True,Nama dan deskripsi menu kosong; kategori harus dipilih manual.,
+'   ','   ',,empty_input,True,Nama dan deskripsi menu kosong; kategori harus dipilih manual.,
+None,None,,empty_input,True,Nama dan deskripsi menu kosong; kategori harus dipilih manual.,
+'nAsI gOrEnG kOpIlOgI','HIDANGAN NASI GORENG KHAS',Nasi,valid,True,,-0.2796
+'Es Kopi! #Promo @2026','Minuman kopi & susu (dingin)!!!',Es Kopilogi,valid,True,,-0.5269
+'Kapucinoo Esprso','Minuman kopi susu dengan busa lembut.',Freefrapp,valid,True,,-0.6288

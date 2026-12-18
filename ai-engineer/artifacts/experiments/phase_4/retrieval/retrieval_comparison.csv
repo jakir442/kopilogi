@@ -1,0 +1,4 @@
+retrieval_mode,num_gt_queries,top_k,hit_rate_at_3,precision_at_3,recall_at_3,mrr,ndcg_at_3,branch_violation_rate,empty_retrieval_rate,avg_latency_ms
+bm25,31,3,0.5806,0.2043,0.5699,0.457,0.4813,0.0,0.0,0.27
+dense,31,3,0.5161,0.1828,0.5054,0.4086,0.4267,0.0,0.0,2.815
+hybrid,31,3,0.5484,0.1935,0.5376,0.4355,0.4547,0.0,0.0,12.028

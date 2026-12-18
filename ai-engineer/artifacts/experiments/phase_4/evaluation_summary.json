@@ -1,0 +1,66 @@
+{
+  "phase": "Phase 4 - Generative AI & Hybrid RAG",
+  "kb_stats": {
+    "total_documents": 245,
+    "by_document_type": {
+      "menu": 183,
+      "branch": 3,
+      "general_information": 9,
+      "business_faq": 26,
+      "website_feature": 6,
+      "website_guide": 6,
+      "website_faq": 12
+    },
+    "dataset_checksum": "e90d78f00d475c30429b800c49f70f193bdf4d307e6a41f4a39f11100d8b13a9",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "embedding_backend": "tfidf_svd_fallback",
+  "embedding_dim": 128,
+  "eval_questions_total": 52,
+  "retrieval_gt_queries": 31,
+  "retrieval_comparison": [
+    {
+      "retrieval_mode": "bm25",
+      "num_gt_queries": 31,
+      "top_k": 3,
+      "hit_rate_at_3": 0.5806,
+      "precision_at_3": 0.2043,
+      "recall_at_3": 0.5699,
+      "mrr": 0.457,
+      "ndcg_at_3": 0.4813,
+      "branch_violation_rate": 0.0,
+      "empty_retrieval_rate": 0.0,
+      "avg_latency_ms": 0.27
+    },
+    {
+      "retrieval_mode": "dense",
+      "num_gt_queries": 31,
+      "top_k": 3,
+      "hit_rate_at_3": 0.5161,
+      "precision_at_3": 0.1828,
+      "recall_at_3": 0.5054,
+      "mrr": 0.4086,
+      "ndcg_at_3": 0.4267,
+      "branch_violation_rate": 0.0,
+      "empty_retrieval_rate": 0.0,
+      "avg_latency_ms": 2.815
+    },
+    {
+      "retrieval_mode": "hybrid",
+      "num_gt_queries": 31,
+      "top_k": 3,
+      "hit_rate_at_3": 0.5484,
+      "precision_at_3": 0.1935,
+      "recall_at_3": 0.5376,
+      "mrr": 0.4355,
+      "ndcg_at_3": 0.4547,
+      "branch_violation_rate": 0.0,
+      "empty_retrieval_rate": 0.0,
+      "avg_latency_ms": 12.028
+    }
+  ],
+  "orchestration_intent_accuracy": 1.0,
+  "price_constraint_violation_rate": 0.0,
+  "live_llm_evaluation_status": "NOT TESTED (no GEMINI_API_KEY configured; retrieval_only fallback verified)"
+}
