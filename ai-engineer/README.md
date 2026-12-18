@@ -36,7 +36,7 @@ Solusi AI yang dikembangkan saat ini mencakup:
 | **Klasifikasi Kategori Menu** *(Main Quest)* | Pipeline `TfidfVectorizer` + `LinearSVC` (`clf__C=0.1`) menggunakan teks `menu_name` dan `description` untuk memberikan **saran kategori** (`manual_review_required: true`). | Baseline tervalidasi (`70` produk, `8` kategori); siap untuk Phase 1 |
 | **Rekomendasi Menu Serupa** *(Side Quest)* | Content-based similarity dengan Word TF-IDF dan Character TF-IDF (`cosine_similarity`) pada nama, kategori, dan deskripsi menu. | Eksperimen awal terekspor (belum divalidasi transaksi) |
 | **Generative AI / Hybrid RAG** | Asisten informasi menu, cabang, FAQ, dan website berbasis *structured lookup* + *semantic retrieval*. | **Siap eksperimen (Phase 4)** — 14 aset DS & KB tersinkronisasi |
-| **Layanan API (FastAPI)** | REST API untuk menghubungkan model `.joblib` dan layanan RAG ke Backend website. | **TODO (Phase 5)** — kontrak di `docs/api_contract.md` |
+| **Layanan API (FastAPI)** | REST API modular (`src/api/`) untuk `/api/v1/classify`, `/api/v1/recommend`, `/api/v1/chat`, dan catalog read-only. | **Implemented (Phase 5)** — `27/27` tests & HTTP smoke test lulus (Live LLM `NOT TESTED`) |
 
 ---
 
@@ -255,8 +255,10 @@ Panduan kolaborasi untuk tim Backend, Frontend, Data Science, dan Kopilogi terse
 - [x] **Phase 1–3.8 selesai secara teknis:** Notebook EDA, Preprocessing, Klasifikasi, Rekomendasi (*product-type refined*), & Evaluasi 3 cabang (`183` menu), laporan di [docs/phase_3_model_evaluation.md](docs/phase_3_model_evaluation.md), serta `17/17` unit test lulus
 - [ ] **Manual Relevance Review:** Pengisian label relevansi manusia pada `manual_relevance_review.csv` dan `1,004` pasangan baru di `artifacts/experiments/phase_3_8/new_pairs_for_review.csv`
 - [x] **Phase 4 selesai secara teknis (Retrieval-Only Mode):** `src/generative_ai/`, `06–09.ipynb`, `245` dokumen KB, evaluasi `52` kueri (`52/52` intent match), & `tests/test_rag.py` lulus; evaluasi live LLM berstatus `NOT TESTED` (menunggu `GEMINI_API_KEY`)
-- [ ] **Phase 5:** Implementasi endpoint FastAPI di `api/` & integrasi dengan Backend/Frontend
-- [ ] **Phase 5:** Implementasi endpoint FastAPI di `api/` & integrasi dengan Backend/Frontend
+- [x] **Phase 5 selesai secara teknis (FastAPI Local & Retrieval-Only):** `src/api/`, `tests/test_api.py` (`27/27` lulus), HTTP smoke test Uvicorn (`9/9`), benchmark lokal, & [docs/phase_5_fastapi_integration.md](docs/phase_5_fastapi_integration.md); Live LLM berstatus `NOT TESTED`
+- [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging bersama Backend/Frontend
+- [x] **Phase 5 selesai secara teknis (FastAPI Local & Retrieval-Only):** `src/api/`, `tests/test_api.py` (`27/27` lulus), HTTP smoke test Uvicorn (`9/9`), benchmark lokal, & [docs/phase_5_fastapi_integration.md](docs/phase_5_fastapi_integration.md); Live LLM berstatus `NOT TESTED`
+- [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging bersama Backend/Frontend
 - [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging
 
 ---

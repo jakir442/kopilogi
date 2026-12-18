@@ -10,11 +10,13 @@ requests
 matplotlib
 seaborn
 
-# Optional Generative AI / Dense Embedding dependencies (Phase 4)
+# FastAPI service dependencies (Phase 5)
+fastapi
+uvicorn
+pydantic
+httpx
+python-dotenv
+
+# Optional Generative AI / Dense Embedding dependencies
 # sentence-transformers>=3.0.0
 # google-genai>=1.0.0
-
-# TODO (API phase): Uncomment when implementing FastAPI service in api/
-# fastapi
-# uvicorn
-# pydantic

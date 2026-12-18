@@ -131,11 +131,11 @@ Pertanyaan Pengguna (+ branch_id opsional)
 - **Deliverables:** `src/generative_ai/`, `notebooks/04_generative_ai/06..09.ipynb`, `docs/phase_4_generative_ai_rag.md`, `artifacts/experiments/phase_4/`, `tests/test_rag.py`.
 - **Kriteria Validasi:** `245` dokumen KB valid, `52/52` intent match, `0` branch/price violation, seluruh unit test lulus. Live LLM menunggu `GEMINI_API_KEY`.
 
-### Phase 5: FastAPI & Integration — **`PLANNED`**
-- **Status:** `PLANNED`.
-- **Dependency:** Phase 3 (ML tervalidasi) & Phase 4 (Hybrid RAG teruji).
-- **Deliverables:** `api/main.py`, `api/routes/`, `api/schemas/`, `api/services/`, update `requirements.txt` & `docs/api_contract.md`.
-- **Kriteria Validasi:** Endpoint `/health`, `/api/v1/predict-category`, dan `/api/v1/chat` lulus uji `TestClient` dan sesuai kontrak Full-stack.
+### Phase 5: FastAPI & Integration — **`COMPLETED (Live LLM NOT TESTED)`**
+- **Status:** Aplikasi FastAPI modular (`src/api/`), `27/27` automated tests (`tests/test_api.py`), HTTP smoke test (`9/9` `200 OK`), benchmark lokal (`api_benchmark_summary.json`), OpenAPI JSON, Postman Collection v2.1, serta dokumentasi (`docs/phase_5_fastapi_integration.md`, `docs/api_contract.md`) telah selesai. Live Gemini/Ollama runtime berstatus `NOT TESTED`.
+- **Dependency:** Phase 3 & Phase 4 selesai.
+- **Deliverables:** `src/api/`, `tests/test_api.py`, `artifacts/experiments/phase_5/`, `docs/phase_5_fastapi_integration.md`, `docs/api_contract.md`.
+- **Kriteria Validasi:** Seluruh endpoint `/health`, `/ready`, `/api/v1/classify`, `/api/v1/recommend`, `/api/v1/chat`, dan catalog lulus `TestClient` dan HTTP smoke test lokal.
 
 ### Phase 6: Documentation & Final Validation — **`PLANNED`**
 - **Status:** `PLANNED`.

@@ -1,0 +1,65 @@
+[
+  {
+    "method": "GET",
+    "path": "/docs",
+    "status_code": 200,
+    "latency_ms": 260.62,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/openapi.json",
+    "status_code": 200,
+    "latency_ms": 290.17,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status_code": 200,
+    "latency_ms": 234.01,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/ready",
+    "status_code": 200,
+    "latency_ms": 231.36,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/branches",
+    "status_code": 200,
+    "latency_ms": 245.31,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/categories",
+    "status_code": 200,
+    "latency_ms": 196.33,
+    "passed": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/classify",
+    "status_code": 200,
+    "latency_ms": 200.53,
+    "passed": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/recommend",
+    "status_code": 200,
+    "latency_ms": 193.71,
+    "passed": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/chat",
+    "status_code": 200,
+    "latency_ms": 250.69,
+    "passed": true
+  }
+]

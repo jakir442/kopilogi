@@ -1,23 +1,14 @@
 # API Service (FastAPI)
 
-> **Status:** Belum diimplementasikan (**TODO**).
+> **Status:** **Implemented (Phase 5)** — Layanan FastAPI tersedia di [src/api/main.py](../src/api/main.py) (mode `retrieval_only`; Live LLM `NOT TESTED`).
 
-Folder ini disiapkan untuk layanan REST API berbasis FastAPI yang akan menjembatani backend website Kopilogi dengan model AI di `artifacts/models/` melalui modul inferensi di `src/inference/`.
-
-## Rencana Struktur Pengembangan
-
-Saat pengembangan API dimulai, struktur yang direncanakan:
-
-```text
-api/
-├── main.py         # Entrypoint FastAPI & healthcheck
-├── routes/         # Endpoint routing (mis. /predict-category)
-├── schemas/        # Pydantic request/response schemas
-└── services/       # Pemanggilan MenuCategoryPredictor dari src/inference/
+## Cara Menjalankan di Windows PowerShell
+```powershell
+cd ai-engineer
+..\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 ## Referensi
-
-- Rancangan kontrak API: [docs/api_contract.md](../docs/api_contract.md)
-- Panduan integrasi Full-stack: [docs/integration_guide.md](../docs/integration_guide.md)
-- Wrapper inferensi yang sudah tersedia: [src/inference/category_predictor.py](../src/inference/category_predictor.py)
+- Dokumentasi lengkap & contoh integrasi: [docs/phase_5_fastapi_integration.md](../docs/phase_5_fastapi_integration.md)
+- Kontrak API: [docs/api_contract.md](../docs/api_contract.md)
+- Artefak pengujian & Postman Collection: [artifacts/experiments/phase_5/](../artifacts/experiments/phase_5/)

@@ -1,0 +1,27 @@
+{
+  "environment": "Windows local .venv Python 3.11.9",
+  "startup_time_seconds": 3.412,
+  "endpoints": {
+    "classify": {
+      "runs": 15,
+      "mean_ms": 231.96,
+      "median_ms": 225.01,
+      "p95_ms": 268.34,
+      "error_rate": 0.0
+    },
+    "recommend": {
+      "runs": 15,
+      "mean_ms": 245.59,
+      "median_ms": 248.15,
+      "p95_ms": 296.77,
+      "error_rate": 0.0
+    },
+    "chat_retrieval_only": {
+      "runs": 15,
+      "mean_ms": 215.97,
+      "median_ms": 209.11,
+      "p95_ms": 249.64,
+      "error_rate": 0.0
+    }
+  }
+}
