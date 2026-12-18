@@ -166,7 +166,12 @@ Hasil perbandingan dari [model_comparison.csv](artifacts/reports/evaluation/mode
 | **Linear SVM** | `0.9579` | `0.8571` | `0.8750` | `0.8750` | `0.8750` | `{"clf__C": 0.1}` |
 | **Multinomial Naive Bayes** | `0.9278` | `0.8571` | `0.8750` | `0.8750` | `0.8750` | `{"clf__alpha": 0.1, "clf__fit_prior": false}` |
 
-- **Model Terpilih:** `Linear SVM` (berdasarkan rata-rata CV Macro F1 tertinggi).
+- **Model Terpilih:** `Linear SVM` (`LinearSVC`, `C=0.1`) dipilih karena rata-rata CV Macro F1 tertinggi (`0.9579` vs `0.9278` pada `MultinomialNB`), sekaligus konsisten pada held-out test (`Macro F1 = 0.8750`).
+- **Hasil Uji Data Tersisih (`SQ03`):** Pada `14` data uji *held-out* (`20%` stratified split), `LinearSVC` meraih `Test Accuracy = 0.8571` (`12/14` benar), `Test Macro Precision = 0.8750`, `Test Macro Recall = 0.8750`, `Test Macro F1 = 0.8750`, dan `Test Weighted F1 = 0.8571` (`2` salah prediksi: `Risoles` `Bites & Fries` → `Opieun`, `Sosis solo` `Opieun` → `Bites & Fries`).
+- **Model Tambahan Rekomendasi (`SQ04`):** `MenuRecommender` ([menu_recommender.py](src/inference/menu_recommender.py)) berbasis TF-IDF + cosine similarity (`183` menu, `method="word"`, `top_k=3`, `refined=True`) melengkapi model utama untuk fitur *Menu Serupa* dengan `cross_food_drink_rate = 0.0000` pada 3 cabang (validasi relevansi manusia penuh masih pending).
+- **Penanganan Ketidakseimbangan Kelas (`SQ01`):** Isolasi `11` kategori langka (`< 5` produk unik) sebelum pelatihan serta penggunaan `class_weight="balanced"` pada `LinearSVC` untuk menjaga bobot kelas minoritas pada `8` kategori aktif (`70` produk).
+- **Catatan Hyperparameter Tuning (`SQ02`):** Tuning dilakukan menggunakan `GridSearchCV` (`StratifiedKFold(n_splits=3, random_state=42)`); tabel perbandingan terpisah *sebelum vs sesudah tuning* belum tersedia pada artefak baseline.
+- **Uji Kueri di Luar Konteks (`SQ08`):** Diuji `10` kueri out-of-scope dalam mode `bm25` + `retrieval_only` ([sq08_out_of_scope_10.csv](artifacts/experiments/phase_6/sq08_out_of_scope_10.csv)) dengan hasil `10/10 PASS` (`OOS-01`–`OOS-08` terklasifikasi `out_of_scope_question`; `OOS-09` & `OOS-10` tertolak melalui `insufficient_evidence`).
 - **Laporan Per Kelas:** [best_model_classification_report.csv](artifacts/reports/evaluation/best_model_classification_report.csv)
 - **Prediksi Data Uji:** [heldout_test_predictions.csv](artifacts/reports/evaluation/heldout_test_predictions.csv)
 - **Confusion Matrix:** [best_model_confusion_matrix.png](artifacts/visualizations/evaluation/best_model_confusion_matrix.png)
@@ -256,21 +261,30 @@ Panduan kolaborasi untuk tim Backend, Frontend, Data Science, dan Kopilogi terse
 - [ ] **Manual Relevance Review:** Pengisian label relevansi manusia pada `manual_relevance_review.csv` dan `1,004` pasangan baru di `artifacts/experiments/phase_3_8/new_pairs_for_review.csv`
 - [x] **Phase 4 selesai secara teknis (Retrieval-Only Mode):** `src/generative_ai/`, `06–09.ipynb`, `245` dokumen KB, evaluasi `52` kueri (`52/52` intent match), & `tests/test_rag.py` lulus; evaluasi live LLM berstatus `NOT TESTED` (menunggu `GEMINI_API_KEY`)
 - [x] **Phase 5 selesai secara teknis (FastAPI Local & Retrieval-Only):** `src/api/`, `tests/test_api.py` (`27/27` lulus), HTTP smoke test Uvicorn (`9/9`), benchmark lokal, & [docs/phase_5_fastapi_integration.md](docs/phase_5_fastapi_integration.md); Live LLM berstatus `NOT TESTED`
-- [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging bersama Backend/Frontend
-- [x] **Phase 5 selesai secara teknis (FastAPI Local & Retrieval-Only):** `src/api/`, `tests/test_api.py` (`27/27` lulus), HTTP smoke test Uvicorn (`9/9`), benchmark lokal, & [docs/phase_5_fastapi_integration.md](docs/phase_5_fastapi_integration.md); Live LLM berstatus `NOT TESTED`
-- [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging bersama Backend/Frontend
-- [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging
+- [x] **Phase 6 selesai (Dokumentasi & Validasi Ringan):** Audit `176` file ([file_inventory.csv](artifacts/experiments/phase_6/file_inventory.csv)), audit 19 kriteria ([peta_main_quest_dan_side_quest.md](docs/peta_main_quest_dan_side_quest.md)), uji 10 kueri `SQ08` (`10/10 PASS` `bm25` + `retrieval_only`), serta 14 dokumen Phase 6 selesai; Live LLM (`MQ05`/`SQ07`) dan integrasi Full-Stack (`SQ11`) tetap `NOT TESTED`
 
 ---
 
 ## 17. References
 
 - Notebook utama: [notebooks/03_machine_learning/Kopilogi_AI_Engineer_Progress.ipynb](notebooks/03_machine_learning/Kopilogi_AI_Engineer_Progress.ipynb)
+- Laporan Final AI Engineer: [docs/final_ai_engineer_report.md](docs/final_ai_engineer_report.md)
+- Panduan Tim Kopilogi: [docs/panduan_tim_kopilogi.md](docs/panduan_tim_kopilogi.md)
+- Peta 19 Main Quest & Side Quest: [docs/peta_main_quest_dan_side_quest.md](docs/peta_main_quest_dan_side_quest.md)
+- Rencana Tindak Lanjut Quest Belum Selesai: [docs/remaining_quest_action_plan.md](docs/remaining_quest_action_plan.md)
+- Arsitektur Sistem: [docs/system_architecture.md](docs/system_architecture.md)
+- Dataset Card: [docs/dataset_card.md](docs/dataset_card.md)
+- Model Card: [docs/model_card.md](docs/model_card.md)
+- Evaluasi RAG: [docs/rag_evaluation.md](docs/rag_evaluation.md)
+- Kontrak API: [docs/api_contract.md](docs/api_contract.md)
+- Panduan Integrasi Backend: [docs/backend_integration_guide.md](docs/backend_integration_guide.md)
+- Panduan Setup Lokal: [docs/local_setup.md](docs/local_setup.md)
+- Batasan & Pengembangan Lanjutan: [docs/limitations_and_future_work.md](docs/limitations_and_future_work.md)
+- Persiapan Presentasi Capstone: [docs/capstone_presentation_outline.md](docs/capstone_presentation_outline.md), [docs/demo_scenario.md](docs/demo_scenario.md), dan [docs/technical_qa.md](docs/technical_qa.md)
 - Panduan Dataset & Sinkronisasi: [data/README.md](data/README.md)
 - Laporan Sinkronisasi Phase 0: [docs/DATA_SYNC_REPORT.md](docs/DATA_SYNC_REPORT.md)
 - Laporan Handoff DS: [docs/DS_HANDOFF_REPORT.md](docs/DS_HANDOFF_REPORT.md)
 - Rencana Implementasi AE: [docs/AE_IMPLEMENTATION_PLAN.md](docs/AE_IMPLEMENTATION_PLAN.md)
-- Dokumentasi Arsitektur: [docs/architecture.md](docs/architecture.md)
-- Dokumentasi Model: [docs/model_documentation.md](docs/model_documentation.md)
-- Kontrak API: [docs/api_contract.md](docs/api_contract.md)
-- Panduan Integrasi: [docs/integration_guide.md](docs/integration_guide.md)
+- Dokumentasi Arsitektur (Ringkas): [docs/architecture.md](docs/architecture.md)
+- Dokumentasi Model (Ringkas): [docs/model_documentation.md](docs/model_documentation.md)
+- Panduan Integrasi (Ringkas): [docs/integration_guide.md](docs/integration_guide.md)

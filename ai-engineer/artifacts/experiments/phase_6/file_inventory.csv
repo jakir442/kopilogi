@@ -1,0 +1,177 @@
+path,fungsi,tahap,cakupan_pemeriksaan
+ai-engineer/.env.example,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/.gitignore,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/api/README.md,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/artifacts/experiments/phase1_preprocessing/ambiguous_menu_names_for_review.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/experiments/phase1_preprocessing/menu_model_dataset_clean.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/experiments/phase1_preprocessing/menu_products_consistent.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/experiments/phase1_preprocessing/rare_categories_excluded.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/experiments/phase_3/classification/classification_report.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/classification/confusion_matrix.png,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_3/classification/confusion_matrix_normalized.png,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_3/classification/cross_validation_scores.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/classification/misclassified_samples.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/classification/model_comparison.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/classification/model_comparison.png,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_3/classification/robustness_test.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/classification/test_predictions.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/evaluation_summary.json,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/ai_review/ai_assisted_relevance_review.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/ai_review/ai_review_all_results.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/ai_review/audit_phase3.py,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/ai_review/menu_research_reference.xlsx,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_3/recommendation/ai_review/relevance_evaluation_methodology.md,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/ai_review/relevance_evaluation_summary.xlsx,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_3/recommendation/manual_relevance_review.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/recommendation_edge_cases.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/recommendation_metrics.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3/recommendation/recommendation_results.csv,"Laporan evaluasi ML, rekomendasi, & ai_review",Phase 3 (Evaluasi),isi
+ai-engineer/artifacts/experiments/phase_3_8/baseline_recommendation_results.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/baseline_vs_refined_comparison.png,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_3_8/branch_evaluation.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/category_group_audit.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/derived_category_mapping.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/evaluation_summary.json,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/new_pairs_for_review.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/recommendation_comparison.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/refined_recommendation_results.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_3_8/relevance_evaluation.csv,Hasil audit Opieun & evaluasi 3 cabang,Phase 3.8 (Refinement),isi
+ai-engineer/artifacts/experiments/phase_4/embeddings/embedding_metadata.json,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_4/embeddings/kb_embeddings.npz,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_4/embeddings/tfidf_svd_encoder.joblib,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_4/evaluation/eval_questions_52.csv,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_4/evaluation/orchestration_eval_52.csv,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_4/evaluation/retrieval_comparison.png,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),metadata_saja_biner
+ai-engineer/artifacts/experiments/phase_4/evaluation_summary.json,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_4/knowledge_base/kb_stats.json,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_4/knowledge_base/kopilogi_kb.jsonl,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_4/retrieval/retrieval_comparison.csv,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_4/retrieval/retrieval_per_query.csv,"KB JSONL, indeks fallback, & evaluasi 52 kueri",Phase 4 (RAG),isi
+ai-engineer/artifacts/experiments/phase_5/api_benchmark_summary.json,"OpenAPI, smoke test, benchmark, & Postman",Phase 5 (API),isi
+ai-engineer/artifacts/experiments/phase_5/api_latency_results.csv,"OpenAPI, smoke test, benchmark, & Postman",Phase 5 (API),isi
+ai-engineer/artifacts/experiments/phase_5/api_smoke_test_results.json,"OpenAPI, smoke test, benchmark, & Postman",Phase 5 (API),isi
+ai-engineer/artifacts/experiments/phase_5/openapi.json,"OpenAPI, smoke test, benchmark, & Postman",Phase 5 (API),isi
+ai-engineer/artifacts/experiments/phase_5/postman_collection.json,"OpenAPI, smoke test, benchmark, & Postman",Phase 5 (API),isi
+ai-engineer/artifacts/experiments/phase_5/postman_environment.json,"OpenAPI, smoke test, benchmark, & Postman",Phase 5 (API),isi
+ai-engineer/artifacts/models/classification/menu_category_classifier.joblib,"Model .joblib, grafik, & laporan historis",Baseline Historis,metadata_saja_biner
+ai-engineer/artifacts/models/classification/model_metadata.json,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/models/README.md,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/models/recommendation/recommendation_catalog.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/models/recommendation/recommendation_word_matrix.joblib,"Model .joblib, grafik, & laporan historis",Baseline Historis,metadata_saja_biner
+ai-engineer/artifacts/models/recommendation/recommendation_word_vectorizer.joblib,"Model .joblib, grafik, & laporan historis",Baseline Historis,metadata_saja_biner
+ai-engineer/artifacts/reports/eda/menu_category_distribution_clean.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/menu_category_distribution_raw.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/menu_count_by_branch.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/menu_missing_value_report.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/sheet_profile.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/survey_information_difficulty_distribution.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/survey_information_needed_distribution.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/survey_main_information_distribution.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/survey_preferred_platform_distribution.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/eda/survey_respondent_type_distribution.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/evaluation/artifact_checklist.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/evaluation/best_model_classification_report.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/evaluation/heldout_test_predictions.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/evaluation/model_comparison.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/evaluation/recommendations_char_tfidf.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/evaluation/recommendations_word_tfidf.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/evaluation/sample_new_menu_predictions.csv,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/reports/README.md,"Model .joblib, grafik, & laporan historis",Baseline Historis,isi
+ai-engineer/artifacts/visualizations/eda/raw_category_distribution.png,"Model .joblib, grafik, & laporan historis",Baseline Historis,metadata_saja_biner
+ai-engineer/artifacts/visualizations/evaluation/best_model_confusion_matrix.png,"Model .joblib, grafik, & laporan historis",Baseline Historis,metadata_saja_biner
+ai-engineer/data/knowledge_base/faq/faq_dataset.csv,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/faq/faq_dataset.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/json/kopilogi_cikuray.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/json/kopilogi_tasik.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/json/umum.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/json/waroeng_kopilogi.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/json/website_kopilogi.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/website/website_faq.csv,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/website/website_faq.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/website/website_features.csv,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/knowledge_base/website/website_guides.json,"Knowledge base JSON/CSV cabang, FAQ, & website",Phase 0.5 (KB DS),isi
+ai-engineer/data/processed/ambiguous_menu_names_for_review.csv,Dataset terproses ML & daftar review ambigu,Phase 1 (Baseline),isi
+ai-engineer/data/processed/menu_model_dataset_clean.csv,Dataset terproses ML & daftar review ambigu,Phase 1 (Baseline),isi
+ai-engineer/data/processed/menu_products_consistent.csv,Dataset terproses ML & daftar review ambigu,Phase 1 (Baseline),isi
+ai-engineer/data/processed/rare_categories_excluded.csv,Dataset terproses ML & daftar review ambigu,Phase 1 (Baseline),isi
+ai-engineer/data/raw/.gitkeep,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/data/README.md,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/data/source/branches_clean.csv,Dataset bersih resmi dari Data Science,Phase 0.5 (Sync DS),isi
+ai-engineer/data/source/general_information_clean.csv,Dataset bersih resmi dari Data Science,Phase 0.5 (Sync DS),isi
+ai-engineer/data/source/menus_clean.csv,Dataset bersih resmi dari Data Science,Phase 0.5 (Sync DS),isi
+ai-engineer/docs/AE_IMPLEMENTATION_PLAN.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/api_contract.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/architecture.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/backend_integration_guide.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/capstone_presentation_outline.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/DATA_SYNC_REPORT.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/dataset_card.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/demo_scenario.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/DS_HANDOFF_REPORT.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/integration_guide.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/limitations_and_future_work.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/local_setup.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/model_card.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/model_documentation.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/panduan_tim_kopilogi.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/peta_main_quest_dan_side_quest.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/phase_3_model_evaluation.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/phase_4_generative_ai_rag.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/phase_5_fastapi_integration.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/system_architecture.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/docs/technical_qa.md,"Laporan teknis, panduan tim, kontrak API, & presentasi",Dokumentasi AE,isi
+ai-engineer/evaluation/README.md,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/notebooks/01_data_understanding/01_data_understanding.ipynb,Notebook & panduan Data Understanding,Phase 1 (EDA),isi
+ai-engineer/notebooks/01_data_understanding/README.md,Notebook & panduan Data Understanding,Phase 1 (EDA),isi
+ai-engineer/notebooks/02_preprocessing/02_data_preprocessing.ipynb,Notebook & panduan Data Preprocessing,Phase 1 (Preprocessing),isi
+ai-engineer/notebooks/02_preprocessing/README.md,Notebook & panduan Data Preprocessing,Phase 1 (Preprocessing),isi
+ai-engineer/notebooks/03_machine_learning/03_menu_classification.ipynb,"Notebook klasifikasi, rekomendasi, evaluasi & baseline historis",Phase 2-3.8 (ML),isi
+ai-engineer/notebooks/03_machine_learning/04_menu_recommendation.ipynb,"Notebook klasifikasi, rekomendasi, evaluasi & baseline historis",Phase 2-3.8 (ML),isi
+ai-engineer/notebooks/03_machine_learning/05_model_evaluation_selection.ipynb,"Notebook klasifikasi, rekomendasi, evaluasi & baseline historis",Phase 2-3.8 (ML),isi
+ai-engineer/notebooks/03_machine_learning/Kopilogi_AI_Engineer_Progress.ipynb,"Notebook klasifikasi, rekomendasi, evaluasi & baseline historis",Phase 2-3.8 (ML),isi
+ai-engineer/notebooks/03_machine_learning/README.md,"Notebook klasifikasi, rekomendasi, evaluasi & baseline historis",Phase 2-3.8 (ML),isi
+ai-engineer/notebooks/04_generative_ai/06_knowledge_base_preparation.ipynb,"Notebook KB, retrieval, RAG, & evaluasi",Phase 4 (GenAI/RAG),isi
+ai-engineer/notebooks/04_generative_ai/07_hybrid_retrieval.ipynb,"Notebook KB, retrieval, RAG, & evaluasi",Phase 4 (GenAI/RAG),isi
+ai-engineer/notebooks/04_generative_ai/08_generative_ai_rag.ipynb,"Notebook KB, retrieval, RAG, & evaluasi",Phase 4 (GenAI/RAG),isi
+ai-engineer/notebooks/04_generative_ai/09_rag_evaluation.ipynb,"Notebook KB, retrieval, RAG, & evaluasi",Phase 4 (GenAI/RAG),isi
+ai-engineer/notebooks/04_generative_ai/README.md,"Notebook KB, retrieval, RAG, & evaluasi",Phase 4 (GenAI/RAG),isi
+ai-engineer/notebooks/README.md,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/README.md,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/requirements.txt,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/scripts/validate_live_llm.py,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/src/__init__.py,"README, requirements, .gitignore, .env.example, scripts",Konfigurasi AE,isi
+ai-engineer/src/api/__init__.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/config.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/dependencies.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/exceptions.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/main.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/routes/__init__.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/routes/catalog.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/routes/chat.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/routes/classification.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/routes/health.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/routes/recommendation.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/schemas.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/services/__init__.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/services/chat_service.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/services/classification_service.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/api/services/recommendation_service.py,"Endpoint, schema, service, & config API",Phase 5 (FastAPI),isi
+ai-engineer/src/generative_ai/__init__.py,"KB builder, embeddings, hybrid retrieval, guardrails, orchestrator",Phase 4 (GenAI/RAG),isi
+ai-engineer/src/generative_ai/embeddings.py,"KB builder, embeddings, hybrid retrieval, guardrails, orchestrator",Phase 4 (GenAI/RAG),isi
+ai-engineer/src/generative_ai/guardrails.py,"KB builder, embeddings, hybrid retrieval, guardrails, orchestrator",Phase 4 (GenAI/RAG),isi
+ai-engineer/src/generative_ai/kb_builder.py,"KB builder, embeddings, hybrid retrieval, guardrails, orchestrator",Phase 4 (GenAI/RAG),isi
+ai-engineer/src/generative_ai/llm_provider.py,"KB builder, embeddings, hybrid retrieval, guardrails, orchestrator",Phase 4 (GenAI/RAG),isi
+ai-engineer/src/generative_ai/orchestrator.py,"KB builder, embeddings, hybrid retrieval, guardrails, orchestrator",Phase 4 (GenAI/RAG),isi
+ai-engineer/src/generative_ai/retriever.py,"KB builder, embeddings, hybrid retrieval, guardrails, orchestrator",Phase 4 (GenAI/RAG),isi
+ai-engineer/src/inference/__init__.py,Wrapper klasifikasi & rekomendasi refined,Phase 2-3.8 (Inference),isi
+ai-engineer/src/inference/category_predictor.py,Wrapper klasifikasi & rekomendasi refined,Phase 2-3.8 (Inference),isi
+ai-engineer/src/inference/menu_recommender.py,Wrapper klasifikasi & rekomendasi refined,Phase 2-3.8 (Inference),isi
+ai-engineer/src/preprocessing/__init__.py,Normalisasi teks & deduplikasi lintas cabang,Phase 1 (Preprocessing),isi
+ai-engineer/src/preprocessing/menu_pipeline.py,Normalisasi teks & deduplikasi lintas cabang,Phase 1 (Preprocessing),isi
+ai-engineer/src/preprocessing/text_cleaner.py,Normalisasi teks & deduplikasi lintas cabang,Phase 1 (Preprocessing),isi
+ai-engineer/tests/test_api.py,"Unit, integration, & FastAPI TestClient tests",Testing QA,isi
+ai-engineer/tests/test_inference.py,"Unit, integration, & FastAPI TestClient tests",Testing QA,isi
+ai-engineer/tests/test_preprocessing.py,"Unit, integration, & FastAPI TestClient tests",Testing QA,isi
+ai-engineer/tests/test_rag.py,"Unit, integration, & FastAPI TestClient tests",Testing QA,isi
+ai-engineer/tests/test_recommendation.py,"Unit, integration, & FastAPI TestClient tests",Testing QA,isi
+README.md,README root repositori,Root Repo,isi

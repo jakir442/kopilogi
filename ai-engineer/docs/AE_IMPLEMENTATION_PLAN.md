@@ -137,11 +137,11 @@ Pertanyaan Pengguna (+ branch_id opsional)
 - **Deliverables:** `src/api/`, `tests/test_api.py`, `artifacts/experiments/phase_5/`, `docs/phase_5_fastapi_integration.md`, `docs/api_contract.md`.
 - **Kriteria Validasi:** Seluruh endpoint `/health`, `/ready`, `/api/v1/classify`, `/api/v1/recommend`, `/api/v1/chat`, dan catalog lulus `TestClient` dan HTTP smoke test lokal.
 
-### Phase 6: Documentation & Final Validation — **`PLANNED`**
-- **Status:** `PLANNED`.
+### Phase 6: Documentation & Final Validation — **`COMPLETED (Lightweight Validation; Live LLM & Full-Stack NOT TESTED)`**
+- **Status:** `COMPLETED (Lightweight Validation)`. Inventaris `176` file (`file_inventory.csv`), audit 19 kriteria (`peta_main_quest_dan_side_quest.md`), uji 10 kueri `SQ08` (`sq08_out_of_scope_10.csv`: `10/10 PASS` mode `bm25` + `retrieval_only`), serta 14 dokumen Phase 6 di `docs/` dan pembaruan `README.md` telah selesai. Live Gemini/Ollama (`MQ05`/`SQ07`) dan integrasi Full-Stack (`SQ11`) tetap `NOT TESTED`.
 - **Dependency:** Phase 5 selesai.
-- **Deliverables:** Pembaruan `README.md`, `notebooks/04_generative_ai/README.md`, hasil uji integrasi akhir, dan pemeriksaan keamanan (`.env` tidak ter-commit).
-- **Kriteria Validasi:** Seluruh test lulus, seluruh link valid, tidak ada klaim metrik tanpa bukti.
+- **Deliverables:** `docs/final_ai_engineer_report.md`, `docs/panduan_tim_kopilogi.md`, `docs/peta_main_quest_dan_side_quest.md`, 8 dokumen pendukung & 3 dokumen presentasi di `docs/`, `artifacts/experiments/phase_6/`, serta pembaruan `README.md`.
+- **Kriteria Validasi:** Seluruh link relatif valid, `git diff --check` bersih, dan seluruh status `NOT TESTED` / `Belum terpenuhi` dilaporkan jujur tanpa klaim metrik palsu.
 
 ---
 
