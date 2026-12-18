@@ -70,7 +70,12 @@ ai-engineer/
 │   │   ├── 04_menu_recommendation.ipynb      # Rekomendasi branch-aware (Phase 2)
 │   │   ├── 05_model_evaluation_selection.ipynb # Evaluasi formal & pemilihan model (Phase 3)
 │   │   └── Kopilogi_AI_Engineer_Progress.ipynb
-│   └── 04_generative_ai/README.md          # Placeholder & rencana GenAI/RAG (TODO)
+│   └── 04_generative_ai/
+│       ├── README.md
+│       ├── 06_knowledge_base_preparation.ipynb # Pembentukan 245 dokumen KB (Phase 4)
+│       ├── 07_hybrid_retrieval.ipynb         # BM25 + Dense + Hybrid RRF (Phase 4)
+│       ├── 08_generative_ai_rag.ipynb        # Orkestrasi & guardrails RAG (Phase 4)
+│       └── 09_rag_evaluation.ipynb           # Evaluasi 52 pertanyaan RAG (Phase 4)
 │
 ├── artifacts/
 │   ├── models/
@@ -86,6 +91,7 @@ ai-engineer/
 │       └── evaluation/                       # Perbandingan model, classification report, & prediksi (CSV)
 │
 ├── src/
+│   ├── generative_ai/                        # KB builder, embeddings, hybrid RAG, guardrails
 │   ├── preprocessing/
 │   │   ├── text_cleaner.py                   # Normalisasi key & teks menu (training/inference)
 │   │   └── menu_pipeline.py                  # Pipeline deduplikasi, isolasi ambigu, & filter kelas
@@ -248,7 +254,8 @@ Panduan kolaborasi untuk tim Backend, Frontend, Data Science, dan Kopilogi terse
 **Milestone Berikutnya (lihat [AE_IMPLEMENTATION_PLAN.md](docs/AE_IMPLEMENTATION_PLAN.md)):**
 - [x] **Phase 1–3.8 selesai secara teknis:** Notebook EDA, Preprocessing, Klasifikasi, Rekomendasi (*product-type refined*), & Evaluasi 3 cabang (`183` menu), laporan di [docs/phase_3_model_evaluation.md](docs/phase_3_model_evaluation.md), serta `17/17` unit test lulus
 - [ ] **Manual Relevance Review:** Pengisian label relevansi manusia pada `manual_relevance_review.csv` dan `1,004` pasangan baru di `artifacts/experiments/phase_3_8/new_pairs_for_review.csv`
-- [ ] **Phase 4:** Implementasi eksperimen Hybrid RAG berbasis API proprietary (`notebooks/04_generative_ai/`)
+- [x] **Phase 4 selesai secara teknis (Retrieval-Only Mode):** `src/generative_ai/`, `06–09.ipynb`, `245` dokumen KB, evaluasi `52` kueri (`52/52` intent match), & `tests/test_rag.py` lulus; evaluasi live LLM berstatus `NOT TESTED` (menunggu `GEMINI_API_KEY`)
+- [ ] **Phase 5:** Implementasi endpoint FastAPI di `api/` & integrasi dengan Backend/Frontend
 - [ ] **Phase 5:** Implementasi endpoint FastAPI di `api/` & integrasi dengan Backend/Frontend
 - [ ] **Phase 6:** Dokumentasi final & pengujian end-to-end staging
 

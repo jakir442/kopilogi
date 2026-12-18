@@ -125,11 +125,11 @@ Pertanyaan Pengguna (+ branch_id opsional)
 - **Deliverables:** `05_model_evaluation_selection.ipynb`, `04_menu_recommendation.ipynb`, `docs/phase_3_model_evaluation.md`, `artifacts/experiments/phase_3/`, `artifacts/experiments/phase_3_8/`.
 - **Kriteria Validasi:** `17/17` unit test lulus; `manual_relevance_review.csv` & `1,004` pasangan di `new_pairs_for_review.csv` menunggu review manusia.
 
-### Phase 4: Generative AI (Hybrid RAG) — **`PLANNED`**
-- **Status:** `PLANNED`.
-- **Dependency:** Phase 0 selesai (canonical sources ditetapkan) + API key proprietary di `.env`.
-- **Deliverables:** `notebooks/04_generative_ai/01_rag_chatbot_experiment.ipynb`, `src/generative_ai/` (structured lookup + semantic retriever + LLM wrapper), penanganan isu ingestion JSON (`ISS-01`: `NaN` di `umum.json`, `ISS-02`: deduplikasi 26 FAQ), dan log uji skenario `RAG-W01`–`RAG-W05` serta pertanyaan lintas cabang (`BR001`–`BR003`).
-- **Kriteria Validasi:** Jawaban cabang tidak tertukar, tidak mengarang harga/stok/best seller (`ISS-06`), dan tidak memakai FAQ unverified (`ISS-03`) sebagai fakta final.
+### Phase 4: Generative AI (Hybrid RAG) — **`COMPLETED (Live LLM NOT TESTED — No API Key)`**
+- **Status:** Modul `src/generative_ai/` (`kb_builder.py`, `embeddings.py`, `retriever.py`, `llm_provider.py`, `guardrails.py`, `orchestrator.py`), 4 notebook (`06`–`09`), evaluasi `52` kueri (`artifacts/experiments/phase_4/`), serta unit/integration tests (`tests/test_rag.py`) telah selesai dan dijalankan di `.venv`. Karena `GEMINI_API_KEY` belum diisi dan `sentence-transformers` belum terpasang di `.venv`, retrieval dense menggunakan `tfidf_svd_fallback` dan generation menggunakan `retrieval_only`.
+- **Dependency:** Phase 0–3 selesai.
+- **Deliverables:** `src/generative_ai/`, `notebooks/04_generative_ai/06..09.ipynb`, `docs/phase_4_generative_ai_rag.md`, `artifacts/experiments/phase_4/`, `tests/test_rag.py`.
+- **Kriteria Validasi:** `245` dokumen KB valid, `52/52` intent match, `0` branch/price violation, seluruh unit test lulus. Live LLM menunggu `GEMINI_API_KEY`.
 
 ### Phase 5: FastAPI & Integration — **`PLANNED`**
 - **Status:** `PLANNED`.
