@@ -19,6 +19,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 import {
   addFaqCategory,
@@ -571,7 +572,7 @@ export function SuperAdminSettings({ initialFaqs, initialCategories }: SuperAdmi
                     disabled={saving}
                     className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#24221e] px-5 text-sm font-medium text-white transition hover:bg-[#806646] disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    <CheckCircle2 className="size-4" />
+                    {saving ? <Spinner /> : <CheckCircle2 className="size-4" />}
                     {saving ? "Menyimpan..." : editingId ? "Simpan Perubahan" : "Simpan FAQ"}
                   </button>
                 </div>
@@ -801,7 +802,7 @@ export function SuperAdminSettings({ initialFaqs, initialCategories }: SuperAdmi
                 disabled={categoryBusy}
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#24221e] px-5 text-sm font-medium text-white transition hover:bg-[#806646] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <FolderPlus className="size-4" />
+                {categoryBusy ? <Spinner /> : <FolderPlus className="size-4" />}
                 {categoryBusy ? "Menyimpan..." : "Tambah Kategori"}
               </button>
             </div>

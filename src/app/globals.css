@@ -1231,3 +1231,182 @@ html::-webkit-scrollbar-corner {
     }
   }
 }
+
+/* =========================================================
+   KOPILOGI — LOADING SYSTEM
+   Brand loader, skeleton shimmer, dan indikator indeterminate.
+   Hanya memakai transform/opacity agar tetap ringan di mobile.
+========================================================= */
+
+@keyframes kl-steam {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scaleX(0.92);
+  }
+  35% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(2px, -14px, 0) scaleX(1.08);
+  }
+}
+
+@keyframes kl-crema {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(0.92);
+  }
+}
+
+@keyframes kl-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes kl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kl-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kl-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes kl-shimmer {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+/*
+ * Loader muncul setelah jeda singkat (bukan menunda konten) supaya
+ * navigasi yang selesai sangat cepat tidak memunculkan kedipan.
+ */
+.kl-appear {
+  animation: kl-fade-in 320ms ease-out 120ms both;
+}
+
+.kl-rise {
+  animation: kl-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.kl-steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: kl-steam 3s ease-in-out infinite;
+}
+
+.kl-crema {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kl-crema 3.4s ease-in-out infinite;
+}
+
+.kl-glow {
+  animation: kl-breathe 4.2s ease-in-out infinite;
+}
+
+.kl-indeterminate-bar {
+  animation: kl-indeterminate 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Warna skeleton per tema. Default mengikuti token --muted. */
+.kl-tone-light {
+  --kl-skeleton-base: #ece8e0;
+  --kl-skeleton-shine: rgba(255, 255, 255, 0.7);
+}
+
+.kl-tone-dark {
+  --kl-skeleton-base: rgba(255, 255, 255, 0.075);
+  --kl-skeleton-shine: rgba(255, 255, 255, 0.1);
+}
+
+.kl-tone-heritage {
+  --kl-skeleton-base: #e7d9c0;
+  --kl-skeleton-shine: rgba(255, 253, 248, 0.6);
+}
+
+.kl-tone-cozy {
+  --kl-skeleton-base: #e8e2d6;
+  --kl-skeleton-shine: rgba(255, 255, 255, 0.65);
+}
+
+@layer components {
+  .kl-skeleton {
+    background-color: var(--kl-skeleton-base, var(--muted));
+    background-image: linear-gradient(
+      100deg,
+      transparent 30%,
+      var(--kl-skeleton-shine, oklch(1 0 0 / 0.55)) 50%,
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+    background-size: 220% 100%;
+    animation: kl-shimmer 1.7s ease-in-out infinite;
+  }
+}
+
+/* Reduced motion: tampilan statis yang tetap jelas. */
+@media (prefers-reduced-motion: reduce) {
+  .kl-appear,
+  .kl-rise,
+  .kl-steam,
+  .kl-crema,
+  .kl-glow,
+  .kl-indeterminate-bar,
+  .kl-skeleton {
+    animation: none !important;
+  }
+
+  .kl-steam {
+    opacity: 0.65;
+  }
+
+  .kl-glow {
+    opacity: 0.7;
+  }
+
+  .kl-indeterminate-bar {
+    transform: translateX(100%);
+  }
+
+  .kl-skeleton {
+    background-image: none;
+  }
+}

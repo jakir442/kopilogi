@@ -3,6 +3,7 @@
 import { createMenuReviewAction } from "@/features/customers/actions/menu-review.actions";
 import { Star } from "lucide-react";
 import { useState } from "react";
+import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
 
 type MenuReviewFormProps = {
@@ -21,6 +22,8 @@ export function MenuReviewForm({ menuId, branchId, branchSlug, menuSlug }: MenuR
   const activeRating = hoverRating || rating;
 
   async function handleSubmit() {
+    if (isSubmitting) return;
+
     if (!rating) {
       toast.error("Pilih rating terlebih dahulu.");
       return;
@@ -145,9 +148,11 @@ export function MenuReviewForm({ menuId, branchId, branchSlug, menuSlug }: MenuR
       <button
         type="button"
         disabled={!rating || isSubmitting}
+        aria-busy={isSubmitting || undefined}
         onClick={handleSubmit}
-        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--detail-accent)] px-6 py-3 text-sm font-semibold text-[var(--detail-bg)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-5 inline-flex min-h-11 min-w-40 items-center justify-center gap-2 rounded-full bg-[var(--detail-accent)] px-6 py-3 text-sm font-semibold text-[var(--detail-bg)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
       >
+        {isSubmitting ? <Spinner /> : null}
         {isSubmitting ? "Mengirim..." : "Kirim ulasan"}
       </button>
     </div>

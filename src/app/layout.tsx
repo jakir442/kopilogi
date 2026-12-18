@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
   title: {
     default: "Kopilogi — Menu, Kopi & Lokasi Cabang Garut & Tasikmalaya",
-    template: "%s | Kopilogi",
+    template: "%s",
   },
 
   description:

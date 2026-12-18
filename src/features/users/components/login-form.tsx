@@ -28,6 +28,8 @@ export function LoginForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isLoading) return;
+
     setErrorMessage("");
     setIsLoading(true);
 
