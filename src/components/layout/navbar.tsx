@@ -31,6 +31,7 @@ const branches = [
 const navigation = [
   { label: "Beranda", href: "/" },
   { label: "Best Sellers", href: "/#best-sellers" },
+  { label: "Tentang Kami", href: "/tentang-kami" },
   { label: "FAQ", href: "/faq" },
 ];
 

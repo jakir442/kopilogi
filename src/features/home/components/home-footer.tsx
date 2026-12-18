@@ -17,6 +17,10 @@ const navigation = [
     href: "#locations",
   },
   {
+    label: "Tentang Kami",
+    href: "/tentang-kami",
+  },
+  {
     label: "FAQ",
     href: "/faq",
   },

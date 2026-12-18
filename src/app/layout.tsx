@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
 
   verification: {
-    google: "L84BRxhPhd1",
+    google: "L84BRxhPhd1yH63MSQ9ulTUNomYpjkKG9py_L8sI-5s",
   },
 };
 
